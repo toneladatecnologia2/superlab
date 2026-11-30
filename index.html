@@ -9,77 +9,140 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-       /* Tema inspirado nas cores do Superman: azul, vermelho e dourado */
-    .custom-scrollbar::-webkit-scrollbar-track { background: #eff6ff; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #93c5fd; }
+    body { font-family: 'Inter', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #fdf2f8; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #fbcfe8; border-radius: 3px; }
+	/* Paleta inspirada no Superman: azul, vermelho e dourado */
+:root {
+  --super-blue: #0057b8;
+  --super-blue-dark: #003f8f;
+  --super-blue-light: #eff6ff;
+  --super-blue-soft: #dbeafe;
+  --super-red: #e31b23;
+  --super-red-dark: #b5121b;
+  --super-gold: #f5b700;
+  --super-gold-light: #fff4cc;
+  --super-gold-border: #f0c84b;
+}
 
-    [class~="bg-pink-50/40"],
-    [class~="bg-pink-50/60"],
-    [class~="bg-pink-50/70"],
-    [class~="bg-pink-100"],
-    [class~="bg-pink-100/70"],
-    [class~="bg-pink-100/80"] {
-      background-color: #eff6ff !important;
-    }
+/* Azul: superfícies, campos, abas e destaques */
+[class~="bg-pink-50/40"],
+[class~="bg-pink-50/60"],
+[class~="bg-pink-50/70"],
+[class~="bg-pink-100"],
+[class~="bg-pink-100/70"],
+[class~="bg-pink-100/80"] {
+  background-color: var(--super-blue-light) !important;
+}
 
-    [class~="bg-pink-200"],
-    [class~="hover:bg-pink-200"]:hover {
-      background-color: #dbeafe !important;
-    }
+[class~="bg-pink-200"],
+[class~="hover:bg-pink-200"]:hover {
+  background-color: var(--super-blue-soft) !important;
+}
 
-    [class~="bg-pink-400"] {
-      background-color: #0057b8 !important;
-    }
+[class~="border-pink-200"],
+[class~="border-pink-200/70"],
+[class~="border-pink-200/80"] {
+  border-color: #bfdbfe !important;
+}
 
-    [class~="hover:bg-pink-500"]:hover {
-      background-color: #003f8f !important;
-    }
+[class~="border-pink-300"] {
+  border-color: #60a5fa !important;
+}
 
-    [class~="border-pink-200"],
-    [class~="border-pink-200/70"],
-    [class~="border-pink-200/80"] {
-      border-color: #bfdbfe !important;
-    }
+[class~="border-pink-400"],
+[class~="focus:border-pink-400"]:focus {
+  border-color: var(--super-blue) !important;
+}
 
-    [class~="border-pink-300"] {
-      border-color: #60a5fa !important;
-    }
+[class~="text-pink-600"],
+[class~="text-pink-700"] {
+  color: var(--super-blue) !important;
+}
 
-    [class~="border-pink-400"],
-    [class~="focus:border-pink-400"]:focus {
-      border-color: #0057b8 !important;
-    }
+[class~="text-pink-300"] {
+  color: #93c5fd !important;
+}
 
-    [class~="text-pink-50"] {
-      color: #eff6ff !important;
-    }
+[class~="from-pink-100"] {
+  --tw-gradient-from: var(--super-blue-soft) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(219 234 254 / 0) var(--tw-gradient-to-position);
+}
 
-    [class~="text-pink-300"] {
-      color: #93c5fd !important;
-    }
+[class~="to-pink-50"] {
+  --tw-gradient-to: var(--super-blue-light) var(--tw-gradient-to-position);
+}
 
-    [class~="text-pink-600"],
-    [class~="text-pink-700"] {
-      color: #0057b8 !important;
-    }
+/* Vermelho: botões e áreas de ação principais */
+[class~="bg-pink-400"],
+[class~="from-pink-400"] {
+  background-color: var(--super-red) !important;
+  --tw-gradient-from: var(--super-red) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(227 27 35 / 0) var(--tw-gradient-to-position);
+}
 
-    [class~="from-pink-100"] {
-      --tw-gradient-from: #dbeafe var(--tw-gradient-from-position);
-      --tw-gradient-to: rgb(219 234 254 / 0) var(--tw-gradient-to-position);
-    }
+[class~="hover:bg-pink-500"]:hover {
+  background-color: var(--super-red-dark) !important;
+}
 
-    [class~="to-pink-50"] {
-      --tw-gradient-to: #eff6ff var(--tw-gradient-to-position);
-    }
+[class~="to-rose-400"] {
+  --tw-gradient-to: var(--super-red) var(--tw-gradient-to-position);
+}
 
-    [class~="from-pink-400"] {
-      --tw-gradient-from: #0057b8 var(--tw-gradient-from-position);
-      --tw-gradient-to: rgb(0 87 184 / 0) var(--tw-gradient-to-position);
-    }
+[class~="bg-rose-900"] {
+  background-color: var(--super-red-dark) !important;
+}
 
-    [class~="to-rose-400"] {
-      --tw-gradient-to: #e31b23 var(--tw-gradient-to-position);
-    }
+[class~="border-rose-700"] {
+  border-color: #8f1018 !important;
+}
+
+/* Dourado: avisos, prazos e elementos de destaque */
+[class~="bg-amber-50"] {
+  background-color: var(--super-gold-light) !important;
+}
+
+[class~="bg-amber-100"] {
+  background-color: #ffefad !important;
+}
+
+[class~="bg-amber-500"] {
+  background-color: var(--super-gold) !important;
+}
+
+[class~="hover:bg-amber-400"]:hover {
+  background-color: #e5a900 !important;
+}
+
+[class~="border-amber-300"] {
+  border-color: var(--super-gold-border) !important;
+}
+
+[class~="text-amber-800"],
+[class~="text-amber-950"] {
+  color: #6b4d00 !important;
+}
+
+/* Acabamento geral */
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--super-blue-light);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #60a5fa;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline-color: var(--super-gold);
+}
+
+::selection {
+  color: #fff;
+  background: var(--super-blue);
+}
   </style>
 </head>
 <body class="bg-pink-50/40 text-slate-800 min-h-screen flex flex-col">
