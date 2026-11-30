@@ -9,10 +9,77 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #fdf2f8; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #fbcfe8; border-radius: 3px; }
+       /* Tema inspirado nas cores do Superman: azul, vermelho e dourado */
+    .custom-scrollbar::-webkit-scrollbar-track { background: #eff6ff; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #93c5fd; }
+
+    [class~="bg-pink-50/40"],
+    [class~="bg-pink-50/60"],
+    [class~="bg-pink-50/70"],
+    [class~="bg-pink-100"],
+    [class~="bg-pink-100/70"],
+    [class~="bg-pink-100/80"] {
+      background-color: #eff6ff !important;
+    }
+
+    [class~="bg-pink-200"],
+    [class~="hover:bg-pink-200"]:hover {
+      background-color: #dbeafe !important;
+    }
+
+    [class~="bg-pink-400"] {
+      background-color: #0057b8 !important;
+    }
+
+    [class~="hover:bg-pink-500"]:hover {
+      background-color: #003f8f !important;
+    }
+
+    [class~="border-pink-200"],
+    [class~="border-pink-200/70"],
+    [class~="border-pink-200/80"] {
+      border-color: #bfdbfe !important;
+    }
+
+    [class~="border-pink-300"] {
+      border-color: #60a5fa !important;
+    }
+
+    [class~="border-pink-400"],
+    [class~="focus:border-pink-400"]:focus {
+      border-color: #0057b8 !important;
+    }
+
+    [class~="text-pink-50"] {
+      color: #eff6ff !important;
+    }
+
+    [class~="text-pink-300"] {
+      color: #93c5fd !important;
+    }
+
+    [class~="text-pink-600"],
+    [class~="text-pink-700"] {
+      color: #0057b8 !important;
+    }
+
+    [class~="from-pink-100"] {
+      --tw-gradient-from: #dbeafe var(--tw-gradient-from-position);
+      --tw-gradient-to: rgb(219 234 254 / 0) var(--tw-gradient-to-position);
+    }
+
+    [class~="to-pink-50"] {
+      --tw-gradient-to: #eff6ff var(--tw-gradient-to-position);
+    }
+
+    [class~="from-pink-400"] {
+      --tw-gradient-from: #0057b8 var(--tw-gradient-from-position);
+      --tw-gradient-to: rgb(0 87 184 / 0) var(--tw-gradient-to-position);
+    }
+
+    [class~="to-rose-400"] {
+      --tw-gradient-to: #e31b23 var(--tw-gradient-to-position);
+    }
   </style>
 </head>
 <body class="bg-pink-50/40 text-slate-800 min-h-screen flex flex-col">
