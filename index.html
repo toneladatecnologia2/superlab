@@ -257,8 +257,8 @@
           <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
             <span class="w-7 h-7 rounded-lg bg-[#25D366] text-white font-bold text-sm flex items-center justify-center shrink-0">📦</span>
             <div>
-              <h3 class="font-semibold text-sm text-white">Taxa de Manuseio e Envio</h3>
-              <p class="text-xs text-emerald-100/80 mt-0.5">Valor fixo cobrado na quitação sobre os itens fechados: <strong>R$ 70,00</strong> por pedido. <em>Refere-se apenas a manuseio/envio e não inclui envio/frete.</em></p>
+              <h3 class="font-semibold text-sm text-white">Taxa de Envio e Manuseio (Informativo)</h3>
+              <p class="text-xs text-emerald-100/80 mt-0.5">Apenas para informação: será cobrada <strong>à parte</strong> quando o pedido estiver pronto, em contato no <strong>WhatsApp</strong>.</p>
             </div>
           </div>
         </div>
@@ -539,9 +539,9 @@
             <div class="lg:col-span-2 bg-[#0F4C3D] border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 class="font-bold text-sm text-white">💰 Valor de Reserva (Sinal por Peça) & Taxa Fixa de Manuseio/Envio</h3>
+                  <h3 class="font-bold text-sm text-white">💰 Valor de Reserva (Sinal por Peça) & Taxa de Envio e Manuseio</h3>
                   <p class="text-xs text-emerald-100/80 mt-0.5">
-                    Defina o valor padrão da reserva (sinal) cobrado por cada peça no carrinho. A taxa de manuseio e envio é fixa em <strong>R$ 70,00</strong>.
+                    Defina o valor padrão da reserva (sinal) cobrado por cada peça no carrinho. A taxa de envio e manuseio é apenas informativa e será cobrada à parte no WhatsApp quando o pedido estiver pronto.
                   </p>
                 </div>
                 <span id="adminDepositBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#25D366] text-white">
@@ -555,8 +555,8 @@
                     class="w-full bg-[#0E4738] border border-[#25D366]/50 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-sm font-bold outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-emerald-50 mb-1">Taxa de Manuseio e Envio (Fixa)</label>
-                  <input type="text" readonly value="R$ 70,00 (Fixa por pedido)"
+                  <label class="block text-xs font-semibold text-emerald-50 mb-1">Taxa de Envio e Manuseio</label>
+                  <input type="text" readonly value="Informativo — Cobrada à parte no WhatsApp"
                     class="w-full bg-[#0E4738] border border-[#25D366]/35 text-[#DCF8C6] rounded-lg px-3 py-2 text-xs font-bold outline-none" />
                 </div>
                 <div>
@@ -1046,8 +1046,8 @@
     }
 
     function calculateHandlingFee(readyPiecesCount) {
-      if (readyPiecesCount <= 0) return 0;
-      return 70.00;
+      // Taxa de envio e manuseio é apenas informativa e cobrada à parte no WhatsApp quando o pedido estiver pronto
+      return 0;
     }
 
     function getBrazilDate() {
@@ -1756,7 +1756,7 @@
             <span class="text-lg sm:text-xl font-extrabold text-[#25D366]">${formatBRL(summary.totalDeposit)}</span>
           </div>
           <p class="text-[11px] text-emerald-100/75 pt-0.5 leading-relaxed">
-            * Assim que seu Box completar 10/10 peças (ou imediatamente para <strong>Água Bacteriostática</strong>), será liberado o pagamento do restante + <strong>taxa de manuseio e envio</strong> (valor fixo de <strong>R$ 70,00</strong> — <strong>valor fixo por pedido</strong>), com prazo limite até <strong>Segunda-feira às 22:00</strong>.
+            * Assim que seu Box completar 10/10 peças (ou imediatamente para <strong>Água Bacteriostática</strong>), será liberado o pagamento do restante com prazo limite até <strong>Segunda-feira às 22:00</strong>. A <strong>taxa de envio e manuseio</strong> é apenas informativa e será cobrada <strong>à parte</strong> quando o pedido estiver pronto, em contato no <strong>WhatsApp</strong>.
           </p>
         </div>
 
@@ -2779,7 +2779,7 @@
               <p class="text-[11px] font-semibold">2. Habilitados p/ Quitar</p>
               <p class="text-lg font-extrabold mt-0.5">${formatBRL(summary.netToPayWithHandling)}</p>
               <p class="text-[10px] opacity-85 mt-0.5">
-                ${readyCount > 0 ? `${readyCount} pç(s) + Manuseio ${formatBRL(summary.settlementHandlingFee)}` : 'Nenhum item pendente'}
+                ${readyCount > 0 ? `${readyCount} pç(s) • Envio/manuseio à parte no WhatsApp` : 'Nenhum item pendente'}
               </p>
             </div>
 
@@ -2828,8 +2828,8 @@
                   </div>
                 ` : ''}
                 <div class="flex justify-between text-[#075E54]">
-                  <span>Taxa de Manuseio e Envio (${handlingTierLabel} — <strong>valor fixo por pedido</strong>):</span>
-                  <strong>+ ${formatBRL(summary.settlementHandlingFee)}</strong>
+                  <span>Taxa de Envio e Manuseio:</span>
+                  <strong>Apenas informativo — cobrada à parte no WhatsApp quando o pedido estiver pronto</strong>
                 </div>
                 <div class="flex justify-between border-t border-amber-200 pt-1.5 font-bold text-slate-900 text-sm">
                   <span>VALOR FINAL PARA QUITAÇÃO:</span>
@@ -2856,7 +2856,7 @@
                 <input id="settlementTermCheckbox" type="checkbox" ${acceptedSettlementTerms ? 'checked' : ''} onchange="toggleSettlementTerm(this.checked)"
                   class="mt-0.5 w-4 h-4 rounded text-[#075E54] focus:ring-[#25D366] shrink-0" />
                 <span class="text-xs text-slate-700 leading-relaxed">
-                  <strong>Termo de Aceite — Taxa de Manuseio e Envio:</strong> Declaro que estou ciente e concordo com a cobrança da taxa de <strong>${formatBRL(summary.settlementHandlingFee)}</strong> (${handlingTierLabel}), ciente de que esta taxa refere-se <strong>exclusivamente aos custos de manuseio e envio interno</strong> dos <strong>${readyCount} produto(s)</strong>.
+                  <strong>Termo de Ciência — Taxa de Envio e Manuseio:</strong> Declaro que estou ciente de que a <strong>taxa de envio e manuseio</strong> é apenas informativa e será cobrada <strong>à parte</strong> quando o pedido estiver pronto, em contato pelo <strong>WhatsApp</strong>, referente aos <strong>${readyCount} produto(s)</strong>.
                 </span>
               </label>
 
@@ -2962,7 +2962,7 @@
                       <td class="p-3 text-right text-amber-300">${formatBRL(summary.totalClosedRemaining)}</td>
                       <td class="p-3 text-right text-[#25D366]">${formatBRL(summary.totalPaidIntegralAmount)}</td>
                       <td class="p-3 text-[11px] text-emerald-100/75">
-                        ${readyCount > 0 ? `+ Manuseio (${readyCount} pçs): ${formatBRL(summary.settlementHandlingFee)}` : 'Sem taxa pendente'}
+                        ${readyCount > 0 ? `Envio e manuseio cobrados à parte no WhatsApp` : 'Sem taxa pendente'}
                       </td>
                     </tr>
                   </tfoot>
@@ -3171,7 +3171,7 @@
           `*Resumo das peças habilitadas (${readyCount} pç(s)):*\n` +
           `${itemsBulletList}\n` +
           (summary.totalRetainedCredit > 0 ? `• Crédito retido abatido: -${formatBRL(summary.totalRetainedCredit)}\n` : '') +
-          `• Taxa de manuseio e envio (valor fixo): +${formatBRL(summary.settlementHandlingFee)}\n` +
+          `• Taxa de envio e manuseio: será informada e cobrada à parte quando o pedido estiver pronto\n` +
           `• *Valor Total a Quitar: ${formatBRL(summary.netToPayWithHandling)}*\n` +
           (storeConfig.pixKey ? `\n❖ Chave PIX (${storeConfig.pixType || "PIX"}): ${storeConfig.pixKey}\nFavorecido: ${storeConfig.pixReceiverName || BRAND_NAME}\n💳 Para Cartão de Crédito, responda esta mensagem para solicitar o link.` : '')
         );
@@ -3198,7 +3198,7 @@
               <div class="text-xs text-emerald-100/80 pt-1 flex flex-wrap gap-x-4 gap-y-1">
                 <span>Restante peças: <strong class="text-white">${formatBRL(summary.totalClosedRemaining)}</strong></span>
                 ${summary.totalRetainedCredit > 0 ? `<span class="text-purple-200">Crédito abatido: <strong>- ${formatBRL(summary.totalRetainedCredit)}</strong></span>` : ''}
-                <span>Taxa Manuseio/Envio: <strong>+ ${formatBRL(summary.settlementHandlingFee)}</strong></span>
+                <span>Taxa Envio/Manuseio: <strong>Cobrada à parte no WhatsApp (quando pronto)</strong></span>
                 <span class="text-[#25D366] font-extrabold">Total Devido: ${formatBRL(summary.netToPayWithHandling)}</span>
               </div>
             </div>
@@ -3532,7 +3532,7 @@
           `"${prodList.replace(/"/g, '""')}"`,
           c.totalDeposits.toFixed(2).replace(".", ","),
           c.totalFull.toFixed(2).replace(".", ","),
-          "70,00",
+          "Cobrada a parte no WhatsApp",
           `"${statusStr}"`
         ].join(";"));
       });
@@ -3992,7 +3992,7 @@
                   `• Sinal já pago: -${formatBRL(getDepositAmount(p))}\n` +
                   (creditAvailable > 0 ? `• Crédito retido abatido: -${formatBRL(creditAvailable)}\n` : '') +
                   `• Restante desta peça: ${formatBRL(finalToCharge)}\n` +
-                  `• Taxa de manuseio e envio (${clientSummary.readyToPayRes.length} pç(s) habilitada(s) — valor fixo): ${formatBRL(clientSummary.settlementHandlingFee)}\n` +
+                  `• Taxa de envio e manuseio: será informada e cobrada à parte quando o pedido estiver pronto\n` +
                   (storeConfig.pixKey ? `\n❖ Chave PIX (${storeConfig.pixType || "PIX"}): ${storeConfig.pixKey}\nFavorecido: ${storeConfig.pixReceiverName || BRAND_NAME}\n💳 Para Cartão de Crédito, responda esta mensagem.` : '')
                 );
 
