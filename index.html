@@ -15,13 +15,13 @@
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 3px; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-[#DCF8C6]/70 text-slate-900 min-h-screen flex flex-col">
 
   <!-- TELA / BANNER DE BOAS-VINDAS -->
-  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-sky-100 via-white to-emerald-50">
-    <div class="max-w-4xl w-full bg-white border border-sky-200 shadow-sky-950/15 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#DCF8C6] via-[#E7FFDB] to-white">
+    <div class="max-w-4xl w-full bg-white border border-[#25D366]/40 shadow-sky-950/15 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
       <!-- Banner Esquerdo -->
-      <div class="lg:col-span-6 bg-gradient-to-br from-sky-900 via-sky-700 to-emerald-600 text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
+      <div class="lg:col-span-6 bg-gradient-to-br from-[#075E54] via-[#128C7E] to-[#25D366] text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <img src="super-logo2.jpg.jpg" alt="Super Lab" class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-lg" />
@@ -35,12 +35,12 @@
 
           <div class="pt-2">
             <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Sejam bem-vindos!</h2>
-            <p class="text-sm text-sky-50 mt-3 leading-relaxed">
+            <p class="text-sm text-white/95 mt-3 leading-relaxed">
               Bem-vindos ao portal oficial de rateio e compra coletiva da <strong>Super Lab</strong>. Para visualizar nosso catálogo exclusivo de produtos, valores, acompanhar seus pedidos e realizar pagamentos, crie seu cadastro gratuito ou entre com sua conta.
             </p>
           </div>
 
-          <div class="space-y-2 pt-2 text-xs text-sky-50">
+          <div class="space-y-2 pt-2 text-xs text-white/95">
             <div class="flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
               <span>Catálogo fechado exclusivo para clientes cadastrados</span>
@@ -56,7 +56,7 @@
           </div>
         </div>
 
-        <div class="pt-4 border-t border-white/20 flex items-center justify-between text-[11px] text-sky-50">
+        <div class="pt-4 border-t border-white/20 flex items-center justify-between text-[11px] text-white/95">
           <span>Quitação até Segunda-feira às 22:00</span>
           <button type="button" onclick="openAdminModal()" class="underline hover:text-white font-semibold">
             Área Admin
@@ -66,8 +66,8 @@
 
       <!-- Formulário Direito -->
       <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-white">
-        <div class="flex gap-4 border-b border-sky-200 pb-3">
-          <button type="button" id="gateTabRegister" onclick="switchGateAuthMode('register')" class="text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1">
+        <div class="flex gap-4 border-b border-[#25D366]/40 pb-3">
+          <button type="button" id="gateTabRegister" onclick="switchGateAuthMode('register')" class="text-sm font-bold text-[#075E54] border-b-2 border-[#25D366] pb-1">
             Criar Cadastro
           </button>
           <button type="button" id="gateTabLogin" onclick="switchGateAuthMode('login')" class="text-sm font-bold text-slate-400 hover:text-slate-700 pb-1">
@@ -79,24 +79,24 @@
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
             <input id="gateRegName" type="text" required placeholder="Digite seu nome completo"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
             <input id="gateRegEmail" type="email" required placeholder="seuemail@exemplo.com"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp (com DDD) *</label>
             <input id="gateRegPhone" type="tel" required placeholder="Ex: 11999998888"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Crie uma Senha *</label>
             <input id="gateRegPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-sky-50/800 text-white font-bold text-sm transition shadow-md">
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-bold text-sm transition shadow-md">
             Cadastrar e Acessar Portal &rarr;
           </button>
         </form>
@@ -105,38 +105,38 @@
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail cadastrado *</label>
             <input id="gateLoginEmail" type="email" required placeholder="seuemail@exemplo.com"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
             <input id="gateLoginPassword" type="password" required placeholder="Sua senha"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-sky-50/800 text-white font-bold text-sm transition shadow-md">
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-bold text-sm transition shadow-md">
             Entrar e Acessar Portal &rarr;
           </button>
           <p class="text-center text-xs text-slate-500 pt-1">
-            Primeiro acesso? <button type="button" onclick="switchGateAuthMode('register')" class="text-sky-800 font-semibold underline">Crie seu cadastro agora</button>
+            Primeiro acesso? <button type="button" onclick="switchGateAuthMode('register')" class="text-[#075E54] font-semibold underline">Crie seu cadastro agora</button>
           </p>
         </form>
       </div>
     </div>
 
     <footer class="mt-6 text-center text-xs text-slate-500">
-      Desenvolvido pela <strong class="text-emerald-700 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
+      Desenvolvido pela <strong class="text-[#075E54] font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
     </footer>
   </section>
 
   <!-- CONTEÚDO PRINCIPAL DA LOJA -->
   <div id="mainAppContainer" class="hidden flex-1 flex flex-col">
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sky-200/80 shadow-sm">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#25D366]/40 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <img src="super-logo2.jpg.jpg" alt="Super Lab" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-500 shadow-md shrink-0" />
+          <img src="super-logo2.jpg.jpg" alt="Super Lab" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#25D366] shadow-md shrink-0" />
           <div>
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-sm sm:text-lg leading-tight text-slate-900">Super Lab</h1>
-              <span id="headerCycleBadge" class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-900 to-emerald-600 text-white shadow-sm">
+              <span id="headerCycleBadge" class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#075E54] to-[#25D366] text-white shadow-sm">
                 Rateio #01
               </span>
               <span id="weekendStatusBadge" class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
@@ -152,16 +152,16 @@
             Modo Admin
           </span>
 
-          <button type="button" onclick="openCartModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+          <button type="button" onclick="openCartModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white text-xs sm:text-sm font-bold transition shadow-sm">
             🛒 <span class="hidden sm:inline">Carrinho</span>
-            <span id="headerCartCount" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-white text-sky-800">0</span>
+            <span id="headerCartCount" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-white text-[#075E54]">0</span>
           </button>
 
-          <button type="button" onclick="openTrackingBoardModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-100 hover:bg-sky-200 text-emerald-700 border border-sky-200 text-xs font-semibold transition">
-            📦 Rastreios
+          <button type="button" onclick="openTrackingBoardModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#DCF8C6] hover:bg-[#25D366]/25 text-[#075E54] border border-[#25D366]/40 text-xs font-semibold transition">
+            📦 Acompanhar
           </button>
 
-          <button type="button" id="headerMyOrdersBtn" onclick="openMyOrdersModal('summary')" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition">
+          <button type="button" id="headerMyOrdersBtn" onclick="openMyOrdersModal('summary')" class="px-3 py-2 rounded-lg bg-[#E7FFDB] hover:bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/40 text-xs sm:text-sm font-semibold transition">
             Meus Pedidos (<span id="headerOrderCount">0</span>)
           </button>
           <button type="button" id="headerLogoutBtn" onclick="logoutClient()" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs" title="Sair da conta">
@@ -176,12 +176,12 @@
     </header>
 
     <!-- Barra Cliente Logado -->
-    <div id="loggedClientBar" class="hidden bg-gradient-to-r from-sky-100/80 to-emerald-100/80 border-b border-sky-200">
+    <div id="loggedClientBar" class="hidden bg-gradient-to-r from-[#DCF8C6] to-white border-b border-[#25D366]/40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
           <span class="text-slate-500">Logado: <strong id="loggedClientName" class="text-slate-900"></strong></span>
-          <span id="loggedClientTotalSignalsBadge" class="px-2.5 py-0.5 rounded-full bg-white text-emerald-700 border border-sky-200 font-bold">
+          <span id="loggedClientTotalSignalsBadge" class="px-2.5 py-0.5 rounded-full bg-white text-[#075E54] border border-[#25D366]/40 font-bold">
             Sinais: 0 pçs (R$ 0,00)
           </span>
           <span id="loggedClientReadyBadge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold">
@@ -192,10 +192,10 @@
           <span id="loggedClientCreditBadge" class="hidden px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-300 font-semibold">
             Crédito: R$ 0,00
           </span>
-          <button type="button" onclick="openMyOrdersModal('summary')" class="text-sky-800 hover:underline font-bold">
+          <button type="button" onclick="openMyOrdersModal('summary')" class="text-[#075E54] hover:underline font-bold">
             📊 Extrato & Quitação (Até Seg 22:00) &rarr;
           </button>
-          <button type="button" onclick="openMyOrdersModal('paid')" class="text-emerald-600 hover:underline font-semibold">
+          <button type="button" onclick="openMyOrdersModal('paid')" class="text-[#128C7E] hover:underline font-semibold">
             Quitados (<span id="loggedClientPaidCount">0</span>)
           </button>
         </div>
@@ -203,7 +203,7 @@
     </div>
 
     <!-- Banner Pausa Sábado 15h e Domingo -->
-    <div id="weekendPurchasesPausedBanner" class="hidden bg-sky-950 text-white border-b border-sky-700">
+    <div id="weekendPurchasesPausedBanner" class="hidden bg-[#075E54] text-white border-b border-[#128C7E]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2.5">
           <span class="text-lg">🗓️</span>
@@ -211,7 +211,7 @@
             <strong id="weekendBannerTitle">Rateio encerrado / pausado:</strong> Novas reservas estão pausadas até <strong id="weekendReopenCountdown" class="font-mono underline">--d --h --m --s</strong> (<span id="weekendNextOpenLabel">próxima abertura</span>). Você pode consultar seus pedidos e realizar o pagamento normalmente!
           </p>
         </div>
-        <button type="button" onclick="openMyOrdersModal('summary')" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white font-bold shrink-0">
+        <button type="button" onclick="openMyOrdersModal('summary')" class="px-4 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-bold shrink-0">
           Ver Meus Pedidos / Pagar &rarr;
         </button>
       </div>
@@ -234,28 +234,28 @@
     </div>
 
     <!-- Hero / Regras -->
-    <section class="bg-gradient-to-b from-sky-100/70 via-sky-50/40 to-white border-b border-sky-200/70 py-6">
+    <section class="bg-gradient-to-b from-[#DCF8C6]/80 via-[#E7FFDB]/60 to-white border-b border-[#25D366]/40 py-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span id="heroCycleTag" class="px-2 h-7 rounded-lg bg-sky-100 text-sky-900 font-extrabold text-xs flex items-center justify-center shrink-0">#01</span>
+          <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span id="heroCycleTag" class="px-2 h-7 rounded-lg bg-[#DCF8C6] text-[#075E54] font-extrabold text-xs flex items-center justify-center shrink-0">#01</span>
             <div>
               <h3 id="heroCycleTitle" class="font-semibold text-sm text-slate-900">Ciclo do Rateio (Seg 00:00 a Sáb 15:00)</h3>
               <p id="heroCycleDesc" class="text-xs text-slate-500 mt-0.5">Pedido mínimo de <strong>3 peças</strong> (sinal). Produtos em ordem alfabética (A–Z). Após o fechamento fica aberto para consulta e quitação.</p>
             </div>
           </div>
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 font-bold text-sm flex items-center justify-center shrink-0">10</span>
+          <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#DCF8C6] text-[#128C7E] font-bold text-sm flex items-center justify-center shrink-0">10</span>
             <div>
               <h3 class="font-semibold text-sm text-slate-900">Boxes de 10 Peças (Água Bacteriostática Livre)</h3>
               <p class="text-xs text-slate-500 mt-0.5">Completou 10 peças, habilita quitação (prazo até <strong>Segunda 22:00</strong>). <strong>Água Bacteriostática</strong> não precisa fechar 10 peças — já libera na hora!</p>
             </div>
           </div>
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 flex items-start gap-3">
-            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-800 font-bold text-sm flex items-center justify-center shrink-0">📦</span>
+          <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#DCF8C6] text-[#075E54] font-bold text-sm flex items-center justify-center shrink-0">📦</span>
             <div>
-              <h3 class="font-semibold text-sm text-slate-900">Taxa de Manuseio e Embalo (Não é Frete)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Valor fixo cobrado na quitação sobre os itens fechados: <strong>R$ 39,99</strong> por pedido. <em>Refere-se apenas a manuseio/embalo e não inclui envio/frete.</em></p>
+              <h3 class="font-semibold text-sm text-slate-900">Taxa de Manuseio e Envio</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Valor fixo cobrado na quitação sobre os itens fechados: <strong>R$ 70,00</strong> por pedido. <em>Refere-se apenas a manuseio/envio e não inclui envio/frete.</em></p>
             </div>
           </div>
         </div>
@@ -264,19 +264,19 @@
         <div class="mt-6 flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <input id="searchInput" type="text" placeholder="Buscar produto por nome ou categoria (ordem alfabética A-Z)..." oninput="renderCatalog()"
-              class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
+              class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
           </div>
           <select id="categoryFilter" onchange="renderCatalog()"
-            class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none">
+            class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none">
             <option value="ALL">Todas as Categorias</option>
           </select>
           <select id="statusFilter" onchange="renderCatalog()"
-            class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none">
+            class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none">
             <option value="ALL">Todos os Produtos (A–Z)</option>
             <option value="HAS_COMPLETED">Com Box já Fechado / Liberado</option>
             <option value="ALMOST_FULL">Quase Fechando Box (7 a 9/10)</option>
           </select>
-          <button type="button" onclick="openTrackingBoardModal()" class="lg:hidden px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-emerald-700 border border-sky-200 text-xs font-semibold">
+          <button type="button" onclick="openTrackingBoardModal()" class="lg:hidden px-4 py-2.5 rounded-xl bg-[#DCF8C6] hover:bg-[#25D366]/25 text-[#075E54] border border-[#25D366]/40 text-xs font-semibold">
             📦 Consultar Rastreios e Envios
           </button>
         </div>
@@ -286,11 +286,11 @@
     <!-- Catálogo -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
       <div id="loadingState" class="text-center py-16">
-        <div class="inline-block w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+        <div class="inline-block w-8 h-8 border-4 border-[#25D366] border-t-transparent rounded-full animate-spin"></div>
         <p class="text-slate-500 text-sm mt-3">Sincronizando produtos, clientes e boxes em tempo real...</p>
       </div>
 
-      <div id="emptyState" class="hidden text-center py-16 bg-white border border-sky-200/80 shadow-sm rounded-2xl">
+      <div id="emptyState" class="hidden text-center py-16 bg-white border border-[#25D366]/40 shadow-sm rounded-2xl">
         <p class="text-slate-900 font-semibold">Nenhum produto encontrado</p>
         <p class="text-slate-500 text-sm mt-1">Aguarde o cadastro de produtos ou ajuste os filtros de busca.</p>
       </div>
@@ -299,32 +299,32 @@
     </main>
 
     <!-- Rodapé Oficial Tonelada Tecnologia -->
-    <footer class="bg-white border-t border-sky-200/80 text-slate-500 py-5 px-4 text-center text-xs mt-auto">
+    <footer class="bg-white border-t border-[#25D366]/40 text-slate-500 py-5 px-4 text-center text-xs mt-auto">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
         <span>© Super Lab — Todos os direitos reservados</span>
         <span>
-          Desenvolvido pela <strong class="text-emerald-700 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
+          Desenvolvido pela <strong class="text-[#075E54] font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
         </span>
       </div>
     </footer>
 
     <!-- BARRA FLUTUANTE DO CARRINHO -->
     <div id="floatingCartBar" class="hidden fixed bottom-4 inset-x-4 z-40 max-w-3xl mx-auto">
-      <div class="bg-slate-900 text-white rounded-2xl p-3.5 sm:px-5 shadow-2xl border border-emerald-400/50 flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-[#075E54] text-white rounded-2xl p-3.5 sm:px-5 shadow-2xl border border-[#25D366] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-sky-50/800 text-white flex items-center justify-center font-extrabold text-base shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-[#25D366] hover:bg-[#E7FFDB]0 text-white flex items-center justify-center font-extrabold text-base shrink-0">
             🛒
           </div>
           <div>
-            <p class="text-xs text-emerald-300 font-semibold">
+            <p class="text-xs text-[#DCF8C6] font-semibold">
               <span id="floatingCartPieces">0</span> peça(s) • <span id="floatingCartMinInfo">Mínimo 3 peças</span>
             </p>
             <p class="text-sm sm:text-base font-extrabold text-white">
-              Total dos Sinais PIX: <span id="floatingCartTotal" class="text-emerald-400">R$ 0,00</span>
+              Total dos Sinais PIX: <span id="floatingCartTotal" class="text-[#25D366]">R$ 0,00</span>
             </p>
           </div>
         </div>
-        <button type="button" onclick="openCartModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-sky-50/800 text-white font-bold text-xs sm:text-sm transition shadow-md">
+        <button type="button" onclick="openCartModal()" class="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-bold text-xs sm:text-sm transition shadow-md">
           Abrir Carrinho &rarr;
         </button>
       </div>
@@ -333,12 +333,12 @@
 
   <!-- MODAL CARRINHO -->
   <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white border border-sky-200 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="flex justify-between items-start gap-3 border-b border-sky-200 pb-3.5 shrink-0">
+    <div class="bg-white border border-[#25D366]/40 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex justify-between items-start gap-3 border-b border-[#25D366]/40 pb-3.5 shrink-0">
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-100 text-sky-900">🛒 Carrinho de Reservas</span>
-            <span id="cartCycleTag" class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-900 text-white">Rateio #01</span>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#DCF8C6] text-[#075E54]">🛒 Carrinho de Reservas</span>
+            <span id="cartCycleTag" class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#075E54] text-white">Rateio #01</span>
           </div>
           <h2 class="text-lg font-bold text-slate-900 mt-1">Finalizar Reservas & Pagar Sinais</h2>
         </div>
@@ -350,8 +350,8 @@
 
   <!-- MODAL ÁREA DO CLIENTE -->
   <div id="myOrdersModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white border border-sky-200 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-sky-200 flex items-center justify-between shrink-0">
+    <div class="bg-white border border-[#25D366]/40 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#25D366]/40 flex items-center justify-between shrink-0">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Minha Conta — Super Lab</h2>
           <p id="myOrdersSubtitle" class="text-xs text-slate-500"></p>
@@ -359,8 +359,8 @@
         <button type="button" onclick="closeMyOrdersModal()" class="text-slate-500 hover:opacity-75 text-2xl leading-none">&times;</button>
       </div>
 
-      <div class="flex flex-wrap border-b border-sky-200 px-6 gap-x-5 gap-y-1 bg-emerald-50/50 shrink-0">
-        <button type="button" onclick="switchClientPortalTab('summary')" id="clientTab-summary" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 text-sky-800 border-emerald-600 whitespace-nowrap">
+      <div class="flex flex-wrap border-b border-[#25D366]/40 px-6 gap-x-5 gap-y-1 bg-[#E7FFDB]/70 shrink-0">
+        <button type="button" onclick="switchClientPortalTab('summary')" id="clientTab-summary" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 text-[#075E54] border-[#25D366] whitespace-nowrap">
           📊 Extrato & Quitação (Prazo Seg 22:00)
         </button>
         <button type="button" onclick="switchClientPortalTab('active')" id="clientTab-active" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-700 whitespace-nowrap">
@@ -370,7 +370,7 @@
           ✅ Somente Compras Quitadas
         </button>
         <button type="button" onclick="switchClientPortalTab('tracking')" id="clientTab-tracking" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-700 whitespace-nowrap">
-          📦 Rastreios e Envios
+          📦 Acompanhar Rateios & Envios
         </button>
       </div>
 
@@ -380,8 +380,8 @@
 
   <!-- MODAL MURAL DE RASTREIOS -->
   <div id="trackingBoardModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white border border-sky-200 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-sky-200 flex items-center justify-between shrink-0">
+    <div class="bg-white border border-[#25D366]/40 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#25D366]/40 flex items-center justify-between shrink-0">
         <div>
           <h2 class="text-lg font-bold text-slate-900">📦 Rastreios e Envios por Rateio / Data de Fechamento</h2>
           <p class="text-xs text-slate-500">Consulte as informações de envio atualizadas pelos administradores separadas por ciclo de rateio e data de fechamento.</p>
@@ -389,9 +389,9 @@
         <button type="button" onclick="closeTrackingBoardModal()" class="text-slate-500 hover:opacity-75 text-2xl leading-none">&times;</button>
       </div>
 
-      <div class="px-6 py-3 bg-emerald-50/50 border-b border-sky-200 flex flex-col sm:flex-row gap-3 shrink-0">
+      <div class="px-6 py-3 bg-[#E7FFDB]/70 border-b border-[#25D366]/40 flex flex-col sm:flex-row gap-3 shrink-0">
         <input id="publicTrackingSearch" type="text" oninput="renderPublicTrackingBoard()" placeholder="Filtrar por nome do produto, número do rateio ou data..."
-          class="flex-1 bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3.5 py-2 text-xs outline-none" />
+          class="flex-1 bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3.5 py-2 text-xs outline-none" />
       </div>
 
       <div id="publicTrackingBody" class="flex-1 min-h-0 overflow-y-auto p-6 custom-scrollbar space-y-5"></div>
@@ -400,11 +400,11 @@
 
   <!-- MODAL PAINEL ADMINISTRATIVO -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white border border-sky-200 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-sky-200 flex items-center justify-between gap-2 shrink-0">
+    <div class="bg-white border border-[#25D366]/40 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#25D366]/40 flex items-center justify-between gap-2 shrink-0">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Painel Administrativo — Super Lab (<span id="adminHeaderCycleLabel">Rateio #01</span>)</h2>
-          <p id="loggedAdminBanner" class="hidden text-xs text-emerald-600 font-medium"></p>
+          <p id="loggedAdminBanner" class="hidden text-xs text-[#128C7E] font-medium"></p>
         </div>
         <div class="flex items-center gap-3">
           <button type="button" id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs">
@@ -420,46 +420,46 @@
         <div>
           <label class="block text-xs text-slate-700 mb-1">E-mail do Administrador</label>
           <input id="adminEmailInput" type="email" value="admin@rateio.com" placeholder="admin@rateio.com"
-            class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
+            class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
         </div>
         <div>
           <label class="block text-xs text-slate-700 mb-1">Senha Individual</label>
           <input id="adminPasswordInput" type="password" placeholder="Senha (inicial: admin123)"
-            class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
+            class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl px-4 py-2.5 text-sm outline-none" />
         </div>
-        <button type="button" onclick="loginAdmin()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-sky-50/800 text-white font-semibold text-sm">
+        <button type="button" onclick="loginAdmin()" class="w-full py-2.5 rounded-xl bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-semibold text-sm">
           Acessar Painel
         </button>
       </div>
 
       <!-- Conteúdo Admin Logado -->
       <div id="adminDashboardView" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
-        <div class="flex flex-wrap items-center border-b border-sky-200 px-4 sm:px-6 py-2 gap-1.5 sm:gap-2 bg-emerald-50/50 shrink-0">
-          <button type="button" onclick="switchAdminTab('unpaid')" id="tab-unpaid" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-600 bg-emerald-600 text-white transition">
+        <div class="flex flex-wrap items-center border-b border-[#25D366]/40 px-4 sm:px-6 py-2 gap-1.5 sm:gap-2 bg-[#E7FFDB]/70 shrink-0">
+          <button type="button" onclick="switchAdminTab('unpaid')" id="tab-unpaid" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366] bg-[#25D366] text-white transition">
             ⚠️ Pendentes Quitação (<span id="adminUnpaidBadgeCount">0</span>)
           </button>
-          <button type="button" onclick="switchAdminTab('tracking')" id="tab-tracking" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+          <button type="button" onclick="switchAdminTab('tracking')" id="tab-tracking" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition">
             📦 Rastreios e Envios
           </button>
-          <button type="button" onclick="switchAdminTab('closings')" id="tab-closings" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+          <button type="button" onclick="switchAdminTab('closings')" id="tab-closings" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition">
             Boxes & Quitação (PIX / Cartão)
           </button>
-          <button type="button" onclick="switchAdminTab('clients')" id="tab-clients" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+          <button type="button" onclick="switchAdminTab('clients')" id="tab-clients" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition">
             Pedidos por Cliente
           </button>
-          <button type="button" onclick="switchAdminTab('weekly')" id="tab-weekly" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+          <button type="button" onclick="switchAdminTab('weekly')" id="tab-weekly" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition">
             Rateios & Arrecadação (Seg–Sáb 15h)
           </button>
-          <button type="button" onclick="switchAdminTab('products')" id="tab-products" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+          <button type="button" onclick="switchAdminTab('products')" id="tab-products" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition">
             Cadastrar Produto (1 a 1)
           </button>
-          <button type="button" onclick="switchAdminTab('bulk')" id="tab-bulk" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+          <button type="button" onclick="switchAdminTab('bulk')" id="tab-bulk" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition">
             Cadastro em Lote (+100)
           </button>
-          <button type="button" onclick="switchAdminTab('settings')" id="tab-settings" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+          <button type="button" onclick="switchAdminTab('settings')" id="tab-settings" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition">
             ❖ Chave PIX & Config
           </button>
-          <button type="button" onclick="switchAdminTab('admins')" id="tab-admins" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition">
+          <button type="button" onclick="switchAdminTab('admins')" id="tab-admins" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition">
             Admins & Auditoria
           </button>
         </div>
@@ -475,14 +475,14 @@
                 </p>
               </div>
               <input id="adminUnpaidSearch" type="text" oninput="renderAdminUnpaidList()" placeholder="Pesquisar cliente, telefone, e-mail ou produto..."
-                class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3.5 py-2 text-xs w-full sm:w-72 outline-none" />
+                class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3.5 py-2 text-xs w-full sm:w-72 outline-none" />
             </div>
             <div id="adminUnpaidList" class="space-y-3"></div>
           </div>
 
           <!-- ABA RASTREIOS -->
           <div id="view-tracking" class="hidden space-y-5">
-            <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="font-bold text-slate-900 text-sm">📦 Rastreios e Envios (Agrupados por Data de Fechamento do Rateio)</h3>
                 <p class="text-xs text-slate-500 mt-0.5">
@@ -490,15 +490,49 @@
                 </p>
               </div>
               <input id="adminTrackingSearch" type="text" oninput="renderAdminTracking()" placeholder="Buscar produto, data ou status..."
-                class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-1.5 text-xs w-full sm:w-64 outline-none" />
+                class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-1.5 text-xs w-full sm:w-64 outline-none" />
             </div>
             <div id="adminTrackingList" class="space-y-5"></div>
           </div>
 
           <!-- ABA CHAVE PIX & CONFIG -->
           <div id="view-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <!-- CONFIGURAÇÃO DE HORÁRIO DE ABERTURA E FECHAMENTO DO RATEIO -->
-            <div class="lg:col-span-2 bg-white border-2 border-emerald-400/70 shadow-sm rounded-xl p-5 space-y-4">
+            
+            <!-- VALOR DE RESERVA (SINAL) DETERMINADO PELO ADMIN -->
+            <div class="lg:col-span-2 bg-white border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">💰 Valor de Reserva (Sinal por Peça) & Taxa Fixa de Manuseio/Envio</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">
+                    Defina o valor padrão da reserva (sinal) cobrado por cada peça no carrinho. A taxa de manuseio e envio é fixa em <strong>R$ 70,00</strong>.
+                  </p>
+                </div>
+                <span id="adminDepositBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#DCF8C6] text-[#075E54] border border-[#25D366]">
+                  Reserva atual: R$ 20,00 / peça
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Valor da Reserva / Sinal por Peça (R$) *</label>
+                  <input id="settingDefaultDeposit" type="number" step="0.01" min="0.01" value="20.00"
+                    class="w-full bg-white border border-[#25D366]/60 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-sm font-bold outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Taxa de Manuseio e Envio (Fixa)</label>
+                  <input type="text" readonly value="R$ 70,00 (Fixa por pedido)"
+                    class="w-full bg-[#E7FFDB] border border-[#25D366]/40 text-[#075E54] rounded-lg px-3 py-2 text-xs font-bold outline-none" />
+                </div>
+                <div>
+                  <button type="button" onclick="saveDepositSettings()"
+                    class="w-full py-2.5 px-4 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs transition shadow-sm">
+                    Salvar Valor de Reserva (Senha Admin)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONFIGURAÇÃO DE HORÁRIO DE ABERTURA E FECHAMENTO DO RATEIO -->
+            <div class="lg:col-span-2 bg-white border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-sm text-slate-900">⏰ Horário de Abertura e Fechamento do Rateio (Controle Admin)</h3>
@@ -506,7 +540,7 @@
                     Defina o dia e a hora exata em que o rateio abre e fecha toda semana, ou force a abertura/fechamento manual imediato a qualquer momento.
                   </p>
                 </div>
-                <span id="adminScheduleStatusBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <span id="adminScheduleStatusBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-[#DCF8C6] text-emerald-800 border border-emerald-300">
                   ● Rateio Aberto
                 </span>
               </div>
@@ -514,7 +548,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Modo de Operação *</label>
-                  <select id="settingScheduleMode" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold">
+                  <select id="settingScheduleMode" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold">
                     <option value="AUTO">Automático (Por Dia/Hora)</option>
                     <option value="FORCE_OPEN">Forçar ABERTO Agora</option>
                     <option value="FORCE_CLOSED">Forçar FECHADO Agora</option>
@@ -522,7 +556,7 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Dia de Abertura *</label>
-                  <select id="settingOpenDay" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs">
+                  <select id="settingOpenDay" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs">
                     <option value="0">Domingo</option>
                     <option value="1" selected>Segunda-feira</option>
                     <option value="2">Terça-feira</option>
@@ -534,11 +568,11 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Hora de Abertura *</label>
-                  <input id="settingOpenTime" type="time" value="00:00" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
+                  <input id="settingOpenTime" type="time" value="00:00" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Dia de Fechamento *</label>
-                  <select id="settingCloseDay" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs">
+                  <select id="settingCloseDay" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs">
                     <option value="0">Domingo</option>
                     <option value="1">Segunda-feira</option>
                     <option value="2">Terça-feira</option>
@@ -550,21 +584,21 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Hora de Fechamento *</label>
-                  <input id="settingCloseTime" type="time" value="15:00" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
+                  <input id="settingCloseTime" type="time" value="15:00" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span id="schedulePreviewText" class="text-xs text-sky-800 font-semibold">
+                <span id="schedulePreviewText" class="text-xs text-[#075E54] font-semibold">
                   Janela configurada: Segunda-feira às 00:00 até Sábado às 15:00
                 </span>
-                <button type="button" onclick="saveScheduleSettings()" class="px-5 py-2.5 rounded-lg bg-sky-900 hover:bg-sky-800 text-white font-bold text-xs transition shadow-sm">
+                <button type="button" onclick="saveScheduleSettings()" class="px-5 py-2.5 rounded-lg bg-[#075E54] hover:bg-[#128C7E] text-white font-bold text-xs transition shadow-sm">
                   Salvar Horário do Rateio (Exige Senha Admin)
                 </button>
               </div>
             </div>
 
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-5 space-y-3.5">
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-5 space-y-3.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-bold text-sm text-slate-900">❖ Cadastro da Chave PIX Recebedora & WhatsApp do Admin</h3>
                 <span id="pixActiveStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">Verificando...</span>
@@ -576,7 +610,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label class="block text-xs text-slate-700 mb-1">Tipo da Chave PIX *</label>
-                  <select id="settingPixType" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs">
+                  <select id="settingPixType" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs">
                     <option value="CPF">CPF</option>
                     <option value="CNPJ">CNPJ</option>
                     <option value="EMAIL">E-mail</option>
@@ -586,49 +620,49 @@
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs text-slate-700 mb-1">Chave PIX Recebedora *</label>
-                  <input id="settingPixKey" type="text" placeholder="Ex: 12.345.678/0001-99 ou seuemail@pix.com" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono outline-none" />
+                  <input id="settingPixKey" type="text" placeholder="Ex: 12.345.678/0001-99 ou seuemail@pix.com" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs font-mono outline-none" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs text-slate-700 mb-1">Nome do Titular / Recebedor *</label>
-                  <input id="settingPixReceiverName" type="text" placeholder="Ex: Super Lab" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                  <input id="settingPixReceiverName" type="text" placeholder="Ex: Super Lab" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs" />
                 </div>
                 <div>
                   <label class="block text-xs text-slate-700 mb-1">Cidade do Titular *</label>
-                  <input id="settingPixCity" type="text" value="SAO PAULO" placeholder="Ex: SAO PAULO" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                  <input id="settingPixCity" type="text" value="SAO PAULO" placeholder="Ex: SAO PAULO" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs" />
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs text-slate-700 mb-1">WhatsApp do Admin (para Cartão de Crédito / Suporte)</label>
-                <input id="settingStoreWhatsapp" type="text" placeholder="Ex: 5511999998888" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                <input id="settingStoreWhatsapp" type="text" placeholder="Ex: 5511999998888" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs" />
               </div>
 
-              <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white font-bold text-xs transition">
+              <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-bold text-xs transition">
                 Salvar Chave PIX e Contato (Exige Senha Admin)
               </button>
             </div>
 
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-5 space-y-3">
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-5 space-y-3">
               <h3 class="font-bold text-sm text-slate-900">Envio de E-mail Automático (Fechamento Sábado 15:00)</h3>
               <p class="text-[11px] text-slate-500 leading-relaxed">
-                Crie uma conta grátis em <strong>emailjs.com</strong>, crie um template com <code class="text-sky-800">{{to_email}}</code>, <code class="text-sky-800">{{subject}}</code> e <code class="text-sky-800">{{message}}</code> e cole os 3 códigos abaixo:
+                Crie uma conta grátis em <strong>emailjs.com</strong>, crie um template com <code class="text-[#075E54]">{{to_email}}</code>, <code class="text-[#075E54]">{{subject}}</code> e <code class="text-[#075E54]">{{message}}</code> e cole os 3 códigos abaixo:
               </p>
               <div>
                 <label class="block text-xs text-slate-700 mb-1">EmailJS Public Key</label>
-                <input id="settingEmailJsPublicKey" type="text" placeholder="Ex: user_xxxxxxxxxxxx" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
+                <input id="settingEmailJsPublicKey" type="text" placeholder="Ex: user_xxxxxxxxxxxx" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
               </div>
               <div>
                 <label class="block text-xs text-slate-700 mb-1">EmailJS Service ID</label>
-                <input id="settingEmailJsServiceId" type="text" placeholder="Ex: service_xxxxxxx" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
+                <input id="settingEmailJsServiceId" type="text" placeholder="Ex: service_xxxxxxx" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
               </div>
               <div>
                 <label class="block text-xs text-slate-700 mb-1">EmailJS Template ID</label>
-                <input id="settingEmailJsTemplateId" type="text" placeholder="Ex: template_xxxxxxx" class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
+                <input id="settingEmailJsTemplateId" type="text" placeholder="Ex: template_xxxxxxx" class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs font-mono" />
               </div>
-              <button type="button" onclick="saveEmailJsSettings()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white font-semibold text-xs">
+              <button type="button" onclick="saveEmailJsSettings()" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-semibold text-xs">
                 Salvar Configuração de E-mail
               </button>
             </div>
@@ -636,14 +670,14 @@
 
           <!-- ABA RATEIOS & ARRECADAÇÃO -->
           <div id="view-weekly" class="hidden space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4">
               <div>
                 <h3 class="font-bold text-slate-900 text-base">Ciclos de Rateio Numerados (Segunda 00:00 até Sábado 15:00)</h3>
                 <p class="text-xs text-slate-500">Cada semana é numerada sequencialmente a partir do Rateio #01. Fecha sábado às 15:00 e abre novo ciclo na segunda às 00:00.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <select id="weeklySelector" onchange="renderWeeklyRevenue()" class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold"></select>
-                <button type="button" onclick="triggerWeeklyReportEmail(true)" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs">
+                <select id="weeklySelector" onchange="renderWeeklyRevenue()" class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs font-semibold"></select>
+                <button type="button" onclick="triggerWeeklyReportEmail(true)" class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs">
                   Enviar Lista de Boxes Fechados Agora
                 </button>
               </div>
@@ -651,13 +685,33 @@
 
             <div id="weeklySummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl overflow-hidden">
-              <div class="px-4 py-3 border-b border-sky-200 bg-emerald-50/50 flex justify-between items-center">
+            <!-- RELATÓRIO DE TODOS OS CLIENTES POR NÚMERO DE RATEIO -->
+            <div class="bg-white border-2 border-[#25D366] shadow-sm rounded-xl overflow-hidden">
+              <div class="px-4 py-3.5 border-b border-[#25D366]/40 bg-[#E7FFDB] flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 class="text-sm font-bold text-[#075E54]">📑 Relatório Completo de Clientes por Número de Rateio (<span id="rateioClientsReportTitle">Rateio #01</span>)</h4>
+                  <p class="text-xs text-slate-600">Lista consolidada de todos os clientes que compraram no rateio selecionado acima, com produtos, quantidades, sinais, valores totais e status.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="exportRateioClientsCSV()" class="px-3.5 py-2 rounded-lg bg-[#075E54] hover:bg-[#128C7E] text-white font-bold text-xs transition">
+                    ⬇️ Baixar Planilha (CSV)
+                  </button>
+                  <button type="button" onclick="printRateioClientsReport()" class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs transition">
+                    🖨️ Imprimir / PDF Relatório
+                  </button>
+                </div>
+              </div>
+              <div id="rateioClientsReportBody" class="p-4 overflow-x-auto"></div>
+            </div>
+
+
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl overflow-hidden">
+              <div class="px-4 py-3 border-b border-[#25D366]/40 bg-[#E7FFDB]/70 flex justify-between items-center">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Histórico de Todos os Rateios Numerados</h4>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200">
+                  <thead class="bg-[#E7FFDB] text-slate-600 border-b border-[#25D366]/40">
                     <tr>
                       <th class="p-3">Rateio / Período (Seg 00:00 a Sáb 15:00)</th>
                       <th class="p-3">Reservas no Ciclo</th>
@@ -667,7 +721,7 @@
                       <th class="p-3 text-center">Relatório E-mail</th>
                     </tr>
                   </thead>
-                  <tbody id="weeklyHistoryTable" class="divide-y border-sky-200"></tbody>
+                  <tbody id="weeklyHistoryTable" class="divide-y border-[#25D366]/40"></tbody>
                 </table>
               </div>
             </div>
@@ -675,13 +729,13 @@
 
           <!-- ABA CLIENTES -->
           <div id="view-clients" class="hidden space-y-5">
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 space-y-3">
               <div>
                 <h3 class="font-bold text-slate-900 text-sm">Gerenciar Pedidos e Forma de Pagamento de Qualquer Cliente</h3>
                 <p class="text-xs text-slate-500">Busque pelo nome, e-mail ou telefone para ver pedidos, confirmar quitação via <strong>PIX</strong> ou <strong>Cartão de Crédito</strong>, adicionar ou excluir produtos.</p>
               </div>
               <input id="adminClientSearch" type="text" oninput="renderAdminClients()" placeholder="Buscar cliente por nome, e-mail ou telefone..."
-                class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3.5 py-2 text-xs outline-none" />
+                class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3.5 py-2 text-xs outline-none" />
             </div>
             <div id="adminClientsList" class="space-y-4"></div>
           </div>
@@ -691,9 +745,9 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h3 class="font-bold text-slate-900">Controle de Boxes (10 peças por Box • Água Bacteriostática Livre)</h3>
-                <p class="text-xs text-slate-500">Boxes completos (10/10) ou Água Bacteriostática já ficam habilitados para cobrar o restante + taxa de manuseio/embalo até Segunda-feira às 22:00. Marque se foi pago via <strong>PIX</strong> ou <strong>Cartão de Crédito</strong>.</p>
+                <p class="text-xs text-slate-500">Boxes completos (10/10) ou Água Bacteriostática já ficam habilitados para cobrar o restante + taxa de manuseio/envio até Segunda-feira às 22:00. Marque se foi pago via <strong>PIX</strong> ou <strong>Cartão de Crédito</strong>.</p>
               </div>
-              <select id="adminClosingFilter" onchange="renderAdminClosings()" class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-1.5 text-xs">
+              <select id="adminClosingFilter" onchange="renderAdminClosings()" class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-1.5 text-xs">
                 <option value="ALL">Todos os Boxes</option>
                 <option value="COMPLETED">Somente Boxes Liberados (10/10 ou Livre)</option>
                 <option value="IN_PROGRESS">Boxes em Andamento (&lt; 10)</option>
@@ -704,8 +758,8 @@
 
           <!-- ABA PRODUTOS -->
           <div id="view-products" class="hidden space-y-6">
-            <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-4 space-y-2 text-xs">
-              <div class="flex items-center gap-2 text-sky-800 font-bold">
+            <div class="bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl p-4 space-y-2 text-xs">
+              <div class="flex items-center gap-2 text-[#075E54] font-bold">
                 <span>📘 Instruções para Cadastro Manual e Correção de Valores — Super Lab (Ordem Alfabética A–Z)</span>
               </div>
               <ol class="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed">
@@ -717,34 +771,34 @@
               </ol>
             </div>
 
-            <form onsubmit="addSingleProduct(event)" class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
+            <form onsubmit="addSingleProduct(event)" class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                 <div class="lg:col-span-2">
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nome do Produto *</label>
                   <input id="prodName" type="text" required placeholder="Ex: Água Bacteriostática 30ml"
-                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                    class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-sky-800 mb-1">Valor do Box (10 pçs) (R$) *</label>
+                  <label class="block text-[11px] font-semibold text-[#075E54] mb-1">Valor do Box (10 pçs) (R$) *</label>
                   <input id="prodBoxPrice" type="number" step="0.01" required placeholder="Ex: 3500.00" oninput="syncPriceFromBox()"
-                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                    class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-sky-800 mb-1">Valor por Peça (R$) *</label>
+                  <label class="block text-[11px] font-semibold text-[#075E54] mb-1">Valor por Peça (R$) *</label>
                   <input id="prodFull" type="number" step="0.01" required placeholder="Ex: 350.00" oninput="syncPriceFromPiece()"
-                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                    class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-emerald-600 mb-1">Valor do Sinal (R$) *</label>
+                  <label class="block text-[11px] font-semibold text-[#128C7E] mb-1">Valor do Sinal (R$) *</label>
                   <input id="prodDeposit" type="number" step="0.01" value="20" required placeholder="20.00"
-                    class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                    class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Categoria & Ação</label>
                   <div class="flex gap-2">
                     <input id="prodCategory" type="text" placeholder="Ex: Geral"
-                      class="w-full bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shrink-0">
+                      class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs shrink-0">
                       Salvar
                     </button>
                   </div>
@@ -752,9 +806,9 @@
               </div>
             </form>
 
-            <div class="overflow-x-auto border border-sky-200 rounded-xl">
+            <div class="overflow-x-auto border border-[#25D366]/40 rounded-xl">
               <table class="w-full text-left text-xs">
-                <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200">
+                <thead class="bg-[#E7FFDB] text-slate-600 border-b border-[#25D366]/40">
                   <tr>
                     <th class="p-3">Produto (A–Z)</th>
                     <th class="p-3">Categoria</th>
@@ -765,15 +819,15 @@
                     <th class="p-3 text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody id="adminProductsTable" class="divide-y border-sky-200"></tbody>
+                <tbody id="adminProductsTable" class="divide-y border-[#25D366]/40"></tbody>
               </table>
             </div>
           </div>
 
           <!-- ABA LOTE -->
           <div id="view-bulk" class="hidden space-y-4">
-            <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-4 space-y-2 text-xs">
-              <div class="flex items-center gap-2 text-sky-800 font-bold">
+            <div class="bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl p-4 space-y-2 text-xs">
+              <div class="flex items-center gap-2 text-[#075E54] font-bold">
                 <span>📗 Instruções para Cadastro em Lote (+100 Produtos) — Super Lab</span>
               </div>
               <p class="text-slate-700">Para cadastrar dezenas ou centenas de produtos de uma só vez, siga este padrão:</p>
@@ -784,11 +838,11 @@
               </ul>
             </div>
 
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4">
               <h3 class="font-bold text-sm text-slate-900">Cole sua lista de produtos abaixo:</h3>
               <textarea id="bulkInput" rows="9" placeholder="Água Bacteriostática 30ml; 20.00; 800.00; 80.00; Insumos&#10;Peptídeo BPC-157 5mg; 20.00; 3500.00; 350.00; Peptídeos"
-                class="w-full mt-3 bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-xl p-3 text-xs font-mono outline-none"></textarea>
-              <button type="button" onclick="importBulkProducts()" class="mt-3 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-sky-50/800 text-white font-semibold text-xs">
+                class="w-full mt-3 bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-xl p-3 text-xs font-mono outline-none"></textarea>
+              <button type="button" onclick="importBulkProducts()" class="mt-3 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-semibold text-xs">
                 Importar Todos os Produtos em Lote Agora
               </button>
             </div>
@@ -796,23 +850,23 @@
 
           <!-- ABA ADMINS & AUDITORIA -->
           <div id="view-admins" class="hidden space-y-6">
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 space-y-3">
               <div>
                 <h3 class="font-bold text-sm text-slate-900">Cadastrar Novo Administrador (Super Lab)</h3>
                 <p class="text-xs text-slate-500">Cada administrador cadastrado terá login individual e receberá a lista de boxes fechados no sábado às 15:00.</p>
               </div>
               <form onsubmit="addNewAdmin(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <input id="newAdminName" type="text" required placeholder="Nome do Admin" class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
-                <input id="newAdminEmail" type="email" required placeholder="E-mail do Admin (receberá relatórios)" class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
-                <input id="newAdminPass" type="password" required minlength="4" placeholder="Senha individual" class="bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs" />
-                <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white font-semibold text-xs">
+                <input id="newAdminName" type="text" required placeholder="Nome do Admin" class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                <input id="newAdminEmail" type="email" required placeholder="E-mail do Admin (receberá relatórios)" class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                <input id="newAdminPass" type="password" required minlength="4" placeholder="Senha individual" class="bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-semibold text-xs">
                   + Cadastrar Admin
                 </button>
               </form>
 
-              <div class="overflow-x-auto border border-sky-200 rounded-xl mt-3">
+              <div class="overflow-x-auto border border-[#25D366]/40 rounded-xl mt-3">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200">
+                  <thead class="bg-[#E7FFDB] text-slate-600 border-b border-[#25D366]/40">
                     <tr>
                       <th class="p-3">Nome</th>
                       <th class="p-3">E-mail (Destino Relatório)</th>
@@ -820,19 +874,19 @@
                       <th class="p-3 text-right">Ações</th>
                     </tr>
                   </thead>
-                  <tbody id="adminsTableBody" class="divide-y border-sky-200"></tbody>
+                  <tbody id="adminsTableBody" class="divide-y border-[#25D366]/40"></tbody>
                 </table>
               </div>
             </div>
 
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl overflow-hidden">
-              <div class="px-4 py-3 border-b border-sky-200 bg-emerald-50/50">
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl overflow-hidden">
+              <div class="px-4 py-3 border-b border-[#25D366]/40 bg-[#E7FFDB]/70">
                 <h3 class="font-bold text-sm text-slate-900">Registro de Auditoria (Alterações por Administrador)</h3>
                 <p class="text-xs text-slate-500">Histórico completo de quem adicionou, alterou ou excluiu registros no painel.</p>
               </div>
               <div class="overflow-x-auto max-h-80 custom-scrollbar">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200 sticky top-0">
+                  <thead class="bg-[#E7FFDB] text-slate-600 border-b border-[#25D366]/40 sticky top-0">
                     <tr>
                       <th class="p-3">Data / Hora</th>
                       <th class="p-3">Administrador</th>
@@ -840,7 +894,7 @@
                       <th class="p-3">Detalhes</th>
                     </tr>
                   </thead>
-                  <tbody id="auditLogsTableBody" class="divide-y border-sky-200"></tbody>
+                  <tbody id="auditLogsTableBody" class="divide-y border-[#25D366]/40"></tbody>
                 </table>
               </div>
             </div>
@@ -879,7 +933,8 @@
       auditLogs: "nuoan_audit_logs",
       weeklyReports: "nuoan_weekly_reports",
       boxTrackings: "nuoan_box_trackings",
-      config: "nuoan_config"
+      config: "nuoan_config",
+      rateioInfo: "nuoan_rateio_info"
     };
 
     const BRAND_NAME = "Super Lab";
@@ -895,6 +950,7 @@
     let auditLogs = [];
     let weeklyReports = {};
     let boxTrackings = {};
+    let rateioInfoMap = {};
     let storeConfig = {
       pixType: "CPF",
       pixKey: "",
@@ -908,7 +964,8 @@
       openDay: 1,
       openTime: "00:00",
       closeDay: 6,
-      closeTime: "15:00"
+      closeTime: "15:00",
+      defaultDepositPrice: 20.00
     };
 
     let cart = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "_cart") || "{}");
@@ -927,6 +984,13 @@
       return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
     };
 
+
+    function getDepositAmount(product) {
+      const cfgVal = Number(storeConfig.defaultDepositPrice);
+      if (!isNaN(cfgVal) && cfgVal > 0) return cfgVal;
+      return Number(product?.depositPrice || 20);
+    }
+
     function isNoBoxLimitProduct(productName) {
       const normalized = (productName || "")
         .normalize("NFD")
@@ -943,7 +1007,7 @@
 
     function calculateHandlingFee(readyPiecesCount) {
       if (readyPiecesCount <= 0) return 0;
-      return 39.99;
+      return 70.00;
     }
 
     function getBrazilDate() {
@@ -1205,7 +1269,7 @@
           adminBadge.className = "text-[11px] font-extrabold px-3 py-1 rounded-full bg-red-100 text-red-800 border border-red-300";
           adminBadge.textContent = sched.mode === "FORCE_CLOSED" ? "● Fechado Manualmente" : "● Fechado (Fora do Horário)";
         } else {
-          adminBadge.className = "text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+          adminBadge.className = "text-[11px] font-extrabold px-3 py-1 rounded-full bg-[#DCF8C6] text-emerald-800 border border-emerald-300";
           adminBadge.textContent = sched.mode === "FORCE_OPEN" ? "● Aberto Manualmente" : "● Rateio Aberto";
         }
       }
@@ -1281,7 +1345,7 @@
       document.getElementById("gateRegisterForm").classList.toggle("hidden", !isRegister);
       document.getElementById("gateLoginForm").classList.toggle("hidden", isRegister);
 
-      const activeCls = "text-sm font-bold text-sky-800 border-b-2 border-emerald-600 pb-1";
+      const activeCls = "text-sm font-bold text-[#075E54] border-b-2 border-[#25D366] pb-1";
       const inactiveCls = "text-sm font-bold text-slate-400 hover:text-slate-700 pb-1";
 
       document.getElementById("gateTabRegister").className = isRegister ? activeCls : inactiveCls;
@@ -1393,7 +1457,7 @@
       });
       const activeEl = document.getElementById(`clientTab-${tab}`);
       if (activeEl) {
-        activeEl.className = "client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 text-sky-800 border-emerald-600 whitespace-nowrap";
+        activeEl.className = "client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 text-[#075E54] border-[#25D366] whitespace-nowrap";
       }
       renderMyOrders();
     };
@@ -1416,7 +1480,7 @@
         const p = products.find(item => item.id === productId);
         if (!p) return;
 
-        const subtotalDeposit = Number(p.depositPrice || 0) * count;
+        const subtotalDeposit = getDepositAmount(p) * count;
         const subtotalFull = Number(p.fullPrice || 0) * count;
         totalPieces += count;
         totalDeposit += subtotalDeposit;
@@ -1474,7 +1538,7 @@
 
       if (qtyEl) qtyEl.textContent = next;
       if (btnTotalEl && p) {
-        btnTotalEl.textContent = formatBRL(Number(p.depositPrice || 0) * next);
+        btnTotalEl.textContent = formatBRL(getDepositAmount(p) * next);
       }
     };
 
@@ -1535,10 +1599,10 @@
               }
             </p>
             <div class="flex flex-wrap justify-center gap-2 pt-2">
-              <button type="button" onclick="closeCartModal()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-sky-50/800 text-white text-xs font-semibold">
+              <button type="button" onclick="closeCartModal()" class="px-5 py-2 rounded-xl bg-[#25D366] hover:bg-[#E7FFDB]0 text-white text-xs font-semibold">
                 Voltar ao Catálogo
               </button>
-              <button type="button" onclick="closeCartModal(); openMyOrdersModal('summary');" class="px-5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+              <button type="button" onclick="closeCartModal(); openMyOrdersModal('summary');" class="px-5 py-2 rounded-xl bg-[#E7FFDB] hover:bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/40 text-xs font-semibold">
                 Ir para Meus Pedidos / Pagar
               </button>
             </div>
@@ -1559,8 +1623,8 @@
       );
 
       body.innerHTML = `
-        <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
-          <span class="font-bold text-sky-800">Ciclo: ${currentCycle.shortTitle}</span>
+        <div class="bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
+          <span class="font-bold text-[#075E54]">Ciclo: ${currentCycle.shortTitle}</span>
           <span class="text-slate-500">${paused ? `Reabre ${getScheduleWindowInfo().nextOpenText}` : `Aberto (${getScheduleWindowInfo().shortSummary})`}</span>
         </div>
 
@@ -1598,27 +1662,27 @@
             const info = getBoxesInfo(p.id);
             const isFree = isNoBoxLimitProduct(p.name);
             return `
-              <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-0.5">
                   <div class="flex items-center gap-2">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded ${isFree ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-sky-100 text-sky-900'}">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded ${isFree ? 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50' : 'bg-[#DCF8C6] text-[#075E54]'}">
                       ${isFree ? '✓ Sem mínimo de Box (Liberação Imediata)' : `Box #${info.activeBoxNumber} (${info.activeBoxCount}/10)`}
                     </span>
                     ${p.category ? `<span class="text-[10px] font-semibold text-slate-500 uppercase">${p.category}</span>` : ''}
                   </div>
                   <h4 class="font-bold text-slate-900 text-sm">${p.name}</h4>
                   <p class="text-xs text-slate-500">
-                    Sinal unit.: <strong class="text-sky-800">${formatBRL(p.depositPrice)}</strong> •
+                    Sinal unit.: <strong class="text-[#075E54]">${formatBRL(getDepositAmount(p))}</strong> •
                     Valor por peça: <strong class="text-slate-900">${formatBRL(p.fullPrice)}</strong> •
-                    Subtotal sinal (${qty}x): <strong class="text-sky-800">${formatBRL(subtotalDeposit)}</strong>
+                    Subtotal sinal (${qty}x): <strong class="text-[#075E54]">${formatBRL(subtotalDeposit)}</strong>
                   </p>
                 </div>
 
                 <div class="flex items-center justify-between sm:justify-end gap-3">
-                  <div class="inline-flex items-center bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg overflow-hidden">
+                  <div class="inline-flex items-center bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg overflow-hidden">
                     <button type="button" onclick="updateCartItemQty('${p.id}', -1)" class="px-2.5 py-1 text-slate-500 font-bold text-sm">-</button>
                     <span class="px-3 py-1 text-xs font-extrabold text-slate-900">${qty}</span>
-                    <button type="button" onclick="updateCartItemQty('${p.id}', 1)" ${paused ? 'disabled' : ''} class="px-2.5 py-1 ${paused ? 'opacity-30 cursor-not-allowed' : 'text-sky-800'} font-bold text-sm">+</button>
+                    <button type="button" onclick="updateCartItemQty('${p.id}', 1)" ${paused ? 'disabled' : ''} class="px-2.5 py-1 ${paused ? 'opacity-30 cursor-not-allowed' : 'text-[#075E54]'} font-bold text-sm">+</button>
                   </div>
                   <button type="button" onclick="removeCartItem('${p.id}')" class="text-xs text-red-500 hover:text-red-400 font-semibold px-2 py-1">
                     Remover
@@ -1629,7 +1693,7 @@
           }).join("")}
         </div>
 
-        <div class="bg-white border border-sky-200/80 shadow-sm border-2 border-emerald-400/70 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+        <div class="bg-white border border-[#25D366]/40 shadow-sm border-2 border-[#25D366] rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
           <div class="flex justify-between text-slate-500">
             <span>Quantidade total de peças reservadas (${currentCycle.shortTitle}):</span>
             <strong class="text-slate-900">${summary.totalPieces} peça(s)</strong>
@@ -1638,12 +1702,12 @@
             <span>Valor cheio dos produtos (quitação até Segunda 22:00):</span>
             <strong class="text-slate-900">${formatBRL(summary.totalFull)}</strong>
           </div>
-          <div class="flex justify-between border-t border-sky-200 pt-2 items-center">
+          <div class="flex justify-between border-t border-[#25D366]/40 pt-2 items-center">
             <span class="font-bold text-slate-900">VALOR TOTAL DOS SINAIS (AGORA):</span>
-            <span class="text-lg sm:text-xl font-extrabold text-emerald-600">${formatBRL(summary.totalDeposit)}</span>
+            <span class="text-lg sm:text-xl font-extrabold text-[#128C7E]">${formatBRL(summary.totalDeposit)}</span>
           </div>
           <p class="text-[11px] text-slate-500 pt-0.5 leading-relaxed">
-            * Assim que seu Box completar 10/10 peças (ou imediatamente para <strong>Água Bacteriostática</strong>), será liberado o pagamento do restante + <strong>taxa de manuseio e embalo</strong> (valor fixo de <strong>R$ 39,99</strong> — <strong>esta taxa NÃO se refere a frete/envio</strong>), com prazo limite até <strong>Segunda-feira às 22:00</strong>.
+            * Assim que seu Box completar 10/10 peças (ou imediatamente para <strong>Água Bacteriostática</strong>), será liberado o pagamento do restante + <strong>taxa de manuseio e envio</strong> (valor fixo de <strong>R$ 70,00</strong> — <strong>valor fixo por pedido</strong>), com prazo limite até <strong>Segunda-feira às 22:00</strong>.
           </p>
         </div>
 
@@ -1662,15 +1726,15 @@
         </div>
 
         ${canGeneratePix ? `
-          <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-4 text-xs space-y-3">
+          <div class="bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl p-4 text-xs space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-sky-800">❖ Pagamento PIX com Valor Exato (${summary.totalPieces} peças = ${formatBRL(summary.totalDeposit)})</span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold">Valor Travado no QR</span>
+              <span class="font-bold text-[#075E54]">❖ Pagamento PIX com Valor Exato (${summary.totalPieces} peças = ${formatBRL(summary.totalDeposit)})</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50 font-bold">Valor Travado no QR</span>
             </div>
 
             <div class="space-y-2.5">
               <div class="text-[11px] text-slate-500">
-                Favorecido: <strong class="text-slate-900">${receiverDisplay}</strong> • Chave (${storeConfig.pixType || "PIX"}): <code class="font-mono text-sky-800">${storeConfig.pixKey}</code>
+                Favorecido: <strong class="text-slate-900">${receiverDisplay}</strong> • Chave (${storeConfig.pixType || "PIX"}): <code class="font-mono text-[#075E54]">${storeConfig.pixKey}</code>
               </div>
 
               <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
@@ -1679,9 +1743,9 @@
                   <p class="text-[11px] text-slate-500">
                     Ao escanear o QR Code ou usar o <strong>PIX Copia e Cola</strong> abaixo, o aplicativo do seu banco já abre preenchido com o valor exato de <strong class="text-slate-900">${formatBRL(summary.totalDeposit)}</strong>:
                   </p>
-                  <textarea readonly rows="2" class="w-full font-mono text-[10px] bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 p-1.5 rounded resize-none">${payload}</textarea>
+                  <textarea readonly rows="2" class="w-full font-mono text-[10px] bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 p-1.5 rounded resize-none">${payload}</textarea>
                   <button type="button" onclick="copyTextToClipboard('${payload}', 'Código PIX Copia e Cola com o valor de ${formatBRL(summary.totalDeposit)} copiado!')"
-                    class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white font-bold text-xs">
+                    class="w-full py-2 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-bold text-xs">
                     Copiar PIX Copia e Cola (${formatBRL(summary.totalDeposit)})
                   </button>
                 </div>
@@ -1696,7 +1760,7 @@
 
         <button type="button" id="confirmCartCheckoutBtn" onclick="submitCartCheckout()" ${(!summary.meetsMinPieces || paused) ? 'disabled' : ''}
           class="${(summary.meetsMinPieces && !paused)
-            ? 'w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-md cursor-pointer'
+            ? 'w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-sm transition shadow-md cursor-pointer'
             : 'w-full py-3 rounded-xl bg-slate-500/20 text-slate-400 font-bold text-sm cursor-not-allowed'
           }">
           ${paused
@@ -1760,7 +1824,7 @@
               clientWhatsapp: currentUser.phone,
               paymentMethod: "PIX",
               pixKeyUsed: storeConfig.pixKey || "",
-              depositPrice: Number(p.depositPrice),
+              depositPrice: getDepositAmount(p),
               fullPrice: Number(p.fullPrice),
               status: "ACTIVE",
               paidFull: false,
@@ -1791,9 +1855,9 @@
         msg += `• Total de sinais pagos: ${formatBRL(summary.totalDeposit)}\n\n`;
         if (completedAlerts.length > 0) {
           msg += `🎉 ITENS HABILITADOS PARA QUITAÇÃO:\n${completedAlerts.join("\n")}\n\n`;
-          msg += `O valor cheio + taxa de manuseio/embalo já está habilitado em "Meus Pedidos"! Prazo máximo: até Segunda-feira às 22:00.\n`;
+          msg += `O valor cheio + taxa de manuseio/envio já está habilitado em "Meus Pedidos"! Prazo máximo: até Segunda-feira às 22:00.\n`;
         } else {
-          msg += `Assim que o Box completar 10/10 peças, o valor cheio + taxa de manuseio/embalo ficará habilitado para pagamento (prazo até Segunda-feira às 22:00).`;
+          msg += `Assim que o Box completar 10/10 peças, o valor cheio + taxa de manuseio/envio ficará habilitado para pagamento (prazo até Segunda-feira às 22:00).`;
         }
         alert(msg);
       } catch (err) {
@@ -1876,11 +1940,11 @@
 
     window.switchAdminTab = function (tab) {
       document.querySelectorAll(".admin-tab").forEach(el => {
-        el.className = "admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-slate-600 hover:bg-emerald-50 transition";
+        el.className = "admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366]/40 bg-white text-slate-600 hover:bg-[#E7FFDB] transition";
       });
       const activeTabEl = document.getElementById(`tab-${tab}`);
       if (activeTabEl) {
-        activeTabEl.className = "admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-600 bg-emerald-600 text-white transition";
+        activeTabEl.className = "admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366] bg-[#25D366] text-white transition";
       }
 
       ["unpaid", "tracking", "settings", "weekly", "clients", "closings", "products", "bulk", "admins"].forEach(v => {
@@ -1907,6 +1971,14 @@
       document.getElementById("settingEmailJsPublicKey").value = storeConfig.emailJsPublicKey || "";
       document.getElementById("settingEmailJsServiceId").value = storeConfig.emailJsServiceId || "";
       document.getElementById("settingEmailJsTemplateId").value = storeConfig.emailJsTemplateId || "";
+      if (document.getElementById("settingDefaultDeposit")) {
+        const depVal = Number(storeConfig.defaultDepositPrice || 20);
+        document.getElementById("settingDefaultDeposit").value = depVal.toFixed(2);
+        const depBadge = document.getElementById("adminDepositBadge");
+        if (depBadge) depBadge.textContent = `Reserva atual: ${formatBRL(depVal)} / peça`;
+        const prodDepInput = document.getElementById("prodDeposit");
+        if (prodDepInput) prodDepInput.value = depVal.toFixed(2);
+      }
 
       if (document.getElementById("settingScheduleMode")) {
         document.getElementById("settingScheduleMode").value = storeConfig.scheduleMode || "AUTO";
@@ -1925,7 +1997,7 @@
       const pixBadge = document.getElementById("pixActiveStatusBadge");
       if (pixBadge) {
         if (storeConfig.pixKey) {
-          pixBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200";
+          pixBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50";
           pixBadge.textContent = `Ativa (${storeConfig.pixType || "PIX"})`;
         } else {
           pixBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300";
@@ -1939,6 +2011,16 @@
       renderMyOrders();
       renderCartModal();
       renderAdminUnpaidList();
+    });
+
+
+    onSnapshot(collection(db, COL.rateioInfo), (snapshot) => {
+      rateioInfoMap = {};
+      snapshot.docs.forEach(d => { rateioInfoMap[d.id] = d.data(); });
+      renderMyOrders();
+      renderPublicTrackingBoard();
+      renderAdminTracking();
+      renderWeeklyRevenue();
     });
 
     onSnapshot(collection(db, COL.boxTrackings), (snapshot) => {
@@ -2053,7 +2135,7 @@
           const remaining = Math.max(0, Number(p.fullPrice) - Number(p.depositPrice));
           const titleBox = box.isNoBoxLimit ? `LIBERAÇÃO IMEDIATA (${box.members.length} pçs)` : `BOX #${box.boxNumber} (10/10 COMPLETO)`;
           body += `PRODUTO: ${p.name} — ${titleBox} - Fechado em ${formatDateOnly(box.closedAtMs)}\n`;
-          body += `Sinal: ${formatBRL(p.depositPrice)} | Por Peça: ${formatBRL(p.fullPrice)} | Restante: ${formatBRL(remaining)}\n`;
+          body += `Sinal: ${formatBRL(getDepositAmount(p))} | Por Peça: ${formatBRL(p.fullPrice)} | Restante: ${formatBRL(remaining)}\n`;
           box.members.forEach((m, idx) => {
             body += `  #${idx + 1} - ${m.clientName} | Tel: ${m.clientWhatsapp} | E-mail: ${m.clientEmail || '-'}\n`;
           });
@@ -2380,25 +2462,25 @@
         const pct = isFree ? 100 : (info.activeBoxCount / 10) * 100;
         const selectedQty = cardSelectedQty[p.id] || 1;
         const inCartQty = Number(cart[p.id] || 0);
-        const subtotalSignal = Number(p.depositPrice || 0) * selectedQty;
+        const subtotalSignal = getDepositAmount(p) * selectedQty;
         const boxTotalValue = p.boxPrice ? Number(p.boxPrice) : Number(p.fullPrice || 0) * 10;
 
         return `
-          <div class="bg-white border border-sky-200/80 shadow-sm ${inCartQty > 0 ? 'ring-2 ring-emerald-400' : ''} rounded-2xl p-5 flex flex-col justify-between space-y-4 transition">
+          <div class="bg-white border border-[#25D366]/40 shadow-sm ${inCartQty > 0 ? 'ring-2 ring-[#25D366]' : ''} rounded-2xl p-5 flex flex-col justify-between space-y-4 transition">
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-200">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#25D366]/40">
                 ${isFree ? `
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
                     ✓ Liberação Imediata
                   </span>
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
                     Sem fechar 10 pçs
                   </span>
                 ` : `
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#DCF8C6] text-[#075E54]">
                     Box #${info.activeBoxNumber} Aberto
                   </span>
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50/50 text-slate-900 border border-sky-200">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#E7FFDB]/70 text-slate-900 border border-[#25D366]/40">
                     ${info.activeBoxCount}/10 no Box
                   </span>
                 `}
@@ -2406,27 +2488,27 @@
 
               <div class="mt-2.5 flex flex-wrap gap-1.5">
                 ${!isFree && info.completedBoxesCount > 0 ? `
-                  <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
                     ✓ ${info.completedBoxesCount} ${info.completedBoxesCount === 1 ? 'Box Fechado' : 'Boxes Fechados'}
                   </span>
                 ` : ''}
                 ${inCartQty > 0 ? `
-                  <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded bg-emerald-600 text-white">
+                  <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded bg-[#25D366] text-white">
                     🛒 ${inCartQty} pç(s) no carrinho
                   </span>
                 ` : ''}
               </div>
 
               <div class="mt-2.5">
-                ${p.category ? `<span class="text-[11px] text-sky-800 font-semibold uppercase tracking-wider">${p.category}</span>` : ''}
+                ${p.category ? `<span class="text-[11px] text-[#075E54] font-semibold uppercase tracking-wider">${p.category}</span>` : ''}
                 <h3 class="font-bold text-slate-900 text-base leading-snug mt-0.5">${p.name}</h3>
               </div>
 
-              <div class="mt-3.5 bg-emerald-50/50 p-3 rounded-xl border border-sky-200 space-y-2">
+              <div class="mt-3.5 bg-[#E7FFDB]/70 p-3 rounded-xl border border-[#25D366]/40 space-y-2">
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <p class="text-[10px] text-slate-500">Sinal (por pç)</p>
-                    <p class="font-extrabold text-sky-800 text-sm">${formatBRL(p.depositPrice)}</p>
+                    <p class="font-extrabold text-[#075E54] text-sm">${formatBRL(getDepositAmount(p))}</p>
                   </div>
                   <div>
                     <p class="text-[10px] text-slate-500">Valor por Peça</p>
@@ -2434,14 +2516,14 @@
                   </div>
                 </div>
                 ${!isFree ? `
-                  <div class="pt-1.5 border-t border-sky-200 flex items-center justify-between text-[11px]">
+                  <div class="pt-1.5 border-t border-[#25D366]/40 flex items-center justify-between text-[11px]">
                     <span class="text-slate-500">Valor do Box (10 pçs):</span>
                     <strong class="text-slate-700">${formatBRL(boxTotalValue)}</strong>
                   </div>
                 ` : `
-                  <div class="pt-1.5 border-t border-sky-200 flex items-center justify-between text-[11px]">
-                    <span class="text-emerald-600 font-medium">Modalidade:</span>
-                    <strong class="text-emerald-600">Pedido individual livre</strong>
+                  <div class="pt-1.5 border-t border-[#25D366]/40 flex items-center justify-between text-[11px]">
+                    <span class="text-[#128C7E] font-medium">Modalidade:</span>
+                    <strong class="text-[#128C7E]">Pedido individual livre</strong>
                   </div>
                 `}
               </div>
@@ -2451,33 +2533,33 @@
               <div>
                 <div class="flex justify-between text-xs mb-1.5">
                   ${isFree ? `
-                    <span class="text-emerald-600 font-medium">Não precisa completar 10 peças</span>
-                    <span class="font-bold text-emerald-600">Livre ✓</span>
+                    <span class="text-[#128C7E] font-medium">Não precisa completar 10 peças</span>
+                    <span class="font-bold text-[#128C7E]">Livre ✓</span>
                   ` : `
                     <span class="text-slate-500">Faltam ${10 - info.activeBoxCount} p/ Box #${info.activeBoxNumber}</span>
-                    <span class="font-bold text-sky-800">${info.activeBoxCount}/10</span>
+                    <span class="font-bold text-[#075E54]">${info.activeBoxCount}/10</span>
                   `}
                 </div>
-                <div class="w-full h-2 bg-sky-100 rounded-full overflow-hidden">
-                  <div class="h-full ${isFree ? 'bg-emerald-500' : 'bg-emerald-600'} transition-all duration-300" style="width: ${pct}%"></div>
+                <div class="w-full h-2 bg-[#DCF8C6] rounded-full overflow-hidden">
+                  <div class="h-full ${isFree ? 'bg-[#25D366]' : 'bg-[#25D366]'} transition-all duration-300" style="width: ${pct}%"></div>
                 </div>
               </div>
 
-              <div class="bg-emerald-50/50 border border-sky-200 rounded-xl p-2.5 flex items-center justify-between">
+              <div class="bg-[#E7FFDB]/70 border border-[#25D366]/40 rounded-xl p-2.5 flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-700">Qtd. peças:</span>
-                <div class="inline-flex items-center bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg overflow-hidden">
+                <div class="inline-flex items-center bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg overflow-hidden">
                   <button type="button" onclick="changeCardQty('${p.id}', -1)" ${paused ? 'disabled' : ''}
                     class="px-3 py-1 ${paused ? 'opacity-30 cursor-not-allowed' : 'text-slate-700'} font-extrabold text-sm transition">-</button>
                   <span id="card-qty-${p.id}" class="px-3.5 py-1 text-xs font-extrabold text-slate-900 min-w-[2rem] text-center">${selectedQty}</span>
                   <button type="button" onclick="changeCardQty('${p.id}', 1)" ${paused ? 'disabled' : ''}
-                    class="px-3 py-1 ${paused ? 'opacity-30 cursor-not-allowed' : 'text-sky-800'} font-extrabold text-sm transition">+</button>
+                    class="px-3 py-1 ${paused ? 'opacity-30 cursor-not-allowed' : 'text-[#075E54]'} font-extrabold text-sm transition">+</button>
                 </div>
               </div>
 
               <button type="button" onclick="addToCart('${p.id}')" ${paused ? 'disabled' : ''}
                 class="${paused
                   ? 'w-full py-2.5 rounded-xl font-semibold text-xs bg-slate-500/20 text-slate-400 cursor-not-allowed'
-                  : 'w-full py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition bg-emerald-600 hover:bg-sky-50/800 text-white shadow-sm'
+                  : 'w-full py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition bg-[#25D366] hover:bg-[#E7FFDB]0 text-white shadow-sm'
                 }">
                 ${paused
                   ? `⏸ Reabre ${getScheduleWindowInfo().nextOpenText}`
@@ -2543,7 +2625,7 @@
       });
 
       if (completedBoxes.length === 0) {
-        return `<div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-6 text-center text-xs text-slate-500">
+        return `<div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-6 text-center text-xs text-slate-500">
           Nenhum rateio fechado ou liberado encontrado no momento.
         </div>`;
       }
@@ -2556,17 +2638,20 @@
         groupsByDate.get(groupKey).push(item);
       });
 
-      return Array.from(groupsByDate.entries()).map(([groupTitle, items]) => `
-        <div class="bg-white border border-sky-200/80 shadow-sm rounded-2xl overflow-hidden">
-          <div class="px-4 py-3 bg-emerald-50/50 border-b border-sky-200 flex items-center justify-between">
+      return Array.from(groupsByDate.entries()).map(([groupTitle, items]) => {
+        const firstCycleKey = items[0]?.box?.closedAtMs ? getRateioCycleInfo(items[0].box.closedAtMs).key : null;
+        const rInfo = firstCycleKey ? (rateioInfoMap[firstCycleKey] || {}) : {};
+        return `
+        <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 bg-[#E7FFDB]/70 border-b border-[#25D366]/40 flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="text-sky-800 font-bold text-xs">📅 Ciclo / Data:</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-900 font-bold text-xs">${groupTitle}</span>
+              <span class="text-[#075E54] font-bold text-xs">📅 Ciclo / Data:</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#DCF8C6] text-[#075E54] font-bold text-xs">${groupTitle}</span>
             </div>
             <span class="text-[11px] text-slate-500">${items.length} ${items.length === 1 ? 'item liberado' : 'itens liberados'}</span>
           </div>
 
-          <div class="divide-y border-sky-200">
+          <div class="divide-y border-[#25D366]/40">
             ${items.map(({ product: p, box }) => {
               const trk = box.trackingData;
               const hasInfo = trk && trk.infoText;
@@ -2575,7 +2660,7 @@
                 <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div>
                     <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[10px]">${badgeTitle}</span>
+                      <span class="px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50 font-bold text-[10px]">${badgeTitle}</span>
                       <span class="font-bold text-slate-900 text-sm">${p.name}</span>
                     </div>
                     <p class="text-slate-500 mt-1">
@@ -2585,8 +2670,8 @@
 
                   <div class="sm:max-w-md w-full sm:text-right">
                     ${hasInfo ? `
-                      <div class="inline-block text-left w-full bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl px-3.5 py-2.5 space-y-1">
-                        <span class="text-[10px] uppercase tracking-wider text-sky-800 font-bold block">📦 Rastreios e Envios</span>
+                      <div class="inline-block text-left w-full bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl px-3.5 py-2.5 space-y-1">
+                        <span class="text-[10px] uppercase tracking-wider text-[#075E54] font-bold block">📦 Rastreios e Envios</span>
                         <p class="text-xs font-semibold text-slate-900 whitespace-pre-line leading-relaxed">${trk.infoText}</p>
                         <span class="text-[10px] text-slate-500 block">Atualizado em ${formatDateOnly(trk.updatedAtMs)}</span>
                       </div>
@@ -2601,7 +2686,7 @@
             }).join("")}
           </div>
         </div>
-      `).join("");
+      `; }).join("");
     }
 
     window.renderPublicTrackingBoard = function () {
@@ -2632,9 +2717,9 @@
 
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-3.5">
-              <p class="text-[11px] text-sky-800 font-semibold">1. Total de Peças & Sinais</p>
-              <p class="text-lg font-extrabold text-sky-800 mt-0.5">${formatBRL(summary.totalDepositsPaidActive)}</p>
+            <div class="bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl p-3.5">
+              <p class="text-[11px] text-[#075E54] font-semibold">1. Total de Peças & Sinais</p>
+              <p class="text-lg font-extrabold text-[#075E54] mt-0.5">${formatBRL(summary.totalDepositsPaidActive)}</p>
               <p class="text-[10px] text-slate-500 mt-0.5">${summary.activeRes.length} peça(s) reservada(s) no total</p>
             </div>
 
@@ -2646,13 +2731,13 @@
               </p>
             </div>
 
-            <div class="bg-white border border-sky-200/80 shadow-sm border-emerald-500/40 rounded-xl p-3.5">
-              <p class="text-[11px] text-emerald-600 font-semibold">3. Pagos Integralmente (Quitados)</p>
-              <p class="text-lg font-extrabold text-emerald-600 mt-0.5">${formatBRL(summary.totalPaidIntegralAmount)}</p>
+            <div class="bg-white border border-[#25D366]/40 shadow-sm border-[#25D366]/60 rounded-xl p-3.5">
+              <p class="text-[11px] text-[#128C7E] font-semibold">3. Pagos Integralmente (Quitados)</p>
+              <p class="text-lg font-extrabold text-[#128C7E] mt-0.5">${formatBRL(summary.totalPaidIntegralAmount)}</p>
               <p class="text-[10px] text-slate-500 mt-0.5">${summary.paidRes.length} peça(s) 100% quitada(s)</p>
             </div>
 
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-3.5">
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-3.5">
               <p class="text-[11px] text-slate-500 font-semibold">4. Aguardando Fechar Box (10/10)</p>
               <p class="text-lg font-extrabold text-slate-900 mt-0.5">${summary.waitingBoxRes.length} peça(s)</p>
               <p class="text-[10px] text-slate-500 mt-0.5">Ainda formando 10 peças no Box</p>
@@ -2661,9 +2746,9 @@
 
           ${readyCount > 0 ? `
             <div class="bg-amber-50 border border-amber-300 text-amber-950 border-2 rounded-2xl p-4 sm:p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#25D366]/40 pb-3">
                 <div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#25D366] text-white">
                     🔓 Liberado p/ Pagamento • Prazo até Segunda-feira às 22:00
                   </span>
                   <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">
@@ -2675,11 +2760,11 @@
                 </div>
                 <div class="text-right">
                   <p class="text-[11px] text-slate-500">Total c/ Manuseio:</p>
-                  <p class="text-xl font-extrabold text-emerald-600">${formatBRL(summary.netToPayWithHandling)}</p>
+                  <p class="text-xl font-extrabold text-[#128C7E]">${formatBRL(summary.netToPayWithHandling)}</p>
                 </div>
               </div>
 
-              <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-3.5 space-y-1.5 text-xs">
+              <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-3.5 space-y-1.5 text-xs">
                 <div class="flex justify-between text-slate-500">
                   <span>Restante do valor cheio dos ${readyCount} produto(s) habilitado(s):</span>
                   <strong class="text-slate-900">${formatBRL(summary.totalClosedRemaining)}</strong>
@@ -2690,13 +2775,13 @@
                     <strong>- ${formatBRL(summary.totalRetainedCredit)}</strong>
                   </div>
                 ` : ''}
-                <div class="flex justify-between text-sky-800">
-                  <span>Taxa de Manuseio e Embalo (${handlingTierLabel} — <strong>NÃO referente a frete/envio</strong>):</span>
+                <div class="flex justify-between text-[#075E54]">
+                  <span>Taxa de Manuseio e Envio (${handlingTierLabel} — <strong>valor fixo por pedido</strong>):</span>
                   <strong>+ ${formatBRL(summary.settlementHandlingFee)}</strong>
                 </div>
-                <div class="flex justify-between border-t border-sky-200 pt-1.5 font-bold text-slate-900 text-sm">
+                <div class="flex justify-between border-t border-[#25D366]/40 pt-1.5 font-bold text-slate-900 text-sm">
                   <span>VALOR FINAL PARA QUITAÇÃO:</span>
-                  <span class="text-emerald-600">${formatBRL(summary.netToPayWithHandling)}</span>
+                  <span class="text-[#128C7E]">${formatBRL(summary.netToPayWithHandling)}</span>
                 </div>
               </div>
 
@@ -2714,12 +2799,12 @@
                 ` : ''}
               </div>
 
-              <!-- Termo de Aceite Obrigatório da Taxa de Manuseio e Embalo -->
-              <label class="flex items-start gap-3 bg-white border border-sky-200/80 shadow-sm rounded-xl p-3.5 cursor-pointer select-none">
+              <!-- Termo de Aceite Obrigatório da Taxa de Manuseio e Envio -->
+              <label class="flex items-start gap-3 bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-3.5 cursor-pointer select-none">
                 <input id="settlementTermCheckbox" type="checkbox" ${acceptedSettlementTerms ? 'checked' : ''} onchange="toggleSettlementTerm(this.checked)"
-                  class="mt-0.5 w-4 h-4 rounded text-sky-800 focus:ring-emerald-600 shrink-0" />
+                  class="mt-0.5 w-4 h-4 rounded text-[#075E54] focus:ring-[#25D366] shrink-0" />
                 <span class="text-xs text-slate-700 leading-relaxed">
-                  <strong>Termo de Aceite — Taxa de Manuseio e Embalo:</strong> Declaro que estou ciente e concordo com a cobrança da taxa de <strong>${formatBRL(summary.settlementHandlingFee)}</strong> (${handlingTierLabel}), ciente de que esta taxa refere-se <strong>exclusivamente aos custos de manuseio e embalo interno</strong> dos <strong>${readyCount} produto(s)</strong>, <strong>NÃO sendo referente a frete ou envio</strong>.
+                  <strong>Termo de Aceite — Taxa de Manuseio e Envio:</strong> Declaro que estou ciente e concordo com a cobrança da taxa de <strong>${formatBRL(summary.settlementHandlingFee)}</strong> (${handlingTierLabel}), ciente de que esta taxa refere-se <strong>exclusivamente aos custos de manuseio e envio interno</strong> dos <strong>${readyCount} produto(s)</strong>.
                 </span>
               </label>
 
@@ -2727,27 +2812,27 @@
                 ☝️ Marque o Termo de Aceite acima para liberar a chave e o QR Code PIX de quitação.
               </div>
 
-              <div id="settlementPixActionsArea" class="${acceptedSettlementTerms ? '' : 'hidden'} bg-white border border-sky-200/80 shadow-sm border-emerald-500/40 rounded-xl p-4 space-y-3">
+              <div id="settlementPixActionsArea" class="${acceptedSettlementTerms ? '' : 'hidden'} bg-white border border-[#25D366]/40 shadow-sm border-[#25D366]/60 rounded-xl p-4 space-y-3">
                 ${storeConfig.pixKey ? `
                   <div class="flex flex-col sm:flex-row items-center gap-4">
                     <img src="${qrNetUrl}" alt="QR Code Quitação PIX" class="w-32 h-32 rounded-lg bg-white p-1.5 border border-slate-300 shrink-0" />
                     <div class="flex-1 w-full space-y-2 text-xs">
                       <div class="flex flex-wrap items-center justify-between gap-1">
-                        <p class="font-bold text-emerald-600">❖ Chave PIX Oficial (${storeConfig.pixType || "PIX"}) — Favorecido: ${storeConfig.pixReceiverName || BRAND_NAME}</p>
-                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold">Valor Travado: ${formatBRL(summary.netToPayWithHandling)}</span>
+                        <p class="font-bold text-[#128C7E]">❖ Chave PIX Oficial (${storeConfig.pixType || "PIX"}) — Favorecido: ${storeConfig.pixReceiverName || BRAND_NAME}</p>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50 font-bold">Valor Travado: ${formatBRL(summary.netToPayWithHandling)}</span>
                       </div>
                       <p class="text-[11px] text-slate-500">
                         Ao ler o QR Code ou colar o código abaixo no seu banco, o valor de <strong class="text-slate-900">${formatBRL(summary.netToPayWithHandling)}</strong> já entra automaticamente sem precisar digitar nada:
                       </p>
                       <div class="flex items-center gap-2">
-                        <code class="flex-1 font-mono bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 px-2.5 py-1.5 rounded truncate select-all">${storeConfig.pixKey}</code>
+                        <code class="flex-1 font-mono bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 px-2.5 py-1.5 rounded truncate select-all">${storeConfig.pixKey}</code>
                         <button type="button" onclick="copyTextToClipboard('${storeConfig.pixKey}', 'Chave PIX copiada!')"
-                          class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white font-semibold shrink-0">
+                          class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-semibold shrink-0">
                           Copiar Chave
                         </button>
                       </div>
                       <button type="button" onclick="copyTextToClipboard('${pixNetPayload}', 'Código PIX Copia e Cola com valor exato de ${formatBRL(summary.netToPayWithHandling)} copiado!')"
-                        class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
+                        class="w-full py-2.5 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-bold">
                         Copiar PIX Copia e Cola (${formatBRL(summary.netToPayWithHandling)})
                       </button>
                     </div>
@@ -2765,13 +2850,13 @@
             </h3>
 
             ${summary.groupedByProduct.length === 0 ? `
-              <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-6 text-center text-xs text-slate-500">
+              <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-6 text-center text-xs text-slate-500">
                 Você ainda não possui reservas registradas. Adicione no mínimo 3 peças ao carrinho para começar!
               </div>
             ` : `
-              <div class="overflow-x-auto border border-sky-200 rounded-xl bg-white border border-sky-200/80 shadow-sm">
+              <div class="overflow-x-auto border border-[#25D366]/40 rounded-xl bg-white border border-[#25D366]/40 shadow-sm">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-sky-50/80 text-slate-600 border-b border-sky-200">
+                  <thead class="bg-[#E7FFDB] text-slate-600 border-b border-[#25D366]/40">
                     <tr>
                       <th class="p-3">Produto</th>
                       <th class="p-3 text-center">Qtd. Total</th>
@@ -2781,32 +2866,32 @@
                       <th class="p-3">Situação / Boxes</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y border-sky-200">
+                  <tbody class="divide-y border-[#25D366]/40">
                     ${summary.groupedByProduct.map(item => {
                       const badges = [];
                       if (item.paidFullQty > 0) {
-                        badges.push(`<span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[10px]">✅ ${item.paidFullQty} Pago Integral</span>`);
+                        badges.push(`<span class="inline-block px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50 font-bold text-[10px]">✅ ${item.paidFullQty} Pago Integral</span>`);
                       }
                       if (item.readyToPayQty > 0) {
                         badges.push(`<span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[10px]">🔓 ${item.readyToPayQty} Habilitado (Até Seg 22h)</span>`);
                       }
                       if (item.waitingQty > 0) {
-                        badges.push(`<span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-semibold text-[10px]">⏳ ${item.waitingQty} Aguardando Box</span>`);
+                        badges.push(`<span class="inline-block px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] font-semibold text-[10px]">⏳ ${item.waitingQty} Aguardando Box</span>`);
                       }
 
                       return `
                         <tr>
                           <td class="p-3 font-bold text-slate-900">${item.productName}</td>
                           <td class="p-3 text-center">
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50/50 text-slate-900 font-extrabold">
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#E7FFDB]/70 text-slate-900 font-extrabold">
                               ${item.qty} pç(s)
                             </span>
                           </td>
-                          <td class="p-3 text-right font-bold text-sky-800">${formatBRL(item.totalDepositPaid)}</td>
+                          <td class="p-3 text-right font-bold text-[#075E54]">${formatBRL(item.totalDepositPaid)}</td>
                           <td class="p-3 text-right font-bold ${item.readyToPayQty > 0 ? 'text-amber-500' : 'text-slate-500'}">
                             ${item.readyToPayQty > 0 ? `${formatBRL(item.readyToPayRemaining)} (${item.readyToPayQty} pç)` : 'R$ 0,00'}
                           </td>
-                          <td class="p-3 text-right font-bold ${item.paidFullQty > 0 ? 'text-emerald-600' : 'text-slate-500'}">
+                          <td class="p-3 text-right font-bold ${item.paidFullQty > 0 ? 'text-[#128C7E]' : 'text-slate-500'}">
                             ${item.paidFullQty > 0 ? `${formatBRL(item.paidFullTotal)} (${item.paidFullQty} pç)` : 'R$ 0,00'}
                           </td>
                           <td class="p-3">
@@ -2817,13 +2902,13 @@
                       `;
                     }).join("")}
                   </tbody>
-                  <tfoot class="bg-sky-50/80 text-slate-600 border-b border-sky-200 font-bold text-slate-900">
+                  <tfoot class="bg-[#E7FFDB] text-slate-600 border-b border-[#25D366]/40 font-bold text-slate-900">
                     <tr>
                       <td class="p-3">TOTAIS GERAIS</td>
-                      <td class="p-3 text-center text-sky-800">${summary.activeRes.length} pç(s)</td>
-                      <td class="p-3 text-right text-sky-800">${formatBRL(summary.totalDepositsPaidActive)}</td>
+                      <td class="p-3 text-center text-[#075E54]">${summary.activeRes.length} pç(s)</td>
+                      <td class="p-3 text-right text-[#075E54]">${formatBRL(summary.totalDepositsPaidActive)}</td>
                       <td class="p-3 text-right text-amber-500">${formatBRL(summary.totalClosedRemaining)}</td>
-                      <td class="p-3 text-right text-emerald-600">${formatBRL(summary.totalPaidIntegralAmount)}</td>
+                      <td class="p-3 text-right text-[#128C7E]">${formatBRL(summary.totalPaidIntegralAmount)}</td>
                       <td class="p-3 text-[11px] text-slate-500">
                         ${readyCount > 0 ? `+ Manuseio (${readyCount} pçs): ${formatBRL(summary.settlementHandlingFee)}` : 'Sem taxa pendente'}
                       </td>
@@ -2840,7 +2925,7 @@
       if (activeClientPortalTab === "tracking") {
         container.innerHTML = `
           <div class="space-y-4">
-            <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-3.5 text-xs">
+            <div class="bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl p-3.5 text-xs">
               Consulte abaixo todos os rateios fechados separados por <strong>ciclo de rateio e data de fechamento</strong> com as informações atualizadas de rastreios e envios.
             </div>
             ${buildGroupedTrackingHtml("")}
@@ -2852,20 +2937,20 @@
       if (activeClientPortalTab === "paid") {
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-white border border-sky-200/80 shadow-sm border-emerald-500/40 rounded-xl p-4">
-              <p class="text-[11px] text-emerald-600 font-medium">Total de Produtos Pagos (Quitados)</p>
+            <div class="bg-white border border-[#25D366]/40 shadow-sm border-[#25D366]/60 rounded-xl p-4">
+              <p class="text-[11px] text-[#128C7E] font-medium">Total de Produtos Pagos (Quitados)</p>
               <p class="text-xl font-extrabold text-slate-900 mt-0.5">${summary.paidRes.length} ${summary.paidRes.length === 1 ? 'produto pago' : 'produtos pagos'}</p>
             </div>
-            <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
+            <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4">
               <p class="text-[11px] text-slate-500 font-medium">Valor Total em Compras Quitadas</p>
-              <p class="text-xl font-extrabold text-emerald-600 mt-0.5">${formatBRL(summary.totalPaidIntegralAmount)}</p>
+              <p class="text-xl font-extrabold text-[#128C7E] mt-0.5">${formatBRL(summary.totalPaidIntegralAmount)}</p>
             </div>
           </div>
 
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-3">✅ Minha Lista de Compras Pagas Integralmente</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#128C7E] mb-3">✅ Minha Lista de Compras Pagas Integralmente</h3>
             ${summary.paidRes.length === 0 ? `
-              <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-6 text-center text-xs text-slate-500">
+              <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-6 text-center text-xs text-slate-500">
                 Você ainda não possui compras com quitação integral confirmada. Assim que um item for quitado, ele aparecerá aqui.
               </div>
             ` : `
@@ -2880,26 +2965,26 @@
                   const methodLabel = r.paidMethod ? ` (${r.paidMethod})` : "";
 
                   return `
-                    <div class="bg-white border border-sky-200/80 shadow-sm border-emerald-500/35 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="bg-white border border-[#25D366]/40 shadow-sm border-[#25D366]/50 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
-                          <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">PAGO INTEGRAL${methodLabel} ✓</span>
-                          <span class="px-2 py-0.5 rounded bg-emerald-50/50 text-slate-900 font-semibold text-[10px]">${isFree ? 'Liberação Direta' : `Box #${boxNum}`}</span>
-                          <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-semibold text-[10px]">
+                          <span class="px-2 py-0.5 rounded bg-[#25D366] text-white font-bold text-[10px]">PAGO INTEGRAL${methodLabel} ✓</span>
+                          <span class="px-2 py-0.5 rounded bg-[#E7FFDB]/70 text-slate-900 font-semibold text-[10px]">${isFree ? 'Liberação Direta' : `Box #${boxNum}`}</span>
+                          <span class="px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] font-semibold text-[10px]">
                             Data: ${closedDate}
                           </span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-sm pt-0.5">${r.productName}</h4>
                         <p class="text-xs text-slate-500">
-                          Sinal: <strong>${formatBRL(r.depositPrice)}</strong> • Valor total pago: <strong class="text-emerald-600">${formatBRL(r.fullPrice)}</strong>
+                          Sinal: <strong>${formatBRL(r.depositPrice)}</strong> • Valor total pago: <strong class="text-[#128C7E]">${formatBRL(r.fullPrice)}</strong>
                           ${r.paidFullAtMs ? ` • Quitado em ${formatDateOnly(r.paidFullAtMs)}` : ''}
                         </p>
                       </div>
 
                       <div class="sm:max-w-sm w-full">
                         ${trk && trk.infoText ? `
-                          <div class="bg-sky-50/80 border border-sky-200 text-slate-800 rounded-xl p-3 text-xs space-y-1">
-                            <p class="text-[10px] font-bold uppercase text-sky-800">📦 Rastreios e Envios</p>
+                          <div class="bg-[#E7FFDB] border border-[#25D366]/40 text-slate-800 rounded-xl p-3 text-xs space-y-1">
+                            <p class="text-[10px] font-bold uppercase text-[#075E54]">📦 Rastreios e Envios</p>
                             <p class="font-semibold text-slate-900 whitespace-pre-line leading-relaxed">${trk.infoText}</p>
                           </div>
                         ` : `
@@ -2936,16 +3021,16 @@
                 const methodLabel = r.paidMethod ? ` (${r.paidMethod})` : "";
 
                 return `
-                  <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50/50 text-slate-900 border border-sky-200">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#E7FFDB]/70 text-slate-900 border border-[#25D366]/40">
                           ${resCycle}
                         </span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded ${r.paidFull ? 'bg-emerald-600 text-white' : isComplete ? 'bg-amber-500 text-slate-950' : 'bg-sky-100 text-sky-900'}">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded ${r.paidFull ? 'bg-[#25D366] text-white' : isComplete ? 'bg-amber-500 text-slate-950' : 'bg-[#DCF8C6] text-[#075E54]'}">
                           ${isFree ? 'Liberação Direta' : `Box #${boxNum} (${boxCount}/10)`}
                         </span>
-                        <span class="text-xs font-semibold ${r.paidFull ? 'text-emerald-600' : isComplete ? 'text-amber-500' : 'text-sky-800'}">
+                        <span class="text-xs font-semibold ${r.paidFull ? 'text-[#128C7E]' : isComplete ? 'text-amber-500' : 'text-[#075E54]'}">
                           ${r.paidFull
                             ? `✅ Pago Integralmente${methodLabel}`
                             : isFree
@@ -2957,12 +3042,12 @@
                       </div>
                       <h4 class="font-bold text-slate-900 text-sm mt-1">${r.productName}</h4>
                       <p class="text-xs text-slate-500 mt-0.5">
-                        Sinal pago: <strong class="text-sky-800">${formatBRL(r.depositPrice)}</strong> •
+                        Sinal pago: <strong class="text-[#075E54]">${formatBRL(r.depositPrice)}</strong> •
                         Valor por peça: <strong class="text-slate-900">${formatBRL(r.fullPrice)}</strong> •
-                        Restante: <strong class="text-emerald-600">${formatBRL(remaining)}</strong>
+                        Restante: <strong class="text-[#128C7E]">${formatBRL(remaining)}</strong>
                       </p>
                       ${trk && trk.infoText ? `
-                        <p class="text-xs text-sky-800 mt-1.5 font-semibold">
+                        <p class="text-xs text-[#075E54] mt-1.5 font-semibold">
                           📦 Rastreios e Envios: <span class="text-slate-900 font-normal">${trk.infoText}</span>
                         </p>
                       ` : ''}
@@ -2970,7 +3055,7 @@
 
                     <div>
                       ${isComplete ? `
-                        <span class="inline-block px-3 py-1.5 rounded-lg ${r.paidFull ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-800 border border-amber-300'} text-xs font-semibold">
+                        <span class="inline-block px-3 py-1.5 rounded-lg ${r.paidFull ? 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50' : 'bg-amber-100 text-amber-800 border border-amber-300'} text-xs font-semibold">
                           ${r.paidFull ? `Quitado${methodLabel} ✓` : 'Habilitado (Até Seg 22:00)'}
                         </span>
                       ` : `
@@ -3012,7 +3097,7 @@
 
       if (debtors.length === 0) {
         container.innerHTML = `
-          <div class="bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl p-6 text-center text-xs font-semibold">
+          <div class="bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50 rounded-xl p-6 text-center text-xs font-semibold">
             ✅ Nenhum cliente pendente de quitação encontrado no momento! Todos os itens habilitados estão quitados.
           </div>
         `;
@@ -3034,13 +3119,13 @@
           `*Resumo das peças habilitadas (${readyCount} pç(s)):*\n` +
           `${itemsBulletList}\n` +
           (summary.totalRetainedCredit > 0 ? `• Crédito retido abatido: -${formatBRL(summary.totalRetainedCredit)}\n` : '') +
-          `• Taxa de manuseio e embalo (não referente a frete/envio): +${formatBRL(summary.settlementHandlingFee)}\n` +
+          `• Taxa de manuseio e envio (valor fixo): +${formatBRL(summary.settlementHandlingFee)}\n` +
           `• *Valor Total a Quitar: ${formatBRL(summary.netToPayWithHandling)}*\n` +
           (storeConfig.pixKey ? `\n❖ Chave PIX (${storeConfig.pixType || "PIX"}): ${storeConfig.pixKey}\nFavorecido: ${storeConfig.pixReceiverName || BRAND_NAME}\n💳 Para Cartão de Crédito, responda esta mensagem para solicitar o link.` : '')
         );
 
         return `
-          <div class="bg-white border border-sky-200/80 shadow-sm border-amber-500/50 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="bg-white border border-[#25D366]/40 shadow-sm border-amber-500/50 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1.5 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-[11px]">
@@ -3052,8 +3137,8 @@
 
               <div class="flex flex-wrap gap-1.5 pt-1">
                 ${summary.readyToPayRes.map(r => `
-                  <span class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50/50 border border-sky-200 text-slate-900">
-                    <strong>${r.productName}</strong> (${r.isNoBoxLimit ? 'Direto' : `Box #${r.boxNumber}`} • ${r.closedDateStr}) — Restante: <strong class="text-sky-800">${formatBRL(r.remainingValue)}</strong>
+                  <span class="text-[11px] px-2.5 py-1 rounded-lg bg-[#E7FFDB]/70 border border-[#25D366]/40 text-slate-900">
+                    <strong>${r.productName}</strong> (${r.isNoBoxLimit ? 'Direto' : `Box #${r.boxNumber}`} • ${r.closedDateStr}) — Restante: <strong class="text-[#075E54]">${formatBRL(r.remainingValue)}</strong>
                   </span>
                 `).join("")}
               </div>
@@ -3061,14 +3146,14 @@
               <div class="text-xs text-slate-500 pt-1 flex flex-wrap gap-x-4 gap-y-1">
                 <span>Restante peças: <strong class="text-slate-900">${formatBRL(summary.totalClosedRemaining)}</strong></span>
                 ${summary.totalRetainedCredit > 0 ? `<span class="text-purple-400">Crédito abatido: <strong>- ${formatBRL(summary.totalRetainedCredit)}</strong></span>` : ''}
-                <span>Taxa Manuseio/Embalo: <strong>+ ${formatBRL(summary.settlementHandlingFee)}</strong></span>
-                <span class="text-emerald-600 font-extrabold">Total Devido: ${formatBRL(summary.netToPayWithHandling)}</span>
+                <span>Taxa Manuseio/Envio: <strong>+ ${formatBRL(summary.settlementHandlingFee)}</strong></span>
+                <span class="text-[#128C7E] font-extrabold">Total Devido: ${formatBRL(summary.netToPayWithHandling)}</span>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <a href="https://wa.me/${waPhone}?text=${wppMessage}" target="_blank"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs transition">
                 Cobrar no WhatsApp
               </a>
             </div>
@@ -3078,6 +3163,52 @@
     };
 
     // --- ADMIN RASTREIOS ---
+
+    window.saveRateioSharedInfo = async function (cycleKey, cycleTitle) {
+      if (!verifyCurrentAdminPassword()) return;
+      const msgEl = document.getElementById(`rateio-msg-${cycleKey}`);
+      const sepEl = document.getElementById(`rateio-sep-${cycleKey}`);
+      const envEl = document.getElementById(`rateio-env-${cycleKey}`);
+
+      const sharedMessage = (msgEl?.value || "").trim();
+      const isSeparated = Boolean(sepEl?.checked);
+      const isShipped = Boolean(envEl?.checked);
+
+      await setDoc(doc(db, COL.rateioInfo, cycleKey), {
+        cycleKey,
+        cycleTitle,
+        sharedMessage,
+        isSeparated,
+        isShipped,
+        updatedByAdmin: currentAdmin.name,
+        updatedAtMs: Date.now()
+      }, { merge: true });
+
+      await logAdminAudit(
+        "Atualizou Aviso e Status do Rateio",
+        `${cycleTitle} | Separado: ${isSeparated ? 'SIM' : 'NÃO'} | Enviado: ${isShipped ? 'SIM' : 'NÃO'} | Aviso: ${sharedMessage || '(sem texto)'}`
+      );
+      alert(`Informações do ${cycleTitle} salvas e publicadas para todos os clientes deste rateio!`);
+    };
+
+    window.toggleRateioStatusCheckbox = async function (cycleKey, cycleTitle, field, checked) {
+      const currentData = rateioInfoMap[cycleKey] || {};
+      const payload = {
+        cycleKey,
+        cycleTitle,
+        sharedMessage: currentData.sharedMessage || "",
+        isSeparated: field === "isSeparated" ? Boolean(checked) : Boolean(currentData.isSeparated),
+        isShipped: field === "isShipped" ? Boolean(checked) : Boolean(currentData.isShipped),
+        updatedByAdmin: currentAdmin ? currentAdmin.name : "Admin",
+        updatedAtMs: Date.now()
+      };
+      await setDoc(doc(db, COL.rateioInfo, cycleKey), payload, { merge: true });
+      await logAdminAudit(
+        `Marcou status "${field === 'isSeparated' ? 'Separado' : 'Enviado'}" no ${cycleTitle}`,
+        `Novo valor: ${checked ? 'Marcado ✓' : 'Desmarcado'}`
+      );
+    };
+
     window.saveBoxTracking = async function (productId, boxNumber, productName, closedDateStr) {
       if (!verifyCurrentAdminPassword()) return;
       const trackingKey = `${productId}_box_${boxNumber}`;
@@ -3117,10 +3248,82 @@
       alert(`Informação aplicada com sucesso para todos os ${updatedCount} produto(s)/box(es) fechados em ${dateStr}!`);
     };
 
+    function getAllKnownRateioCycles() {
+      const cyclesMap = new Map();
+      const currentCycle = getRateioCycleInfo(Date.now());
+      cyclesMap.set(currentCycle.key, currentCycle);
+
+      reservations.forEach(r => {
+        const c = getRateioCycleInfo(r.createdAtMs || Date.now());
+        if (!cyclesMap.has(c.key)) cyclesMap.set(c.key, c);
+      });
+
+      Object.keys(rateioInfoMap).forEach(k => {
+        if (!cyclesMap.has(k)) {
+          const c = getRateioCycleInfo(new Date(k + "T12:00:00").getTime());
+          cyclesMap.set(k, c);
+        }
+      });
+
+      return Array.from(cyclesMap.values()).sort((a, b) => b.startMs - a.startMs);
+    }
+
     window.renderAdminTracking = function () {
       const container = document.getElementById("adminTrackingList");
       if (!container) return;
       const q = (document.getElementById("adminTrackingSearch")?.value || "").toLowerCase().trim();
+
+      const allCycles = getAllKnownRateioCycles();
+      const cycleCardsHtml = `
+        <div class="bg-white border-2 border-[#25D366] shadow-sm rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h4 class="font-bold text-[#075E54] text-sm">📢 Comunicado Geral & Status de Separação / Envio por Número de Rateio</h4>
+            <p class="text-xs text-slate-600 mt-0.5">
+              A mensagem inserida abaixo aparece automaticamente para <strong>todos os clientes</strong> que participaram daquele número de rateio na página de acompanhamento. Marque os checkboxes assim que o pedido for <strong>Separado</strong> e <strong>Enviado</strong>.
+            </p>
+          </div>
+          <div class="space-y-3">
+            ${allCycles.map(c => {
+              const info = rateioInfoMap[c.key] || {};
+              const cycleResCount = reservations.filter(r => r.status !== "CANCELLED" && getRateioCycleInfo(r.createdAtMs || Date.now()).key === c.key).length;
+              return `
+                <div class="bg-[#E7FFDB]/70 border border-[#25D366]/50 rounded-xl p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#075E54] text-white font-extrabold text-xs">${c.shortTitle}</span>
+                      <span class="text-xs font-semibold text-slate-700">${c.label}</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded bg-white text-[#075E54] border border-[#25D366]/40 font-bold">${cycleResCount} peça(s)</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4">
+                      <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3 py-1.5 rounded-lg border border-[#25D366]/50 text-xs font-bold text-slate-800 select-none">
+                        <input id="rateio-sep-${c.key}" type="checkbox" ${info.isSeparated ? 'checked' : ''}
+                          onchange="toggleRateioStatusCheckbox('${c.key}', '${c.shortTitle}', 'isSeparated', this.checked)"
+                          class="w-4 h-4 accent-[#25D366] rounded" />
+                        <span>📦 Separado</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3 py-1.5 rounded-lg border border-[#25D366]/50 text-xs font-bold text-slate-800 select-none">
+                        <input id="rateio-env-${c.key}" type="checkbox" ${info.isShipped ? 'checked' : ''}
+                          onchange="toggleRateioStatusCheckbox('${c.key}', '${c.shortTitle}', 'isShipped', this.checked)"
+                          class="w-4 h-4 accent-[#25D366] rounded" />
+                        <span>🚚 Enviado</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <textarea id="rateio-msg-${c.key}" rows="2" placeholder="Digite aqui a informação que será exibida para TODOS os clientes do ${c.shortTitle} (ex: Pedidos em separação, previsão de postagem, código de rastreio geral ou instruções)..."
+                      class="flex-1 bg-white border border-[#25D366]/50 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs outline-none">${info.sharedMessage || ''}</textarea>
+                    <button type="button" onclick="saveRateioSharedInfo('${c.key}', '${c.shortTitle}')"
+                      class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs shrink-0 self-end sm:self-stretch">
+                      Salvar Aviso do ${c.shortTitle}
+                    </button>
+                  </div>
+                  ${info.updatedAtMs ? `<p class="text-[10px] text-slate-500">Última atualização por ${info.updatedByAdmin || 'Admin'} em ${formatDateTime(info.updatedAtMs)}</p>` : ''}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
       const completedBoxes = [];
 
       products.forEach(p => {
@@ -3135,7 +3338,7 @@
       });
 
       if (completedBoxes.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500">Nenhum Box fechado ou liberado encontrado para lançar informação de rastreios e envios.</p>`;
+        container.innerHTML = cycleCardsHtml + `<p class="text-xs text-slate-500">Nenhum Box fechado ou liberado encontrado para lançar informação individual por box.</p>`;
         return;
       }
 
@@ -3146,27 +3349,27 @@
         groupsByDate.get(item.dateLabel).push(item);
       });
 
-      container.innerHTML = Array.from(groupsByDate.entries()).map(([dateStr, items]) => {
+      container.innerHTML = cycleCardsHtml + Array.from(groupsByDate.entries()).map(([dateStr, items]) => {
         const safeDateId = dateStr.replace(/\//g, "-");
         return `
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl overflow-hidden">
-            <div class="px-4 py-3 bg-emerald-50/50 border-b border-sky-200 space-y-2.5">
+          <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#E7FFDB]/70 border-b border-[#25D366]/40 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold text-sky-800">📅 Data de Fechamento / Liberação: <strong class="text-slate-900">${dateStr}</strong></span>
+                <span class="text-xs font-bold text-[#075E54]">📅 Data de Fechamento / Liberação: <strong class="text-slate-900">${dateStr}</strong></span>
                 <span class="text-[11px] text-slate-500">${items.length} produto(s)/box(es) nesta data</span>
               </div>
 
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="bulk-trk-${safeDateId}" type="text" placeholder="Escreva a informação para aplicar a TODOS os produtos fechados em ${dateStr}..."
-                  class="flex-1 bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                  class="flex-1 bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 <button type="button" onclick="saveBulkTrackingForDate('${dateStr}', '${safeDateId}')"
-                  class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white font-semibold text-xs shrink-0">
+                  class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-semibold text-xs shrink-0">
                   Aplicar a Todos desta Data
                 </button>
               </div>
             </div>
 
-            <div class="divide-y border-sky-200">
+            <div class="divide-y border-[#25D366]/40">
               ${items.map(({ product: p, box }) => {
                 const trk = box.trackingData || {};
                 const paidCount = box.members.filter(m => m.paidFull).length;
@@ -3176,19 +3379,19 @@
                   <div class="p-4 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[10px]">${badgeTitle}</span>
+                        <span class="px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50 font-bold text-[10px]">${badgeTitle}</span>
                         <span class="font-bold text-slate-900 text-sm ml-1.5">${p.name}</span>
                         <span class="text-xs text-slate-500 ml-2">(${paidCount}/${box.members.length} quitados)</span>
                       </div>
                       ${trk.infoText
-                        ? `<span class="text-[11px] text-emerald-600 font-semibold">✓ Informação publicada</span>`
+                        ? `<span class="text-[11px] text-[#128C7E] font-semibold">✓ Informação publicada</span>`
                         : `<span class="text-[11px] text-amber-500">Aguardando informação</span>`
                       }
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-2.5">
                       <input id="trk-info-${box.trackingKey}" type="text" value="${trk.infoText || ''}" placeholder="Informação de rastreios e envios para ${p.name}..."
-                        class="flex-1 bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                        class="flex-1 bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                       <button type="button" onclick="saveBoxTracking('${p.id}', ${box.boxNumber}, '${p.name.replace(/'/g, "")}', '${dateStr}')"
                         class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-semibold text-xs transition shrink-0">
                         Salvar Individual
@@ -3204,6 +3407,161 @@
     };
 
     // --- ADMIN RATEIOS ---
+
+    function getRateioClientsReportData(cycleKey) {
+      const cycleRes = reservations.filter(r =>
+        r.status !== "CANCELLED" && getRateioCycleInfo(r.createdAtMs || Date.now()).key === cycleKey
+      );
+      const clientMap = new Map();
+
+      cycleRes.forEach(r => {
+        const key = r.userId || (r.clientEmail || "").toLowerCase() || r.clientWhatsapp || r.clientName;
+        if (!clientMap.has(key)) {
+          clientMap.set(key, {
+            clientName: r.clientName || "Cliente",
+            clientEmail: r.clientEmail || "-",
+            clientWhatsapp: r.clientWhatsapp || "-",
+            totalPieces: 0,
+            totalDeposits: 0,
+            totalFull: 0,
+            paidPieces: 0,
+            productsMap: new Map()
+          });
+        }
+        const cEntry = clientMap.get(key);
+        cEntry.totalPieces += 1;
+        cEntry.totalDeposits += Number(r.depositPrice || 0);
+        cEntry.totalFull += Number(r.fullPrice || 0);
+        if (r.paidFull) cEntry.paidPieces += 1;
+
+        const pKey = r.productName || r.productId;
+        if (!cEntry.productsMap.has(pKey)) {
+          cEntry.productsMap.set(pKey, { name: r.productName, qty: 0, paid: 0 });
+        }
+        const pEntry = cEntry.productsMap.get(pKey);
+        pEntry.qty += 1;
+        if (r.paidFull) pEntry.paid += 1;
+      });
+
+      return Array.from(clientMap.values()).sort((a, b) =>
+        a.clientName.localeCompare(b.clientName, "pt-BR", { sensitivity: "base" })
+      );
+    }
+
+    window.exportRateioClientsCSV = function () {
+      const selector = document.getElementById("weeklySelector");
+      const cycleKey = selector ? selector.value : getRateioCycleInfo(Date.now()).key;
+      const cycleObj = getRateioCycleInfo(new Date(cycleKey + "T12:00:00").getTime());
+      const rows = getRateioClientsReportData(cycleKey);
+
+      if (rows.length === 0) {
+        alert("Não há clientes com pedidos neste rateio para exportar.");
+        return;
+      }
+
+      const header = ["Rateio", "Cliente", "WhatsApp", "Email", "Qtd Pecas", "Produtos Comprados", "Sinais Pagos (R$)", "Valor Total Produtos (R$)", "Taxa Manuseio/Envio (R$)", "Status Quitacao"];
+      const csvLines = [header.join(";")];
+
+      rows.forEach(c => {
+        const prodList = Array.from(c.productsMap.values()).map(p => `${p.qty}x ${p.name}`).join(" | ");
+        const statusStr = c.paidPieces === c.totalPieces ? "Quitado Integral" : `${c.paidPieces}/${c.totalPieces} quitados`;
+        csvLines.push([
+          cycleObj.shortTitle,
+          `"${c.clientName.replace(/"/g, '""')}"`,
+          `"${c.clientWhatsapp}"`,
+          `"${c.clientEmail}"`,
+          c.totalPieces,
+          `"${prodList.replace(/"/g, '""')}"`,
+          c.totalDeposits.toFixed(2).replace(".", ","),
+          c.totalFull.toFixed(2).replace(".", ","),
+          "70,00",
+          `"${statusStr}"`
+        ].join(";"));
+      });
+
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `relatorio-clientes-${cycleObj.shortTitle.toLowerCase().replace(/[^a-z0-9]/g, "")}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    window.printRateioClientsReport = function () {
+      const selector = document.getElementById("weeklySelector");
+      const cycleKey = selector ? selector.value : getRateioCycleInfo(Date.now()).key;
+      const cycleObj = getRateioCycleInfo(new Date(cycleKey + "T12:00:00").getTime());
+      const rows = getRateioClientsReportData(cycleKey);
+      const rInfo = rateioInfoMap[cycleKey] || {};
+
+      const win = window.open("", "_blank");
+      if (!win) { alert("Permita pop-ups para imprimir o relatório."); return; }
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Relatório de Clientes - ${cycleObj.shortTitle} (${BRAND_NAME})</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 24px; color: #111; }
+            h1 { color: #075E54; margin-bottom: 4px; }
+            .sub { color: #555; font-size: 13px; margin-bottom: 16px; }
+            .status-box { background: #E7FFDB; border: 1px solid #25D366; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+            th { background: #075E54; color: #fff; }
+            tr:nth-child(even) { background: #f7fdf5; }
+          </style>
+        </head>
+        <body>
+          <h1>${BRAND_NAME} — Relatório de Clientes (${cycleObj.shortTitle})</h1>
+          <div class="sub">${cycleObj.label} • Total de Clientes: ${rows.length}</div>
+          <div class="status-box">
+            <strong>Status do Rateio:</strong> Separado: ${rInfo.isSeparated ? 'SIM' : 'NÃO'} | Enviado: ${rInfo.isShipped ? 'SIM' : 'NÃO'}<br/>
+            <strong>Aviso Geral:</strong> ${rInfo.sharedMessage || 'Nenhum aviso registrado.'}
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>WhatsApp / E-mail</th>
+                <th>Produtos Comprados</th>
+                <th>Peças</th>
+                <th>Sinais Pagos</th>
+                <th>Total Produtos</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((c, idx) => {
+                const prodList = Array.from(c.productsMap.values()).map(p => `${p.qty}x ${p.name}`).join("<br/>");
+                return `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${c.clientName}</strong></td>
+                    <td>${c.clientWhatsapp}<br/>${c.clientEmail}</td>
+                    <td>${prodList}</td>
+                    <td>${c.totalPieces}</td>
+                    <td>${formatBRL(c.totalDeposits)}</td>
+                    <td>${formatBRL(c.totalFull)}</td>
+                    <td>${c.paidPieces === c.totalPieces ? 'Quitado ✓' : `${c.paidPieces}/${c.totalPieces} quitados`}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+          <script>window.onload = () => window.print();<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    };
+
     window.renderWeeklyRevenue = function () {
       const selector = document.getElementById("weeklySelector");
       const cardsEl = document.getElementById("weeklySummaryCards");
@@ -3239,19 +3597,72 @@
       const selectedCycle = cyclesMap.get(selector.value) || sortedCycles[0];
 
       cardsEl.innerHTML = `
-        <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
+        <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4">
           <p class="text-xs text-slate-500">Sinais Arrecadados (${selectedCycle.reservationsCount} reservas)</p>
-          <p class="text-xl font-extrabold text-sky-800 mt-1">${formatBRL(selectedCycle.depositsTotal)}</p>
+          <p class="text-xl font-extrabold text-[#075E54] mt-1">${formatBRL(selectedCycle.depositsTotal)}</p>
         </div>
-        <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
+        <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4">
           <p class="text-xs text-slate-500">Restantes Quitados no Ciclo (PIX / Cartão)</p>
           <p class="text-xl font-extrabold text-indigo-400 mt-1">${formatBRL(selectedCycle.fullPaymentsTotal)}</p>
         </div>
-        <div class="bg-white border border-sky-200/80 shadow-sm border-emerald-500/40 rounded-xl p-4">
-          <p class="text-xs text-emerald-600 font-semibold">Total Geral (${selectedCycle.shortTitle})</p>
-          <p class="text-2xl font-extrabold text-emerald-600 mt-1">${formatBRL(selectedCycle.grandTotal)}</p>
+        <div class="bg-white border border-[#25D366]/40 shadow-sm border-[#25D366]/60 rounded-xl p-4">
+          <p class="text-xs text-[#128C7E] font-semibold">Total Geral (${selectedCycle.shortTitle})</p>
+          <p class="text-2xl font-extrabold text-[#128C7E] mt-1">${formatBRL(selectedCycle.grandTotal)}</p>
         </div>
       `;
+
+
+      const reportTitleEl = document.getElementById("rateioClientsReportTitle");
+      if (reportTitleEl) reportTitleEl.textContent = selectedCycle.shortTitle;
+
+      const reportBodyEl = document.getElementById("rateioClientsReportBody");
+      if (reportBodyEl) {
+        const clientRows = getRateioClientsReportData(selectedCycle.key);
+        if (clientRows.length === 0) {
+          reportBodyEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Nenhum cliente realizou compras neste ciclo (${selectedCycle.shortTitle}).</p>`;
+        } else {
+          reportBodyEl.innerHTML = `
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#E7FFDB] text-slate-700 border-b border-[#25D366]/40">
+                <tr>
+                  <th class="p-2.5">#</th>
+                  <th class="p-2.5">Cliente</th>
+                  <th class="p-2.5">Contato (WhatsApp / E-mail)</th>
+                  <th class="p-2.5">Produtos Comprados</th>
+                  <th class="p-2.5 text-center">Qtd.</th>
+                  <th class="p-2.5 text-right">Sinais Pagos</th>
+                  <th class="p-2.5 text-right">Total Produtos</th>
+                  <th class="p-2.5 text-center">Quitação</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#25D366]/30">
+                ${clientRows.map((c, idx) => {
+                  const prodBadges = Array.from(c.productsMap.values())
+                    .map(p => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] font-semibold text-[11px]">${p.qty}x ${p.name}</span>`)
+                    .join("");
+                  return `
+                    <tr>
+                      <td class="p-2.5 font-bold text-slate-500">${idx + 1}</td>
+                      <td class="p-2.5 font-bold text-slate-900">${c.clientName}</td>
+                      <td class="p-2.5 text-slate-600">${c.clientWhatsapp}<br/><span class="text-[11px]">${c.clientEmail}</span></td>
+                      <td class="p-2.5">${prodBadges}</td>
+                      <td class="p-2.5 text-center font-extrabold text-[#075E54]">${c.totalPieces}</td>
+                      <td class="p-2.5 text-right font-semibold text-[#128C7E]">${formatBRL(c.totalDeposits)}</td>
+                      <td class="p-2.5 text-right font-bold text-slate-900">${formatBRL(c.totalFull)}</td>
+                      <td class="p-2.5 text-center">
+                        ${c.paidPieces === c.totalPieces
+                          ? `<span class="px-2 py-0.5 rounded bg-[#DCF8C6] text-[#075E54] font-bold text-[10px]">Quitado ✓</span>`
+                          : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">${c.paidPieces}/${c.totalPieces} quitados</span>`
+                        }
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+      }
 
       tableEl.innerHTML = sortedCycles.map(w => {
         const rep = weeklyReports[w.key];
@@ -3259,15 +3670,15 @@
           <tr>
             <td class="p-3 font-medium text-slate-900">
               ${w.label}
-              ${w.key === currentCycle.key ? '<span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">Atual</span>' : ''}
+              ${w.key === currentCycle.key ? '<span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-[#25D366] text-white font-bold">Atual</span>' : ''}
             </td>
             <td class="p-3 text-slate-500">${w.reservationsCount}</td>
-            <td class="p-3 text-sky-800 font-medium">${formatBRL(w.depositsTotal)}</td>
+            <td class="p-3 text-[#075E54] font-medium">${formatBRL(w.depositsTotal)}</td>
             <td class="p-3 text-indigo-400 font-medium">${formatBRL(w.fullPaymentsTotal)}</td>
-            <td class="p-3 text-right font-extrabold text-emerald-600">${formatBRL(w.grandTotal)}</td>
+            <td class="p-3 text-right font-extrabold text-[#128C7E]">${formatBRL(w.grandTotal)}</td>
             <td class="p-3 text-center">
               ${rep?.sent
-                ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Enviado ✓</span>`
+                ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">Enviado ✓</span>`
                 : `<button type="button" onclick="triggerWeeklyReportEmail(true, '${w.key}')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">Enviar E-mail</button>`
               }
             </td>
@@ -3305,7 +3716,7 @@
         productId: prod.id, productName: prod.name, userId: user.id,
         clientName: user.name, clientEmail: user.email, clientWhatsapp: user.phone,
         paymentMethod: "PIX", pixKeyUsed: storeConfig.pixKey || "",
-        depositPrice: Number(prod.depositPrice), fullPrice: Number(prod.fullPrice),
+        depositPrice: getDepositAmount(prod), fullPrice: Number(prod.fullPrice),
         status: "ACTIVE", paidFull: false, paidMethod: "", paidFullAtMs: null,
         weekKey: cycleInfo.key, cycleNumber: cycleInfo.cycleNumber, cycleLabel: cycleInfo.shortTitle,
         createdAtMs: nowMs, createdAt: serverTimestamp()
@@ -3337,38 +3748,38 @@
       }
 
       const productOptions = sortProductsAlphabetically(products)
-        .map(p => `<option value="${p.id}">${p.name} (Sinal: ${formatBRL(p.depositPrice)} | Peça: ${formatBRL(p.fullPrice)})</option>`)
+        .map(p => `<option value="${p.id}">${p.name} (Sinal: ${formatBRL(getDepositAmount(p))} | Peça: ${formatBRL(p.fullPrice)})</option>`)
         .join("");
 
       container.innerHTML = filteredUsers.map(u => {
         const summary = getClientFinancialSummary(u);
         return `
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-200">
+          <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#25D366]/40">
               <div>
                 <h4 class="font-bold text-slate-900 text-sm">${u.name}</h4>
                 <p class="text-xs text-slate-500">E-mail: ${u.email} • Tel/WhatsApp: ${u.phone}</p>
               </div>
               <div class="text-right text-xs space-y-0.5">
-                <p class="text-slate-500">Sinais Pagos: <strong class="text-sky-800">${formatBRL(summary.totalDepositsPaidActive)}</strong></p>
+                <p class="text-slate-500">Sinais Pagos: <strong class="text-[#075E54]">${formatBRL(summary.totalDepositsPaidActive)}</strong></p>
                 <p class="text-slate-500">Restante Habilitado (${summary.readyToPayRes.length} pçs) + Manuseio (${formatBRL(summary.settlementHandlingFee)}): <strong class="text-slate-900">${formatBRL(summary.totalClosedRemaining + summary.settlementHandlingFee)}</strong></p>
                 <p class="text-amber-500">Crédito Retido (Cancelados): <strong>- ${formatBRL(summary.totalRetainedCredit)}</strong></p>
-                <p class="text-emerald-600 font-bold">Total Líquido a Cobrar (Até Seg 22:00): ${formatBRL(summary.netToPayWithHandling)}</p>
+                <p class="text-[#128C7E] font-bold">Total Líquido a Cobrar (Até Seg 22:00): ${formatBRL(summary.netToPayWithHandling)}</p>
               </div>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
-              <select id="admin-add-prod-${u.id}" class="flex-1 bg-sky-50/60 border border-sky-200 focus:border-emerald-600 text-slate-900 rounded-lg px-3 py-1.5 text-xs">
+              <select id="admin-add-prod-${u.id}" class="flex-1 bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-1.5 text-xs">
                 <option value="">-- Selecione um produto para acrescentar ao cliente --</option>
                 ${productOptions}
               </select>
-              <button type="button" onclick="adminAddProductToClient('${u.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-sky-50/800 text-white font-semibold text-xs shrink-0">
+              <button type="button" onclick="adminAddProductToClient('${u.id}')" class="px-3.5 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-semibold text-xs shrink-0">
                 + Acrescentar Produto (Senha)
               </button>
             </div>
 
             ${summary.activeRes.length === 0 ? `<p class="text-xs text-slate-500">Nenhuma reserva ativa para este cliente.</p>` : `
-              <div class="divide-y border-sky-200">
+              <div class="divide-y border-[#25D366]/40">
                 ${summary.activeRes.map(r => {
                   const isFree = isNoBoxLimitProduct(r.productName);
                   const info = getBoxesInfo(r.productId);
@@ -3380,7 +3791,7 @@
                   return `
                     <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isComplete ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-sky-100 text-sky-900'}">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isComplete ? 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50' : 'bg-[#DCF8C6] text-[#075E54]'}">
                           ${isFree ? 'Liberação Direta' : `Box #${boxNum} (${boxCount}/10)`}
                         </span>
                         <span class="font-semibold text-slate-900 ml-1.5">${r.productName}</span>
@@ -3388,14 +3799,14 @@
                       </div>
                       <div class="flex flex-wrap items-center gap-1.5">
                         ${r.paidFull ? `
-                          <span class="px-2.5 py-1 rounded font-bold ${r.paidMethod === 'Cartão de Crédito' ? 'bg-purple-100 text-purple-800 border border-purple-300' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">
+                          <span class="px-2.5 py-1 rounded font-bold ${r.paidMethod === 'Cartão de Crédito' ? 'bg-purple-100 text-purple-800 border border-purple-300' : 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50'}">
                             Pago (${r.paidMethod || 'PIX'}) ✓
                           </span>
                           <button type="button" onclick="setReservationPaymentStatus('${r.id}', '')" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px]">
                             Desmarcar
                           </button>
                         ` : `
-                          <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2.5 py-1 rounded font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                          <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2.5 py-1 rounded font-semibold bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
                             Quitar PIX
                           </button>
                           <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'Cartão de Crédito')" class="px-2.5 py-1 rounded font-semibold bg-purple-100 text-purple-800 border border-purple-300">
@@ -3448,20 +3859,20 @@
           : `⏳ BOX #${box.boxNumber} EM ANDAMENTO (${box.members.length}/10)`;
 
         return `
-          <div class="bg-white border border-sky-200/80 shadow-sm rounded-xl p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-200">
+          <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#25D366]/40">
               <div>
-                <span class="text-xs font-bold ${box.isComplete ? 'text-emerald-600' : 'text-sky-800'}">${titleBanner}</span>
+                <span class="text-xs font-bold ${box.isComplete ? 'text-[#128C7E]' : 'text-[#075E54]'}">${titleBanner}</span>
                 <h4 class="font-bold text-slate-900 text-sm">${p.name}</h4>
               </div>
               <div class="text-right text-xs">
                 <span class="text-slate-500">Peça: <strong class="text-slate-900">${formatBRL(p.fullPrice)}</strong></span> |
-                <span class="text-slate-500">Sinal: <strong class="text-sky-800">${formatBRL(p.depositPrice)}</strong></span> |
-                <span class="text-slate-500">Restante base: <strong class="text-emerald-600">${formatBRL(remaining)}</strong></span>
+                <span class="text-slate-500">Sinal: <strong class="text-[#075E54]">${formatBRL(getDepositAmount(p))}</strong></span> |
+                <span class="text-slate-500">Restante base: <strong class="text-[#128C7E]">${formatBRL(remaining)}</strong></span>
               </div>
             </div>
 
-            <div class="mt-3 divide-y border-sky-200">
+            <div class="mt-3 divide-y border-[#25D366]/40">
               ${box.members.map((r, idx) => {
                 const clientObj = users.find(u => u.id === r.userId || (u.email && u.email === r.clientEmail));
                 const clientSummary = clientObj ? getClientFinancialSummary(clientObj) : { totalRetainedCredit: 0, readyToPayRes: [], settlementHandlingFee: 0 };
@@ -3474,17 +3885,17 @@
                   `O seu pedido na *${BRAND_NAME}* está habilitado para pagamento. Em caso de não pagamento até as 23:59, você será excluído do grupo e não poderá comprar novamente conosco.\n\n` +
                   `• Produto: *${p.name}* (${slotLabel})\n` +
                   `• Valor por Peça: ${formatBRL(p.fullPrice)}\n` +
-                  `• Sinal já pago: -${formatBRL(p.depositPrice)}\n` +
+                  `• Sinal já pago: -${formatBRL(getDepositAmount(p))}\n` +
                   (creditAvailable > 0 ? `• Crédito retido abatido: -${formatBRL(creditAvailable)}\n` : '') +
                   `• Restante desta peça: ${formatBRL(finalToCharge)}\n` +
-                  `• Taxa de manuseio e embalo (${clientSummary.readyToPayRes.length} pç(s) habilitada(s) — não referente a frete/envio): ${formatBRL(clientSummary.settlementHandlingFee)}\n` +
+                  `• Taxa de manuseio e envio (${clientSummary.readyToPayRes.length} pç(s) habilitada(s) — valor fixo): ${formatBRL(clientSummary.settlementHandlingFee)}\n` +
                   (storeConfig.pixKey ? `\n❖ Chave PIX (${storeConfig.pixType || "PIX"}): ${storeConfig.pixKey}\nFavorecido: ${storeConfig.pixReceiverName || BRAND_NAME}\n💳 Para Cartão de Crédito, responda esta mensagem.` : '')
                 );
 
                 return `
                   <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div class="flex items-center gap-2">
-                      <span class="w-6 h-6 rounded-full font-bold flex items-center justify-center ${box.isComplete ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-sky-100 text-sky-900'}">
+                      <span class="w-6 h-6 rounded-full font-bold flex items-center justify-center ${box.isComplete ? 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50' : 'bg-[#DCF8C6] text-[#075E54]'}">
                         #${idx + 1}
                       </span>
                       <div>
@@ -3494,14 +3905,14 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">
                       ${r.paidFull ? `
-                        <span class="px-2.5 py-1 rounded font-bold ${r.paidMethod === 'Cartão de Crédito' ? 'bg-purple-100 text-purple-800 border border-purple-300' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">
+                        <span class="px-2.5 py-1 rounded font-bold ${r.paidMethod === 'Cartão de Crédito' ? 'bg-purple-100 text-purple-800 border border-purple-300' : 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50'}">
                           Pago (${r.paidMethod || 'PIX'}) ✓
                         </span>
                         <button type="button" onclick="setReservationPaymentStatus('${r.id}', '')" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px]">
                           Desmarcar
                         </button>
                       ` : `
-                        <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2.5 py-1 rounded font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2.5 py-1 rounded font-semibold bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
                           PIX Pago
                         </button>
                         <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'Cartão de Crédito')" class="px-2.5 py-1 rounded font-semibold bg-purple-100 text-purple-800 border border-purple-300">
@@ -3509,7 +3920,7 @@
                         </button>
                       `}
                       <a href="https://wa.me/55${r.clientWhatsapp}?text=${msg}" target="_blank"
-                        class="px-3 py-1 rounded ${box.isComplete ? 'bg-emerald-600 hover:bg-sky-50/800 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'} font-semibold">
+                        class="px-3 py-1 rounded ${box.isComplete ? 'bg-[#25D366] hover:bg-[#E7FFDB]0 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'} font-semibold">
                         ${box.isComplete ? `Cobrar ${formatBRL(finalToCharge)}` : 'WhatsApp'}
                       </a>
                     </div>
@@ -3605,19 +4016,19 @@
           <tr>
             <td class="p-3 font-medium text-slate-900">${p.name}</td>
             <td class="p-3 text-slate-500">${p.category || '-'}</td>
-            <td class="p-3 text-sky-800 font-semibold">${formatBRL(p.depositPrice)}</td>
+            <td class="p-3 text-[#075E54] font-semibold">${formatBRL(getDepositAmount(p))}</td>
             <td class="p-3 text-slate-900 font-semibold">${formatBRL(p.fullPrice)}</td>
             <td class="p-3 text-slate-700 font-medium">${formatBRL(boxTotalValue)}</td>
             <td class="p-3">
               ${isFree ? `
-                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
                   Liberação Imediata (Ativas: ${info.total})
                 </span>
               ` : `
-                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
                   ${info.completedBoxesCount} Box(es) Fechado(s)
                 </span>
-                <span class="ml-1 px-2 py-0.5 rounded text-[11px] bg-sky-100 text-sky-900">
+                <span class="ml-1 px-2 py-0.5 rounded text-[11px] bg-[#DCF8C6] text-[#075E54]">
                   Box #${info.activeBoxNumber}: ${info.activeBoxCount}/10 (Ativas: ${info.total})
                 </span>
               `}
@@ -3672,7 +4083,7 @@
           <tr>
             <td class="p-3 font-semibold text-slate-900">
               ${a.name}
-              ${currentAdmin && currentAdmin.id === a.id ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">Você</span>' : ''}
+              ${currentAdmin && currentAdmin.id === a.id ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-[#25D366] text-white">Você</span>' : ''}
             </td>
             <td class="p-3 text-slate-500">${a.email}</td>
             <td class="p-3 text-slate-500">${formatDateTime(a.createdAtMs)}</td>
@@ -3691,7 +4102,7 @@
           : auditLogs.map(log => `
             <tr>
               <td class="p-3 text-slate-500 whitespace-nowrap">${formatDateTime(log.createdAtMs)}</td>
-              <td class="p-3 font-semibold text-sky-800">${log.adminName} <span class="opacity-70 font-normal">(${log.adminEmail})</span></td>
+              <td class="p-3 font-semibold text-[#075E54]">${log.adminName} <span class="opacity-70 font-normal">(${log.adminEmail})</span></td>
               <td class="p-3 font-medium text-slate-900">${log.action}</td>
               <td class="p-3 text-slate-500">${log.details}</td>
             </tr>
@@ -3724,6 +4135,19 @@
       if (emailJsPublicKey && window.emailjs) window.emailjs.init({ publicKey: emailJsPublicKey });
       await logAdminAudit("Configurou disparo de e-mail EmailJS", "Integração de relatório semanal atualizada");
       alert("Configurações de envio de e-mail salvas!");
+    };
+
+
+    window.saveDepositSettings = async function () {
+      if (!verifyCurrentAdminPassword()) return;
+      const val = Number(document.getElementById("settingDefaultDeposit").value);
+      if (isNaN(val) || val <= 0) {
+        alert("Informe um valor de reserva válido maior que zero.");
+        return;
+      }
+      await setDoc(doc(db, COL.config, "store"), { defaultDepositPrice: val }, { merge: true });
+      await logAdminAudit("Alterou Valor de Reserva (Sinal)", `Novo valor de reserva por peça: ${formatBRL(val)}`);
+      alert(`Valor de reserva atualizado para ${formatBRL(val)} por peça!`);
     };
 
     window.saveScheduleSettings = async function () {
