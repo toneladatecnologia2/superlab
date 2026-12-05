@@ -152,9 +152,9 @@
             Modo Admin
           </span>
 
-          <button type="button" onclick="openCartModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white text-xs sm:text-sm font-bold transition shadow-sm">
+          <button type="button" onclick="openCartModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-emerald-50 text-[#075E54] border border-[#6EE7B7] text-xs sm:text-sm font-extrabold transition shadow-md">
             🛒 <span class="hidden sm:inline">Carrinho</span>
-            <span id="headerCartCount" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#DCF8C6] text-[#075E54]">0</span>
+            <span id="headerCartCount" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#075E54] text-white">0</span>
           </button>
 
           <button type="button" onclick="openTrackingBoardModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white text-xs font-semibold transition shadow-sm">
@@ -2518,7 +2518,7 @@
         const boxTotalValue = p.boxPrice ? Number(p.boxPrice) : Number(p.fullPrice || 0) * 10;
 
         return `
-          <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm ${inCartQty > 0 ? 'ring-2 ring-[#25D366]' : ''} rounded-2xl p-5 flex flex-col justify-between space-y-4 transition">
+          <div class="bg-[#0F4C3D] border-2 border-[#6EE7B7]/85 shadow-sm ${inCartQty > 0 ? 'ring-2 ring-[#A7F3D0]' : ''} rounded-2xl p-5 flex flex-col justify-between space-y-4 transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#25D366]/30">
                 ${isFree ? `
@@ -4017,14 +4017,14 @@
                         </button>
                       ` : `
                         <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2.5 py-1 rounded font-semibold bg-[#25D366] hover:bg-[#128C7E] text-white transition">
-                          Quitar PIX
+                          Pago PIX
                         </button>
                         <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'Cartão de Crédito')" class="px-2.5 py-1 rounded font-semibold bg-[#128C7E] hover:bg-[#075E54] text-white border border-[#25D366]/40 transition">
-                          Quitar Cartão
+                          Pago Cartão
                         </button>
                       `}
-                      <a href="https://wa.me/${r.clientWhatsapp.replace(/\D/g, '')}?text=${msg}" target="_blank"
-                        class="px-3 py-1 rounded bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold transition">
+                      <a href="https://wa.me/${(r.clientWhatsapp || '').replace(/\D/g, '')}?text=${msg}" target="_blank"
+                        class="px-2.5 py-1 rounded bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold transition">
                         WhatsApp
                       </a>
                     </div>
@@ -4042,84 +4042,96 @@
       if (!verifyCurrentAdminPassword()) return;
 
       const name = document.getElementById("prodName").value.trim();
-      const boxPriceInput = parseFloat(document.getElementById("prodBoxPrice").value);
-      const piecePriceInput = parseFloat(document.getElementById("prodFull").value);
-      const depositPrice = parseFloat(document.getElementById("prodDeposit").value);
-      const category = document.getElementById("prodCategory").value.trim() || "Geral";
+      const boxInputVal = parseFloat(document.getElementById("prodBoxPrice").value);
+      const pieceInputVal = parseFloat(document.getElementById("prodFull").value);
+      const deposit = parseFloat(document.getElementById("prodDeposit").value);
+      const category = document.getElementById("prodCategory").value.trim();
 
-      let fullPrice = piecePriceInput;
-      let boxPrice = boxPriceInput;
+      const fullPrice = !isNaN(pieceInputVal) && pieceInputVal > 0
+        ? Number(pieceInputVal.toFixed(2))
+        : (!isNaN(boxInputVal) && boxInputVal > 0 ? Number((boxInputVal / 10).toFixed(2)) : NaN);
 
-      if (!isNaN(boxPriceInput) && boxPriceInput > 0 && (isNaN(piecePriceInput) || piecePriceInput <= 0)) {
-        fullPrice = Number((boxPriceInput / 10).toFixed(2));
-      } else if (!isNaN(piecePriceInput) && piecePriceInput > 0 && (isNaN(boxPriceInput) || boxPriceInput <= 0)) {
-        boxPrice = Number((piecePriceInput * 10).toFixed(2));
-      }
+      const boxPrice = !isNaN(boxInputVal) && boxInputVal > 0
+        ? Number(boxInputVal.toFixed(2))
+        : Number((fullPrice * 10).toFixed(2));
 
-      if (!name || isNaN(fullPrice) || isNaN(depositPrice)) {
-        alert("Preencha corretamente o nome, o valor do Box ou da peça e o sinal.");
+      if (!name || isNaN(fullPrice) || fullPrice <= 0 || isNaN(deposit) || deposit < 0) {
+        alert("Preencha nome, valor do Box (10 pçs) ou valor por peça, e valor do sinal corretamente.");
         return;
       }
 
       await addDoc(collection(db, COL.products), {
-        name, boxPrice: Number(boxPrice.toFixed(2)), fullPrice: Number(fullPrice.toFixed(2)),
-        depositPrice: Number(depositPrice.toFixed(2)), category, createdAtMs: Date.now(), createdAt: serverTimestamp()
+        name,
+        depositPrice: Number(deposit.toFixed(2)),
+        fullPrice,
+        boxPrice,
+        category,
+        createdByAdmin: currentAdmin.name,
+        createdAt: serverTimestamp()
       });
 
-      await logAdminAudit("Cadastrou produto", `Produto: ${name} | Box (10 pçs): ${formatBRL(boxPrice)} | Peça: ${formatBRL(fullPrice)} | Sinal: ${formatBRL(depositPrice)}`);
-      document.getElementById("prodName").value = "";
-      document.getElementById("prodBoxPrice").value = "";
-      document.getElementById("prodFull").value = "";
-      document.getElementById("prodCategory").value = "";
+      await logAdminAudit("Cadastrou produto (A–Z)", `Produto: ${name} | Box (10 pçs): ${formatBRL(boxPrice)} | Por peça: ${formatBRL(fullPrice)} | Sinal: ${formatBRL(deposit)}`);
+      e.target.reset();
+      document.getElementById("prodDeposit").value = Number(storeConfig.defaultDepositPrice || 20).toFixed(2);
+      alert("Produto cadastrado com sucesso em ordem alfabética (A–Z)!");
     };
 
-    window.editProduct = async function (id) {
+    window.editProductPrices = async function (productId) {
       if (!verifyCurrentAdminPassword()) return;
-      const p = products.find(item => item.id === id);
+      const p = products.find(item => item.id === productId);
       if (!p) return;
 
-      const currentBox = p.boxPrice ? Number(p.boxPrice) : Number(p.fullPrice) * 10;
-      const name = prompt("Nome do produto:", p.name);
-      if (!name) return;
+      const currentBox = p.boxPrice ? Number(p.boxPrice) : Number(p.fullPrice || 0) * 10;
+      const newName = prompt(`Nome do produto:`, p.name);
+      if (newName === null || !newName.trim()) return;
 
-      const boxStr = prompt("Valor do Box (10 pçs) em R$ (ou deixe vazio para editar pelo valor por peça):", currentBox.toFixed(2));
-      if (boxStr === null) return;
+      const newBoxStr = prompt(`Novo Valor do Box (10 pçs) em R$ (atual: ${currentBox.toFixed(2)}):`, currentBox.toFixed(2));
+      if (newBoxStr === null) return;
+      const newBox = parseFloat(newBoxStr.replace(",", "."));
+      if (isNaN(newBox) || newBox <= 0) { alert("Valor do Box inválido."); return; }
 
-      let fullPrice = Number(p.fullPrice);
-      let boxPrice = Number(currentBox);
+      const defaultPiece = (newBox / 10).toFixed(2);
+      const newPieceStr = prompt(`Novo Valor por Peça em R$ (padrão Box/10 = ${defaultPiece}):`, defaultPiece);
+      if (newPieceStr === null) return;
+      const newPiece = parseFloat(newPieceStr.replace(",", "."));
+      if (isNaN(newPiece) || newPiece <= 0) { alert("Valor por peça inválido."); return; }
 
-      const parsedBox = parseFloat((boxStr || "").replace(",", "."));
-      if (!isNaN(parsedBox) && parsedBox > 0) {
-        boxPrice = Number(parsedBox.toFixed(2));
-        fullPrice = Number((parsedBox / 10).toFixed(2));
-      } else {
-        const fullStr = prompt("Valor por peça em R$:", Number(p.fullPrice).toFixed(2));
-        if (!fullStr) return;
-        fullPrice = Number(parseFloat(fullStr.replace(",", ".")).toFixed(2));
-        boxPrice = Number((fullPrice * 10).toFixed(2));
-      }
+      const newDepStr = prompt(`Novo Valor do Sinal por Peça em R$ (atual: ${Number(p.depositPrice || 20).toFixed(2)}):`, Number(p.depositPrice || 20).toFixed(2));
+      if (newDepStr === null) return;
+      const newDep = parseFloat(newDepStr.replace(",", "."));
+      if (isNaN(newDep) || newDep < 0) { alert("Valor de sinal inválido."); return; }
 
-      const depStr = prompt("Valor do sinal por peça em R$:", Number(p.depositPrice).toFixed(2));
-      if (!depStr) return;
-      const depositPrice = Number(parseFloat(depStr.replace(",", ".")).toFixed(2));
+      await updateDoc(doc(db, COL.products, productId), {
+        name: newName.trim(),
+        boxPrice: Number(newBox.toFixed(2)),
+        fullPrice: Number(newPiece.toFixed(2)),
+        depositPrice: Number(newDep.toFixed(2)),
+        updatedByAdmin: currentAdmin.name,
+        updatedAtMs: Date.now()
+      });
 
-      if (isNaN(fullPrice) || isNaN(depositPrice)) { alert("Valores inválidos."); return; }
-
-      await updateDoc(doc(db, COL.products, id), { name: name.trim(), boxPrice, fullPrice, depositPrice });
-      await logAdminAudit("Editou produto", `Produto: ${name.trim()} | Box (10 pçs): ${formatBRL(boxPrice)} | Peça: ${formatBRL(fullPrice)} | Sinal: ${formatBRL(depositPrice)}`);
+      await logAdminAudit(
+        "Editou produto e valores",
+        `Produto: ${newName.trim()} | Box (10 pçs): ${formatBRL(newBox)} | Peça: ${formatBRL(newPiece)} | Sinal: ${formatBRL(newDep)}`
+      );
+      alert("Valores do produto atualizados com sucesso!");
     };
 
-    window.deleteProduct = async function (id, name) {
+    window.deleteProductItem = async function (productId, productName) {
       if (!verifyCurrentAdminPassword()) return;
-      if (!confirm(`Excluir o produto "${name}"?`)) return;
-      await deleteDoc(doc(db, COL.products, id));
-      await logAdminAudit("Excluiu produto", `Produto: ${name}`);
+      const ok = confirm(`Tem certeza que deseja excluir o produto "${productName}"?`);
+      if (!ok) return;
+
+      await deleteDoc(doc(db, COL.products, productId));
+      await logAdminAudit("Excluiu produto", `Produto removido: ${productName}`);
+      alert("Produto excluído.");
     };
 
     window.importBulkProducts = async function () {
       if (!verifyCurrentAdminPassword()) return;
+
       const raw = document.getElementById("bulkInput").value.trim();
-      if (!raw) { alert("Cole ao menos uma linha de produtos."); return; }
+      if (!raw) { alert("Cole a lista de produtos primeiro."); return; }
 
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let added = 0;
@@ -4128,32 +4140,34 @@
         const parts = line.split(";").map(s => s.trim());
         if (parts.length < 3) continue;
         const name = parts[0];
-        const depositPrice = parseFloat((parts[1] || "20").replace(",", "."));
-        const boxPriceRaw = parseFloat((parts[2] || "0").replace(",", "."));
-        const piecePriceRaw = parseFloat((parts[3] || "0").replace(",", "."));
-        const category = parts[4] || "Geral";
+        const deposit = parseFloat((parts[1] || "20").replace(",", "."));
+        const boxOrFull = parseFloat((parts[2] || "0").replace(",", "."));
+        const pieceExplicit = parts[3] ? parseFloat(parts[3].replace(",", ".")) : NaN;
+        const category = parts[4] || "";
 
-        let fullPrice = piecePriceRaw;
-        let boxPrice = boxPriceRaw;
+        const fullPrice = !isNaN(pieceExplicit) && pieceExplicit > 0
+          ? pieceExplicit
+          : (boxOrFull > 1000 ? boxOrFull / 10 : boxOrFull);
+        const boxPrice = boxOrFull > 1000 ? boxOrFull : fullPrice * 10;
 
-        if (!isNaN(boxPriceRaw) && boxPriceRaw > 0 && (isNaN(piecePriceRaw) || piecePriceRaw <= 0)) {
-          fullPrice = Number((boxPriceRaw / 10).toFixed(2));
-        } else if (!isNaN(piecePriceRaw) && piecePriceRaw > 0 && (isNaN(boxPriceRaw) || boxPriceRaw <= 0)) {
-          boxPrice = Number((piecePriceRaw * 10).toFixed(2));
-        }
-
-        if (!name || isNaN(fullPrice) || isNaN(depositPrice)) continue;
+        if (!name || isNaN(fullPrice) || fullPrice <= 0) continue;
 
         await addDoc(collection(db, COL.products), {
-          name, boxPrice: Number(boxPrice.toFixed(2)), fullPrice: Number(fullPrice.toFixed(2)),
-          depositPrice: Number(depositPrice.toFixed(2)), category, createdAtMs: Date.now(), createdAt: serverTimestamp()
+          name,
+          depositPrice: isNaN(deposit) ? Number(storeConfig.defaultDepositPrice || 20) : deposit,
+          fullPrice: Number(fullPrice.toFixed(2)),
+          boxPrice: Number(boxPrice.toFixed(2)),
+          category,
+          createdByAdmin: currentAdmin.name,
+          createdAt: serverTimestamp()
         });
         added++;
       }
 
-      if (added > 0) await logAdminAudit("Importou produtos em lote", `${added} produto(s) importado(s)`);
-      alert(`${added} produto(s) importado(s) com sucesso!`);
+      await logAdminAudit("Importou produtos em lote", `${added} produto(s) importado(s) na ${BRAND_NAME}`);
       document.getElementById("bulkInput").value = "";
+      alert(`${added} produto(s) importado(s) com sucesso em ordem alfabética (A–Z)!`);
+      switchAdminTab("products");
     };
 
     function renderAdminProducts() {
@@ -4162,116 +4176,154 @@
       tbody.innerHTML = sortProductsAlphabetically(products).map(p => {
         const info = getBoxesInfo(p.id);
         const boxTotalValue = p.boxPrice ? Number(p.boxPrice) : Number(p.fullPrice || 0) * 10;
-        const statusSummary = info.isNoBoxLimit
-          ? `✓ Liberação Direta (${info.total} pç(s) ativas)`
-          : `${info.completedBoxesCount} fechado(s) • Box #${info.activeBoxNumber} (${info.activeBoxCount}/10)`;
+        const statusCell = info.isNoBoxLimit
+          ? `<span class="text-[#25D366] font-bold">Liberação Imediata (${info.total} pçs)</span>`
+          : `${info.completedBoxesCount} Box(es) fechado(s) • Box #${info.activeBoxNumber} (${info.activeBoxCount}/10)`;
 
         return `
           <tr>
             <td class="p-3 font-semibold text-white">${p.name}</td>
             <td class="p-3 text-emerald-100/75">${p.category || "-"}</td>
-            <td class="p-3 text-[#DCF8C6] font-semibold">${formatBRL(getDepositAmount(p))}</td>
+            <td class="p-3 text-[#DCF8C6] font-medium">${formatBRL(getDepositAmount(p))}</td>
             <td class="p-3 text-white font-semibold">${formatBRL(p.fullPrice)}</td>
-            <td class="p-3 text-emerald-100/80 font-semibold">${info.isNoBoxLimit ? '—' : formatBRL(boxTotalValue)}</td>
-            <td class="p-3 text-emerald-100/80">${statusSummary}</td>
-            <td class="p-3 text-right space-x-2">
-              <button type="button" onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded bg-[#128C7E] hover:bg-[#075E54] text-white font-semibold text-xs transition">Editar</button>
-              <button type="button" onclick="deleteProduct('${p.id}', '${p.name.replace(/'/g, "")}')" class="px-2.5 py-1 rounded bg-red-600/80 hover:bg-red-600 text-white font-semibold text-xs transition">Excluir</button>
+            <td class="p-3 text-[#DCF8C6] font-semibold">${formatBRL(boxTotalValue)}</td>
+            <td class="p-3 text-emerald-100/80">${statusCell}</td>
+            <td class="p-3 text-right space-x-2 whitespace-nowrap">
+              <button type="button" onclick="editProductPrices('${p.id}')" class="px-2.5 py-1 rounded bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold transition">
+                Editar
+              </button>
+              <button type="button" onclick="deleteProductItem('${p.id}', '${p.name.replace(/'/g, "")}')" class="px-2.5 py-1 rounded bg-red-600/80 hover:bg-red-600 text-white font-semibold transition">
+                Excluir
+              </button>
             </td>
           </tr>
         `;
       }).join("");
     }
 
-    window.saveSettings = async function () {
-      if (!verifyCurrentAdminPassword()) return;
-
-      const pixType = document.getElementById("settingPixType").value;
-      const pixKey = document.getElementById("settingPixKey").value.trim();
-      const pixReceiverName = document.getElementById("settingPixReceiverName").value.trim() || BRAND_NAME;
-      const pixCity = (document.getElementById("settingPixCity").value.trim() || "SAO PAULO")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
-      const storeWhatsapp = document.getElementById("settingStoreWhatsapp").value.trim();
-
-      await setDoc(doc(db, COL.config, "store"), {
-        pixType, pixKey, pixReceiverName, pixCity, storeWhatsapp, updatedAtMs: Date.now()
-      }, { merge: true });
-
-      await logAdminAudit("Atualizou Chave PIX e WhatsApp", `Tipo: ${pixType} | Chave: ${pixKey || "(vazia)"} | Favorecido: ${pixReceiverName} | WhatsApp: ${storeWhatsapp || "(vazio)"}`);
-      alert("Chave PIX e dados de contato salvos com sucesso!");
-    };
-
     window.saveActiveRateioNumber = async function () {
       if (!verifyCurrentAdminPassword()) return;
-      const rawNum = parseInt(document.getElementById("settingActiveRateioNumber").value, 10);
-      if (isNaN(rawNum) || rawNum < 1) {
-        alert("Informe um número de rateio válido (1 ou maior).");
+      const numVal = parseInt(document.getElementById("settingActiveRateioNumber").value, 10);
+      if (isNaN(numVal) || numVal < 1) {
+        alert("Informe um número de rateio válido (1, 2, 3...).");
         return;
       }
+      storeConfig.activeRateioNumber = numVal;
       await setDoc(doc(db, COL.config, "store"), {
-        activeRateioNumber: rawNum,
+        activeRateioNumber: numVal,
+        updatedByAdmin: currentAdmin.name,
         updatedAtMs: Date.now()
       }, { merge: true });
-      await logAdminAudit("Alterou Número do Rateio Atual", `Novo número ativo: Rateio #${String(rawNum).padStart(2, "0")}`);
-      alert(`Rateio #${String(rawNum).padStart(2, "0")} definido como o rateio atual!`);
+
+      await logAdminAudit("Alterou Número do Rateio Atual", `Novo rateio ativo: Rateio #${String(numVal).padStart(2, "0")}`);
+      updateCycleBadgesUI();
+      renderWeeklyRevenue();
+      renderAdminClients();
+      alert(`Número do rateio atualizado para Rateio #${String(numVal).padStart(2, "0")}!`);
     };
 
     window.incrementRateioNumber = async function () {
-      const currentNum = getAdminDefinedRateioNumber();
-      const nextNum = currentNum + 1;
+      if (!verifyCurrentAdminPassword()) return;
+      const nextNum = getAdminDefinedRateioNumber() + 1;
       document.getElementById("settingActiveRateioNumber").value = nextNum;
-      await window.saveActiveRateioNumber();
+      storeConfig.activeRateioNumber = nextNum;
+      await setDoc(doc(db, COL.config, "store"), {
+        activeRateioNumber: nextNum,
+        updatedByAdmin: currentAdmin.name,
+        updatedAtMs: Date.now()
+      }, { merge: true });
+
+      await logAdminAudit("Avançou para Próximo Rateio", `Rateio #${String(nextNum).padStart(2, "0")}`);
+      updateCycleBadgesUI();
+      renderWeeklyRevenue();
+      renderAdminClients();
+      alert(`Avançado para Rateio #${String(nextNum).padStart(2, "0")}!`);
     };
 
     window.saveDepositSettings = async function () {
       if (!verifyCurrentAdminPassword()) return;
       const depVal = parseFloat(document.getElementById("settingDefaultDeposit").value);
       if (isNaN(depVal) || depVal <= 0) {
-        alert("Informe um valor de reserva (sinal) válido maior que R$ 0,00.");
+        alert("Informe um valor de reserva (sinal) maior que zero.");
         return;
       }
+      const roundedDep = Number(depVal.toFixed(2));
+      storeConfig.defaultDepositPrice = roundedDep;
       await setDoc(doc(db, COL.config, "store"), {
-        defaultDepositPrice: Number(depVal.toFixed(2)),
+        defaultDepositPrice: roundedDep,
+        updatedByAdmin: currentAdmin.name,
         updatedAtMs: Date.now()
       }, { merge: true });
-      await logAdminAudit("Alterou Valor de Reserva (Sinal)", `Novo valor padrão de reserva: ${formatBRL(depVal)} por peça`);
-      alert(`Valor de reserva atualizado para ${formatBRL(depVal)} por peça!`);
+
+      await logAdminAudit("Alterou Valor de Reserva (Sinal)", `Novo sinal por peça: ${formatBRL(roundedDep)}`);
+      renderCatalog();
+      renderCartModal();
+      alert(`Valor de reserva atualizado para ${formatBRL(roundedDep)} por peça!`);
     };
 
     window.saveScheduleSettings = async function () {
       if (!verifyCurrentAdminPassword()) return;
-
       const scheduleMode = document.getElementById("settingScheduleMode").value;
-      const openDay = parseInt(document.getElementById("settingOpenDay").value, 10);
+      const openDay = Number(document.getElementById("settingOpenDay").value);
       const openTime = document.getElementById("settingOpenTime").value || "00:00";
-      const closeDay = parseInt(document.getElementById("settingCloseDay").value, 10);
+      const closeDay = Number(document.getElementById("settingCloseDay").value);
       const closeTime = document.getElementById("settingCloseTime").value || "15:00";
 
+      storeConfig = { ...storeConfig, scheduleMode, openDay, openTime, closeDay, closeTime };
       await setDoc(doc(db, COL.config, "store"), {
-        scheduleMode, openDay, openTime, closeDay, closeTime, updatedAtMs: Date.now()
+        scheduleMode, openDay, openTime, closeDay, closeTime,
+        updatedByAdmin: currentAdmin.name,
+        updatedAtMs: Date.now()
       }, { merge: true });
 
       await logAdminAudit(
-        "Atualizou Horário de Abertura/Fechamento",
+        "Alterou Horário do Rateio",
         `Modo: ${scheduleMode} | Abertura: ${WEEKDAY_NAMES_FULL[openDay]} ${openTime} | Fechamento: ${WEEKDAY_NAMES_FULL[closeDay]} ${closeTime}`
       );
       updateWeekendScheduleUI();
+      renderCatalog();
+      renderCartModal();
       alert("Configuração de horário do rateio salva com sucesso!");
+    };
+
+    window.saveSettings = async function () {
+      if (!verifyCurrentAdminPassword()) return;
+      const pixType = document.getElementById("settingPixType").value;
+      const pixKey = document.getElementById("settingPixKey").value.trim();
+      const pixReceiverName = document.getElementById("settingPixReceiverName").value.trim() || BRAND_NAME;
+      const pixCity = document.getElementById("settingPixCity").value.trim() || "SAO PAULO";
+      const storeWhatsapp = document.getElementById("settingStoreWhatsapp").value.trim();
+
+      if (!pixKey) { alert("Informe a chave PIX recebedora."); return; }
+
+      storeConfig = { ...storeConfig, pixType, pixKey, pixReceiverName, pixCity, storeWhatsapp };
+      await setDoc(doc(db, COL.config, "store"), {
+        pixType, pixKey, pixReceiverName, pixCity, storeWhatsapp,
+        updatedByAdmin: currentAdmin.name, updatedAtMs: Date.now()
+      }, { merge: true });
+
+      await logAdminAudit("Alterou Chave PIX e WhatsApp", `Tipo PIX: ${pixType} | Chave: ${pixKey} | Titular: ${pixReceiverName}`);
+      alert("Chave PIX e WhatsApp salvos com sucesso!");
+      renderCartModal();
+      renderMyOrders();
     };
 
     window.saveEmailJsSettings = async function () {
       if (!verifyCurrentAdminPassword()) return;
-
       const emailJsPublicKey = document.getElementById("settingEmailJsPublicKey").value.trim();
       const emailJsServiceId = document.getElementById("settingEmailJsServiceId").value.trim();
       const emailJsTemplateId = document.getElementById("settingEmailJsTemplateId").value.trim();
 
+      storeConfig = { ...storeConfig, emailJsPublicKey, emailJsServiceId, emailJsTemplateId };
       await setDoc(doc(db, COL.config, "store"), {
-        emailJsPublicKey, emailJsServiceId, emailJsTemplateId, updatedAtMs: Date.now()
+        emailJsPublicKey, emailJsServiceId, emailJsTemplateId,
+        updatedByAdmin: currentAdmin.name, updatedAtMs: Date.now()
       }, { merge: true });
 
-      if (emailJsPublicKey && window.emailjs) window.emailjs.init({ publicKey: emailJsPublicKey });
-      await logAdminAudit("Atualizou configuração EmailJS", `Service: ${emailJsServiceId || "(vazio)"}`);
+      if (emailJsPublicKey && window.emailjs) {
+        window.emailjs.init({ publicKey: emailJsPublicKey });
+      }
+      await logAdminAudit("Configurou envio automático de e-mail", "Atualizou chaves EmailJS");
       alert("Configurações de envio de e-mail salvas!");
     };
 
@@ -4288,47 +4340,52 @@
         return;
       }
 
-      await addDoc(collection(db, COL.admins), { name, email, password, createdAtMs: Date.now() });
+      await addDoc(collection(db, COL.admins), {
+        name, email, password, createdByAdmin: currentAdmin.name,
+        createdAtMs: Date.now(), createdAt: serverTimestamp()
+      });
+
       await logAdminAudit("Cadastrou novo administrador", `Novo admin: ${name} (${email})`);
-      document.getElementById("newAdminName").value = "";
-      document.getElementById("newAdminEmail").value = "";
-      document.getElementById("newAdminPass").value = "";
-      alert("Administrador cadastrado com sucesso!");
+      e.target.reset();
+      alert("Novo administrador cadastrado com sucesso!");
     };
 
     window.removeAdminUser = async function (adminId, adminName) {
-      if (admins.length <= 1) { alert("É obrigatório manter pelo menos 1 administrador cadastrado."); return; }
       if (!verifyCurrentAdminPassword()) return;
+      if (admins.length <= 1) { alert("É obrigatório manter pelo menos 1 administrador cadastrado."); return; }
+
       await deleteDoc(doc(db, COL.admins, adminId));
-      await logAdminAudit("Removeu administrador", `Removido: ${adminName}`);
-      if (currentAdmin && currentAdmin.id === adminId) logoutAdmin();
+      await logAdminAudit("Removeu administrador", `Admin removido: ${adminName}`);
+      alert("Administrador removido.");
     };
 
     function renderAdminsAndAudit() {
-      const adminsBody = document.getElementById("adminsTableBody");
-      const logsBody = document.getElementById("auditLogsTableBody");
+      const adminsTbody = document.getElementById("adminsTableBody");
+      const logsTbody = document.getElementById("auditLogsTableBody");
 
-      if (adminsBody) {
-        adminsBody.innerHTML = admins.map(a => `
+      if (adminsTbody) {
+        adminsTbody.innerHTML = admins.map(a => `
           <tr>
-            <td class="p-3 font-semibold text-white">${a.name} ${currentAdmin && currentAdmin.id === a.id ? '<span class="text-[10px] px-2 py-0.5 rounded bg-[#25D366] text-white font-bold ml-1">Você</span>' : ''}</td>
-            <td class="p-3 text-emerald-100/80">${a.email}</td>
-            <td class="p-3 text-emerald-100/70">${formatDateTime(a.createdAtMs)}</td>
+            <td class="p-3 font-semibold text-white">${a.name}</td>
+            <td class="p-3 text-[#DCF8C6]">${a.email}</td>
+            <td class="p-3 text-emerald-100/75">${formatDateTime(a.createdAtMs)}</td>
             <td class="p-3 text-right">
-              <button type="button" onclick="removeAdminUser('${a.id}', '${a.name.replace(/'/g, "")}')" class="px-2.5 py-1 rounded bg-red-600/80 hover:bg-red-600 text-white font-semibold text-xs transition">Remover</button>
+              <button type="button" onclick="removeAdminUser('${a.id}', '${a.name.replace(/'/g, "")}')" class="px-2.5 py-1 rounded bg-red-600/80 hover:bg-red-600 text-white font-semibold transition">
+                Remover
+              </button>
             </td>
           </tr>
         `).join("");
       }
 
-      if (logsBody) {
-        logsBody.innerHTML = auditLogs.length === 0
+      if (logsTbody) {
+        logsTbody.innerHTML = auditLogs.length === 0
           ? `<tr><td colspan="4" class="p-4 text-center text-emerald-100/75">Nenhuma alteração registrada ainda.</td></tr>`
           : auditLogs.map(l => `
             <tr>
-              <td class="p-3 text-emerald-100/70 whitespace-nowrap">${formatDateTime(l.createdAtMs)}</td>
+              <td class="p-3 text-emerald-100/75 whitespace-nowrap">${formatDateTime(l.createdAtMs)}</td>
               <td class="p-3 font-semibold text-white">${l.adminName} <span class="text-emerald-100/65 font-normal">(${l.adminEmail})</span></td>
-              <td class="p-3 text-[#DCF8C6] font-semibold">${l.action}</td>
+              <td class="p-3 text-[#25D366] font-semibold">${l.action}</td>
               <td class="p-3 text-emerald-100/80">${l.details}</td>
             </tr>
           `).join("");
