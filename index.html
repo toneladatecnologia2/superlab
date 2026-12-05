@@ -192,8 +192,11 @@
           <span id="loggedClientCreditBadge" class="hidden px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-300 font-semibold">
             Crédito: R$ 0,00
           </span>
+          <button type="button" onclick="openMyOrdersModal('tracking')" class="px-2.5 py-1 rounded-lg bg-[#075E54] text-white hover:bg-[#128C7E] font-bold">
+            📋 Minhas Compras por Rateio
+          </button>
           <button type="button" onclick="openMyOrdersModal('summary')" class="text-[#075E54] hover:underline font-bold">
-            📊 Extrato & Quitação (Até Seg 22:00) &rarr;
+            📊 Extrato & Quitação &rarr;
           </button>
           <button type="button" onclick="openMyOrdersModal('paid')" class="text-[#128C7E] hover:underline font-semibold">
             Quitados (<span id="loggedClientPaidCount">0</span>)
@@ -360,7 +363,10 @@
       </div>
 
       <div class="flex flex-wrap border-b border-[#25D366]/40 px-6 gap-x-5 gap-y-1 bg-[#E7FFDB]/70 shrink-0">
-        <button type="button" onclick="switchClientPortalTab('summary')" id="clientTab-summary" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 text-[#075E54] border-[#25D366] whitespace-nowrap">
+        <button type="button" onclick="switchClientPortalTab('tracking')" id="clientTab-tracking" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 text-[#075E54] border-[#25D366] whitespace-nowrap">
+          📋 Minhas Compras por Rateio & Acompanhamento
+        </button>
+        <button type="button" onclick="switchClientPortalTab('summary')" id="clientTab-summary" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-700 whitespace-nowrap">
           📊 Extrato & Quitação (Prazo Seg 22:00)
         </button>
         <button type="button" onclick="switchClientPortalTab('active')" id="clientTab-active" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-700 whitespace-nowrap">
@@ -368,9 +374,6 @@
         </button>
         <button type="button" onclick="switchClientPortalTab('paid')" id="clientTab-paid" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-700 whitespace-nowrap">
           ✅ Somente Compras Quitadas
-        </button>
-        <button type="button" onclick="switchClientPortalTab('tracking')" id="clientTab-tracking" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-700 whitespace-nowrap">
-          📦 Acompanhar Rateios & Envios
         </button>
       </div>
 
@@ -498,6 +501,41 @@
           <!-- ABA CHAVE PIX & CONFIG -->
           <div id="view-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
             
+
+            <!-- NÚMERO DO RATEIO ATUAL DEFINIDO PELO ADMIN -->
+            <div class="lg:col-span-2 bg-white border-2 border-[#075E54] shadow-sm rounded-xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">🔢 Número do Rateio Atual (Definido pelo Administrador)</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">
+                    Defina qual é o número do rateio vigente (ex: <strong>1</strong> para Rateio #01, <strong>2</strong> para Rateio #02, etc.). Todas as novas reservas entrarão vinculadas a este número.
+                  </p>
+                </div>
+                <span id="adminActiveRateioBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#075E54] text-white">
+                  Ativo: Rateio #01
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Número do Rateio Vigente *</label>
+                  <input id="settingActiveRateioNumber" type="number" step="1" min="1" value="1"
+                    class="w-full bg-white border border-[#25D366]/60 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-2 text-sm font-bold outline-none" />
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="incrementRateioNumber()"
+                    class="w-full py-2.5 px-3 rounded-lg bg-[#E7FFDB] hover:bg-[#DCF8C6] text-[#075E54] border border-[#25D366] font-bold text-xs transition">
+                    + Avançar Próximo Rateio
+                  </button>
+                </div>
+                <div>
+                  <button type="button" onclick="saveActiveRateioNumber()"
+                    class="w-full py-2.5 px-4 rounded-lg bg-[#075E54] hover:bg-[#128C7E] text-white font-bold text-xs transition shadow-sm">
+                    Salvar Número do Rateio (Senha Admin)
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <!-- VALOR DE RESERVA (SINAL) DETERMINADO PELO ADMIN -->
             <div class="lg:col-span-2 bg-white border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -731,11 +769,16 @@
           <div id="view-clients" class="hidden space-y-5">
             <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 space-y-3">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Gerenciar Pedidos e Forma de Pagamento de Qualquer Cliente</h3>
-                <p class="text-xs text-slate-500">Busque pelo nome, e-mail ou telefone para ver pedidos, confirmar quitação via <strong>PIX</strong> ou <strong>Cartão de Crédito</strong>, adicionar ou excluir produtos.</p>
+                <h3 class="font-bold text-slate-900 text-sm">🔍 Consultar Todas as Compras por Cliente e por Número de Rateio</h3>
+                <p class="text-xs text-slate-500">Filtre pelo <strong>Número do Rateio</strong> e/ou busque pelo <strong>nome, e-mail ou telefone do cliente</strong> para ver todas as compras separadas por rateio, confirmar quitação via <strong>PIX</strong> ou <strong>Cartão de Crédito</strong>, adicionar ou excluir produtos.</p>
               </div>
-              <input id="adminClientSearch" type="text" oninput="renderAdminClients()" placeholder="Buscar cliente por nome, e-mail ou telefone..."
-                class="w-full bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3.5 py-2 text-xs outline-none" />
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <select id="adminClientRateioFilter" onchange="renderAdminClients()" class="bg-[#E7FFDB] border border-[#25D366] text-[#075E54] font-bold rounded-lg px-3.5 py-2 text-xs outline-none sm:w-56">
+                  <option value="ALL">Todos os Rateios</option>
+                </select>
+                <input id="adminClientSearch" type="text" oninput="renderAdminClients()" placeholder="Buscar cliente por nome, e-mail ou telefone..."
+                  class="flex-1 bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3.5 py-2 text-xs outline-none" />
+              </div>
             </div>
             <div id="adminClientsList" class="space-y-4"></div>
           </div>
@@ -965,7 +1008,8 @@
       openTime: "00:00",
       closeDay: 6,
       closeTime: "15:00",
-      defaultDepositPrice: 20.00
+      defaultDepositPrice: 20.00,
+      activeRateioNumber: 1
     };
 
     let cart = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "_cart") || "{}");
@@ -974,7 +1018,7 @@
 
     let currentUser = null;
     let currentAdmin = null;
-    let activeClientPortalTab = "summary";
+    let activeClientPortalTab = "tracking";
 
     const formatBRL = (val) => Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     const formatDateTime = (ms) => ms ? new Date(ms).toLocaleString("pt-BR") : "-";
@@ -1022,7 +1066,12 @@
       return `https://wa.me/${fullPhone}?text=${encodeURIComponent(customText)}`;
     }
 
-    function getRateioCycleInfo(timestampMs) {
+    function getAdminDefinedRateioNumber() {
+      const n = parseInt(storeConfig.activeRateioNumber, 10);
+      return (!isNaN(n) && n >= 1) ? n : 1;
+    }
+
+    function getRateioCycleInfo(timestampMs, explicitCycleNumber = null) {
       const localStr = new Date(timestampMs).toLocaleString("en-US", { timeZone: "America/Sao_Paulo" });
       const d = new Date(localStr);
       const day = d.getDay();
@@ -1031,14 +1080,13 @@
       const mondayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMonday, 0, 0, 0, 0);
       const saturdayEnd = new Date(mondayStart.getFullYear(), mondayStart.getMonth(), mondayStart.getDate() + 5, 15, 0, 0, 0);
 
-      const weekDiff = Math.floor((mondayStart.getTime() - RATEIO_01_MONDAY_MS) / (7 * 24 * 60 * 60 * 1000));
-      const cycleNumber = Math.max(1, weekDiff + 1);
+      const cycleNumber = explicitCycleNumber ? Math.max(1, Number(explicitCycleNumber)) : getAdminDefinedRateioNumber();
       const cycleCode = String(cycleNumber).padStart(2, "0");
 
       const pad = (n) => String(n).padStart(2, "0");
-      const key = `${mondayStart.getFullYear()}-${pad(mondayStart.getMonth() + 1)}-${pad(mondayStart.getDate())}`;
+      const key = `rateio_${cycleNumber}`;
       const shortTitle = `Rateio #${cycleCode}`;
-      const label = `${shortTitle} • Seg ${pad(mondayStart.getDate())}/${pad(mondayStart.getMonth() + 1)} 00:00 até Sáb ${pad(saturdayEnd.getDate())}/${pad(saturdayEnd.getMonth() + 1)} 15:00`;
+      const label = `${shortTitle} • Janela: ${getScheduleWindowInfo ? getScheduleWindowInfo().shortSummary : 'Seg 00:00 a Sáb 15:00'}`;
 
       return {
         key,
@@ -1046,9 +1094,14 @@
         cycleCode,
         shortTitle,
         label,
-        startMs: mondayStart.getTime(),
+        startMs: cycleNumber * 1000000000000 + mondayStart.getTime(),
         endMs: saturdayEnd.getTime()
       };
+    }
+
+    function getReservationRateioInfo(r) {
+      const num = r.cycleNumber ? Number(r.cycleNumber) : getAdminDefinedRateioNumber();
+      return getRateioCycleInfo(r.createdAtMs || Date.now(), num);
     }
 
     function updateCycleBadgesUI() {
@@ -1401,6 +1454,7 @@
       document.getElementById("gateLoginForm").reset();
       updateClientHeaderUI();
       updateWelcomeGateVisibility();
+      openMyOrdersModal("tracking");
     };
 
     async function logAdminAudit(action, details) {
@@ -1436,7 +1490,7 @@
       document.getElementById("cartModal").classList.remove("hidden");
     };
     window.closeCartModal = () => document.getElementById("cartModal").classList.add("hidden");
-    window.openMyOrdersModal = (initialTab = "summary") => {
+    window.openMyOrdersModal = (initialTab = "tracking") => {
       activeClientPortalTab = initialTab;
       switchClientPortalTab(initialTab);
       document.getElementById("myOrdersModal").classList.remove("hidden");
@@ -1971,6 +2025,12 @@
       document.getElementById("settingEmailJsPublicKey").value = storeConfig.emailJsPublicKey || "";
       document.getElementById("settingEmailJsServiceId").value = storeConfig.emailJsServiceId || "";
       document.getElementById("settingEmailJsTemplateId").value = storeConfig.emailJsTemplateId || "";
+      if (document.getElementById("settingActiveRateioNumber")) {
+        const rNum = getAdminDefinedRateioNumber();
+        document.getElementById("settingActiveRateioNumber").value = rNum;
+        const rBadge = document.getElementById("adminActiveRateioBadge");
+        if (rBadge) rBadge.textContent = `Ativo: Rateio #${String(rNum).padStart(2, "0")}`;
+      }
       if (document.getElementById("settingDefaultDeposit")) {
         const depVal = Number(storeConfig.defaultDepositPrice || 20);
         document.getElementById("settingDefaultDeposit").value = depVal.toFixed(2);
@@ -2148,9 +2208,7 @@
 
     window.triggerWeeklyReportEmail = async function (isManual = false, targetCycleKey = null) {
       const now = Date.now();
-      const targetCycle = targetCycleKey
-        ? getRateioCycleInfo(new Date(targetCycleKey + "T12:00:00").getTime())
-        : getRateioCycleInfo(now);
+      const targetCycle = targetCycleKey ? getCycleByKey(targetCycleKey) : getRateioCycleInfo(now);
 
       if (!isManual && weeklyReports[targetCycle.key]?.sent) return;
 
@@ -3017,7 +3075,7 @@
                 const isComplete = isFree ? true : (myBox ? myBox.isComplete : false);
                 const remaining = Math.max(0, Number(r.fullPrice) - Number(r.depositPrice));
                 const trk = myBox?.trackingData;
-                const resCycle = r.cycleLabel || getRateioCycleInfo(r.createdAtMs || Date.now()).shortTitle;
+                const resCycle = r.cycleLabel || getReservationRateioInfo(r).shortTitle;
                 const methodLabel = r.paidMethod ? ` (${r.paidMethod})` : "";
 
                 return `
@@ -3248,24 +3306,32 @@
       alert(`Informação aplicada com sucesso para todos os ${updatedCount} produto(s)/box(es) fechados em ${dateStr}!`);
     };
 
+    function getCycleByKey(key) {
+      if (key && key.startsWith("rateio_")) {
+        const num = parseInt(key.replace("rateio_", ""), 10);
+        return getRateioCycleInfo(Date.now(), isNaN(num) ? getAdminDefinedRateioNumber() : num);
+      }
+      return getRateioCycleInfo(Date.now(), getAdminDefinedRateioNumber());
+    }
+
     function getAllKnownRateioCycles() {
       const cyclesMap = new Map();
-      const currentCycle = getRateioCycleInfo(Date.now());
+      const currentCycle = getRateioCycleInfo(Date.now(), getAdminDefinedRateioNumber());
       cyclesMap.set(currentCycle.key, currentCycle);
 
       reservations.forEach(r => {
-        const c = getRateioCycleInfo(r.createdAtMs || Date.now());
+        const c = getReservationRateioInfo(r);
         if (!cyclesMap.has(c.key)) cyclesMap.set(c.key, c);
       });
 
       Object.keys(rateioInfoMap).forEach(k => {
         if (!cyclesMap.has(k)) {
-          const c = getRateioCycleInfo(new Date(k + "T12:00:00").getTime());
+          const c = getCycleByKey(k);
           cyclesMap.set(k, c);
         }
       });
 
-      return Array.from(cyclesMap.values()).sort((a, b) => b.startMs - a.startMs);
+      return Array.from(cyclesMap.values()).sort((a, b) => b.cycleNumber - a.cycleNumber);
     }
 
     window.renderAdminTracking = function () {
@@ -3285,7 +3351,7 @@
           <div class="space-y-3">
             ${allCycles.map(c => {
               const info = rateioInfoMap[c.key] || {};
-              const cycleResCount = reservations.filter(r => r.status !== "CANCELLED" && getRateioCycleInfo(r.createdAtMs || Date.now()).key === c.key).length;
+              const cycleResCount = reservations.filter(r => r.status !== "CANCELLED" && getReservationRateioInfo(r).key === c.key).length;
               return `
                 <div class="bg-[#E7FFDB]/70 border border-[#25D366]/50 rounded-xl p-4 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3410,7 +3476,7 @@
 
     function getRateioClientsReportData(cycleKey) {
       const cycleRes = reservations.filter(r =>
-        r.status !== "CANCELLED" && getRateioCycleInfo(r.createdAtMs || Date.now()).key === cycleKey
+        r.status !== "CANCELLED" && getReservationRateioInfo(r).key === cycleKey
       );
       const clientMap = new Map();
 
@@ -3451,7 +3517,7 @@
     window.exportRateioClientsCSV = function () {
       const selector = document.getElementById("weeklySelector");
       const cycleKey = selector ? selector.value : getRateioCycleInfo(Date.now()).key;
-      const cycleObj = getRateioCycleInfo(new Date(cycleKey + "T12:00:00").getTime());
+      const cycleObj = getCycleByKey(cycleKey);
       const rows = getRateioClientsReportData(cycleKey);
 
       if (rows.length === 0) {
@@ -3493,7 +3559,7 @@
     window.printRateioClientsReport = function () {
       const selector = document.getElementById("weeklySelector");
       const cycleKey = selector ? selector.value : getRateioCycleInfo(Date.now()).key;
-      const cycleObj = getRateioCycleInfo(new Date(cycleKey + "T12:00:00").getTime());
+      const cycleObj = getCycleByKey(cycleKey);
       const rows = getRateioClientsReportData(cycleKey);
       const rInfo = rateioInfoMap[cycleKey] || {};
 
@@ -3573,7 +3639,7 @@
       cyclesMap.set(currentCycle.key, { ...currentCycle, reservationsCount: 0, depositsTotal: 0, fullPaymentsTotal: 0, grandTotal: 0 });
 
       reservations.forEach(r => {
-        const cRes = getRateioCycleInfo(r.createdAtMs || Date.now());
+        const cRes = getReservationRateioInfo(r);
         if (!cyclesMap.has(cRes.key)) cyclesMap.set(cRes.key, { ...cRes, reservationsCount: 0, depositsTotal: 0, fullPaymentsTotal: 0, grandTotal: 0 });
         const entry = cyclesMap.get(cRes.key);
         entry.reservationsCount += 1;
@@ -3590,7 +3656,7 @@
         }
       });
 
-      const sortedCycles = Array.from(cyclesMap.values()).sort((a, b) => b.startMs - a.startMs);
+      const sortedCycles = Array.from(cyclesMap.values()).sort((a, b) => b.cycleNumber - a.cycleNumber);
       const prevSelected = selector.value;
       selector.innerHTML = sortedCycles.map(w => `<option value="${w.key}">${w.key === currentCycle.key ? 'ATUAL: ' : ''}${w.label}</option>`).join("");
       if (prevSelected && cyclesMap.has(prevSelected)) selector.value = prevSelected;
@@ -3735,15 +3801,31 @@
 
     window.renderAdminClients = function () {
       const container = document.getElementById("adminClientsList");
+      const rateioFilterEl = document.getElementById("adminClientRateioFilter");
       if (!container) return;
 
+      const allCycles = getAllKnownRateioCycles();
+      if (rateioFilterEl) {
+        const prevVal = rateioFilterEl.value || "ALL";
+        rateioFilterEl.innerHTML = `<option value="ALL">Todos os Rateios (${allCycles.length})</option>` +
+          allCycles.map(c => `<option value="${c.key}">${c.shortTitle}</option>`).join("");
+        if (prevVal === "ALL" || allCycles.some(c => c.key === prevVal)) {
+          rateioFilterEl.value = prevVal;
+        }
+      }
+      const selectedRateioKey = rateioFilterEl ? rateioFilterEl.value : "ALL";
+
       const q = (document.getElementById("adminClientSearch")?.value || "").toLowerCase().trim();
-      const filteredUsers = users.filter(u =>
-        !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q) || (u.phone || "").includes(q)
-      );
+      const filteredUsers = users.filter(u => {
+        const matchesText = !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q) || (u.phone || "").includes(q);
+        if (!matchesText) return false;
+        if (selectedRateioKey === "ALL") return true;
+        const summary = getClientFinancialSummary(u);
+        return summary.activeRes.some(r => getReservationRateioInfo(r).key === selectedRateioKey);
+      });
 
       if (filteredUsers.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500">Nenhum cliente cadastrado encontrado.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-500 bg-white border border-[#25D366]/40 rounded-xl p-5 text-center">Nenhum cliente encontrado para o filtro selecionado.</p>`;
         return;
       }
 
@@ -3753,6 +3835,24 @@
 
       container.innerHTML = filteredUsers.map(u => {
         const summary = getClientFinancialSummary(u);
+        const visibleRes = selectedRateioKey === "ALL"
+          ? summary.activeRes
+          : summary.activeRes.filter(r => getReservationRateioInfo(r).key === selectedRateioKey);
+
+        // Group visible reservations by Rateio Number
+        const byRateioMap = new Map();
+        visibleRes.forEach(r => {
+          const c = getReservationRateioInfo(r);
+          if (!byRateioMap.has(c.key)) {
+            byRateioMap.set(c.key, { cycle: c, items: [], sumDeposit: 0, sumFull: 0 });
+          }
+          const grp = byRateioMap.get(c.key);
+          grp.items.push(r);
+          grp.sumDeposit += Number(r.depositPrice || 0);
+          grp.sumFull += Number(r.fullPrice || 0);
+        });
+        const sortedRateioGroups = Array.from(byRateioMap.values()).sort((a, b) => b.cycle.cycleNumber - a.cycle.cycleNumber);
+
         return `
           <div class="bg-white border border-[#25D366]/40 shadow-sm rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#25D366]/40">
@@ -3761,66 +3861,80 @@
                 <p class="text-xs text-slate-500">E-mail: ${u.email} • Tel/WhatsApp: ${u.phone}</p>
               </div>
               <div class="text-right text-xs space-y-0.5">
-                <p class="text-slate-500">Sinais Pagos: <strong class="text-[#075E54]">${formatBRL(summary.totalDepositsPaidActive)}</strong></p>
-                <p class="text-slate-500">Restante Habilitado (${summary.readyToPayRes.length} pçs) + Manuseio (${formatBRL(summary.settlementHandlingFee)}): <strong class="text-slate-900">${formatBRL(summary.totalClosedRemaining + summary.settlementHandlingFee)}</strong></p>
-                <p class="text-amber-500">Crédito Retido (Cancelados): <strong>- ${formatBRL(summary.totalRetainedCredit)}</strong></p>
-                <p class="text-[#128C7E] font-bold">Total Líquido a Cobrar (Até Seg 22:00): ${formatBRL(summary.netToPayWithHandling)}</p>
+                <p class="text-slate-500">Sinais Pagos (${visibleRes.length} pçs): <strong class="text-[#075E54]">${formatBRL(visibleRes.reduce((a, r) => a + Number(r.depositPrice || 0), 0))}</strong></p>
+                <p class="text-slate-500">Total Produtos Filtrados: <strong class="text-slate-900">${formatBRL(visibleRes.reduce((a, r) => a + Number(r.fullPrice || 0), 0))}</strong></p>
+                <p class="text-[#128C7E] font-bold">Total Líquido a Cobrar (Geral): ${formatBRL(summary.netToPayWithHandling)}</p>
               </div>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
               <select id="admin-add-prod-${u.id}" class="flex-1 bg-white border border-[#25D366]/40 focus:border-[#25D366] text-slate-900 rounded-lg px-3 py-1.5 text-xs">
-                <option value="">-- Selecione um produto para acrescentar ao cliente --</option>
+                <option value="">-- Selecione um produto para acrescentar ao cliente (Rateio #${String(getAdminDefinedRateioNumber()).padStart(2, "0")}) --</option>
                 ${productOptions}
               </select>
-              <button type="button" onclick="adminAddProductToClient('${u.id}')" class="px-3.5 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#E7FFDB]0 text-white font-semibold text-xs shrink-0">
+              <button type="button" onclick="adminAddProductToClient('${u.id}')" class="px-3.5 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs shrink-0">
                 + Acrescentar Produto (Senha)
               </button>
             </div>
 
-            ${summary.activeRes.length === 0 ? `<p class="text-xs text-slate-500">Nenhuma reserva ativa para este cliente.</p>` : `
-              <div class="divide-y border-[#25D366]/40">
-                ${summary.activeRes.map(r => {
-                  const isFree = isNoBoxLimitProduct(r.productName);
-                  const info = getBoxesInfo(r.productId);
-                  const myBox = info.boxes.find(b => b.members.some(m => m.id === r.id));
-                  const boxNum = myBox ? myBox.boxNumber : 1;
-                  const boxCount = myBox ? myBox.members.length : 1;
-                  const isComplete = isFree ? true : (myBox ? myBox.isComplete : false);
-
-                  return `
-                    <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isComplete ? 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50' : 'bg-[#DCF8C6] text-[#075E54]'}">
-                          ${isFree ? 'Liberação Direta' : `Box #${boxNum} (${boxCount}/10)`}
-                        </span>
-                        <span class="font-semibold text-slate-900 ml-1.5">${r.productName}</span>
-                        <span class="text-slate-500 ml-2">Sinal: ${formatBRL(r.depositPrice)} | Peça: ${formatBRL(r.fullPrice)}</span>
+            ${sortedRateioGroups.length === 0 ? `<p class="text-xs text-slate-500">Nenhuma reserva ativa para este cliente.</p>` : `
+              <div class="space-y-3">
+                ${sortedRateioGroups.map(grp => `
+                  <div class="border border-[#25D366]/40 rounded-xl overflow-hidden">
+                    <div class="px-3.5 py-2 bg-[#E7FFDB] border-b border-[#25D366]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-[#075E54] text-white font-extrabold text-[11px]">${grp.cycle.shortTitle}</span>
+                        <span class="font-bold text-[#075E54]">${grp.items.length} peça(s) neste rateio</span>
                       </div>
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        ${r.paidFull ? `
-                          <span class="px-2.5 py-1 rounded font-bold ${r.paidMethod === 'Cartão de Crédito' ? 'bg-purple-100 text-purple-800 border border-purple-300' : 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50'}">
-                            Pago (${r.paidMethod || 'PIX'}) ✓
-                          </span>
-                          <button type="button" onclick="setReservationPaymentStatus('${r.id}', '')" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px]">
-                            Desmarcar
-                          </button>
-                        ` : `
-                          <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2.5 py-1 rounded font-semibold bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
-                            Quitar PIX
-                          </button>
-                          <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'Cartão de Crédito')" class="px-2.5 py-1 rounded font-semibold bg-purple-100 text-purple-800 border border-purple-300">
-                            Quitar Cartão
-                          </button>
-                        `}
-                        <button type="button" onclick="adminDeleteClientReservation('${r.id}', '${r.productName.replace(/'/g, "")}', '${u.name.replace(/'/g, "")}')"
-                          class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 font-semibold">
-                          Excluir
-                        </button>
+                      <div class="text-slate-700 font-semibold">
+                        Sinais: <span class="text-[#075E54]">${formatBRL(grp.sumDeposit)}</span> • Total: <span class="text-slate-900">${formatBRL(grp.sumFull)}</span>
                       </div>
                     </div>
-                  `;
-                }).join("")}
+                    <div class="divide-y divide-[#25D366]/30 px-3">
+                      ${grp.items.map(r => {
+                        const isFree = isNoBoxLimitProduct(r.productName);
+                        const info = getBoxesInfo(r.productId);
+                        const myBox = info.boxes.find(b => b.members.some(m => m.id === r.id));
+                        const boxNum = myBox ? myBox.boxNumber : 1;
+                        const boxCount = myBox ? myBox.members.length : 1;
+                        const isComplete = isFree ? true : (myBox ? myBox.isComplete : false);
+
+                        return `
+                          <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div>
+                              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isComplete ? 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50' : 'bg-[#DCF8C6] text-[#075E54]'}">
+                                ${isFree ? 'Liberação Direta' : `Box #${boxNum} (${boxCount}/10)`}
+                              </span>
+                              <span class="font-semibold text-slate-900 ml-1.5">${r.productName}</span>
+                              <span class="text-slate-500 ml-2">Sinal: ${formatBRL(r.depositPrice)} | Peça: ${formatBRL(r.fullPrice)}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                              ${r.paidFull ? `
+                                <span class="px-2.5 py-1 rounded font-bold ${r.paidMethod === 'Cartão de Crédito' ? 'bg-purple-100 text-purple-800 border border-purple-300' : 'bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50'}">
+                                  Pago (${r.paidMethod || 'PIX'}) ✓
+                                </span>
+                                <button type="button" onclick="setReservationPaymentStatus('${r.id}', '')" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px]">
+                                  Desmarcar
+                                </button>
+                              ` : `
+                                <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2.5 py-1 rounded font-semibold bg-[#DCF8C6] text-[#075E54] border border-[#25D366]/50">
+                                  Quitar PIX
+                                </button>
+                                <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'Cartão de Crédito')" class="px-2.5 py-1 rounded font-semibold bg-purple-100 text-purple-800 border border-purple-300">
+                                  Quitar Cartão
+                                </button>
+                              `}
+                              <button type="button" onclick="adminDeleteClientReservation('${r.id}', '${r.productName.replace(/'/g, "")}', '${u.name.replace(/'/g, "")}')"
+                                class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 font-semibold">
+                                Excluir
+                              </button>
+                            </div>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                `).join("")}
               </div>
             `}
           </div>
@@ -4137,6 +4251,27 @@
       alert("Configurações de envio de e-mail salvas!");
     };
 
+
+
+    window.saveActiveRateioNumber = async function () {
+      if (!verifyCurrentAdminPassword()) return;
+      const num = parseInt(document.getElementById("settingActiveRateioNumber").value, 10);
+      if (isNaN(num) || num < 1) {
+        alert("Informe um número de rateio válido (maior ou igual a 1).");
+        return;
+      }
+      await setDoc(doc(db, COL.config, "store"), { activeRateioNumber: num }, { merge: true });
+      await logAdminAudit("Definiu Número do Rateio Atual", `Rateio vigente definido para: Rateio #${String(num).padStart(2, "0")}`);
+      alert(`Rateio vigente definido para Rateio #${String(num).padStart(2, "0")}!`);
+    };
+
+    window.incrementRateioNumber = async function () {
+      if (!verifyCurrentAdminPassword()) return;
+      const nextNum = getAdminDefinedRateioNumber() + 1;
+      await setDoc(doc(db, COL.config, "store"), { activeRateioNumber: nextNum }, { merge: true });
+      await logAdminAudit("Avançou para Próximo Rateio", `Novo rateio vigente: Rateio #${String(nextNum).padStart(2, "0")}`);
+      alert(`Avançado para o Rateio #${String(nextNum).padStart(2, "0")}!`);
+    };
 
     window.saveDepositSettings = async function () {
       if (!verifyCurrentAdminPassword()) return;
