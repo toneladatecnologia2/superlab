@@ -9,17 +9,17 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #145F4C; color: #F8FAFC; }
+    body { font-family: 'Inter', sans-serif; background-color: #1C755E; color: #F8FAFC; }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #0E4738; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #145847; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #25D366; border-radius: 3px; }
   </style>
 </head>
-<body class="bg-[#145F4C] text-slate-50 min-h-screen flex flex-col">
+<body class="bg-[#1C755E] text-slate-50 min-h-screen flex flex-col">
 
   <!-- TELA / BANNER DE BOAS-VINDAS -->
-  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-[#145F4C]">
-    <div class="max-w-4xl w-full bg-[#0F4C3D] border border-[#25D366]/35 shadow-black/40 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+  <section id="welcomeGateScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-[#1C755E]">
+    <div class="max-w-4xl w-full bg-[#16614E] border border-[#25D366]/35 shadow-black/40 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
       <!-- Banner Esquerdo -->
       <div class="lg:col-span-6 bg-gradient-to-br from-[#075E54] via-[#128C7E] to-[#25D366] text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
@@ -47,7 +47,7 @@
             </div>
             <div class="flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
-              <span id="gateScheduleText">Reservas conforme horário do rateio (mín. 3 peças)</span>
+              <span id="gateScheduleText">Reservas conforme horário do rateio (sem pedido mínimo)</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
@@ -65,7 +65,7 @@
       </div>
 
       <!-- Formulário Direito -->
-      <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-[#145F4C]">
+      <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-[#1C755E]">
         <div class="flex gap-4 border-b border-[#25D366]/35 pb-3">
           <button type="button" id="gateTabRegister" onclick="switchGateAuthMode('register')" class="text-sm font-bold text-[#25D366] border-b-2 border-[#25D366] pb-1">
             Criar Cadastro
@@ -79,22 +79,22 @@
           <div>
             <label class="block text-xs font-semibold text-emerald-50 mb-1">Nome Completo *</label>
             <input id="gateRegName" type="text" required placeholder="Digite seu nome completo"
-              class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-emerald-50 mb-1">E-mail *</label>
             <input id="gateRegEmail" type="email" required placeholder="seuemail@exemplo.com"
-              class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-emerald-50 mb-1">Telefone / WhatsApp (com DDD) *</label>
             <input id="gateRegPhone" type="tel" required placeholder="Ex: 11999998888"
-              class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-emerald-50 mb-1">Crie uma Senha *</label>
             <input id="gateRegPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"
-              class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-sm transition shadow-md">
             Cadastrar e Acessar Portal &rarr;
@@ -105,12 +105,12 @@
           <div>
             <label class="block text-xs font-semibold text-emerald-50 mb-1">E-mail cadastrado *</label>
             <input id="gateLoginEmail" type="email" required placeholder="seuemail@exemplo.com"
-              class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-emerald-50 mb-1">Senha *</label>
             <input id="gateLoginPassword" type="password" required placeholder="Sua senha"
-              class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-sm transition shadow-md">
             Entrar e Acessar Portal &rarr;
@@ -128,8 +128,8 @@
   </section>
 
   <!-- CONTEÚDO PRINCIPAL DA LOJA -->
-  <div id="mainAppContainer" class="hidden flex-1 flex flex-col bg-[#145F4C]">
-    <header class="sticky top-0 z-40 bg-[#145F4C]/95 backdrop-blur border-b border-[#25D366]/35 shadow-sm">
+  <div id="mainAppContainer" class="hidden flex-1 flex flex-col bg-[#1C755E]">
+    <header class="sticky top-0 z-40 bg-[#1C755E]/95 backdrop-blur border-b border-[#25D366]/35 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 sm:gap-3">
           <img src="super-logo2.jpg" alt="Super Lab" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#25D366] shadow-md shrink-0" />
@@ -176,12 +176,12 @@
     </header>
 
     <!-- Barra Cliente Logado -->
-    <div id="loggedClientBar" class="hidden bg-[#0F4C3D] border-b border-[#25D366]/35">
+    <div id="loggedClientBar" class="hidden bg-[#16614E] border-b border-[#25D366]/35">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
           <span class="text-emerald-100/80">Logado: <strong id="loggedClientName" class="text-white"></strong></span>
-          <span id="loggedClientTotalSignalsBadge" class="px-2.5 py-0.5 rounded-full bg-[#145F4C] text-[#DCF8C6] border border-[#25D366]/40 font-bold">
+          <span id="loggedClientTotalSignalsBadge" class="px-2.5 py-0.5 rounded-full bg-[#1C755E] text-[#DCF8C6] border border-[#25D366]/40 font-bold">
             Sinais: 0 pçs (R$ 0,00)
           </span>
           <span id="loggedClientReadyBadge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold">
@@ -237,24 +237,24 @@
     </div>
 
     <!-- Hero / Regras -->
-    <section class="bg-[#145F4C] border-b border-[#25D366]/35 py-6">
+    <section class="bg-[#1C755E] border-b border-[#25D366]/35 py-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
             <span id="heroCycleTag" class="px-2 h-7 rounded-lg bg-[#25D366] text-white font-extrabold text-xs flex items-center justify-center shrink-0">#01</span>
             <div>
               <h3 id="heroCycleTitle" class="font-semibold text-sm text-white">Ciclo do Rateio (Seg 00:00 a Sáb 15:00)</h3>
-              <p id="heroCycleDesc" class="text-xs text-emerald-100/80 mt-0.5">Pedido mínimo de <strong>3 peças</strong> (sinal). Produtos em ordem alfabética (A–Z). Após o fechamento fica aberto para consulta e quitação.</p>
+              <p id="heroCycleDesc" class="text-xs text-emerald-100/80 mt-0.5">Produtos em ordem alfabética (A–Z). Após o fechamento fica aberto para consulta e quitação.</p>
             </div>
           </div>
-          <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
             <span class="w-7 h-7 rounded-lg bg-[#25D366] text-white font-bold text-sm flex items-center justify-center shrink-0">10</span>
             <div>
               <h3 class="font-semibold text-sm text-white">Boxes de 10 Peças (Água Bacteriostática Livre)</h3>
               <p class="text-xs text-emerald-100/80 mt-0.5">Completou 10 peças, habilita quitação (prazo até <strong>Segunda 22:00</strong>). <strong>Água Bacteriostática</strong> não precisa fechar 10 peças — já libera na hora!</p>
             </div>
           </div>
-          <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4 flex items-start gap-3">
             <span class="w-7 h-7 rounded-lg bg-[#25D366] text-white font-bold text-sm flex items-center justify-center shrink-0">📦</span>
             <div>
               <h3 class="font-semibold text-sm text-white">Taxa de Manuseio e Envio</h3>
@@ -267,14 +267,14 @@
         <div class="mt-6 flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <input id="searchInput" type="text" placeholder="Buscar produto por nome ou categoria (ordem alfabética A-Z)..." oninput="renderCatalog()"
-              class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-4 py-2.5 text-sm outline-none" />
+              class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-4 py-2.5 text-sm outline-none" />
           </div>
           <select id="categoryFilter" onchange="renderCatalog()"
-            class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-xl px-4 py-2.5 text-sm outline-none">
+            class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-xl px-4 py-2.5 text-sm outline-none">
             <option value="ALL">Todas as Categorias</option>
           </select>
           <select id="statusFilter" onchange="renderCatalog()"
-            class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-xl px-4 py-2.5 text-sm outline-none">
+            class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-xl px-4 py-2.5 text-sm outline-none">
             <option value="ALL">Todos os Produtos (A–Z)</option>
             <option value="HAS_COMPLETED">Com Box já Fechado / Liberado</option>
             <option value="ALMOST_FULL">Quase Fechando Box (7 a 9/10)</option>
@@ -287,13 +287,13 @@
     </section>
 
     <!-- Catálogo -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16 bg-[#145F4C]">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16 bg-[#1C755E]">
       <div id="loadingState" class="text-center py-16">
         <div class="inline-block w-8 h-8 border-4 border-[#25D366] border-t-transparent rounded-full animate-spin"></div>
         <p class="text-emerald-100/80 text-sm mt-3">Sincronizando produtos, clientes e boxes em tempo real...</p>
       </div>
 
-      <div id="emptyState" class="hidden text-center py-16 bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-2xl">
+      <div id="emptyState" class="hidden text-center py-16 bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-2xl">
         <p class="text-white font-semibold">Nenhum produto encontrado</p>
         <p class="text-emerald-100/75 text-sm mt-1">Aguarde o cadastro de produtos ou ajuste os filtros de busca.</p>
       </div>
@@ -302,7 +302,7 @@
     </main>
 
     <!-- Rodapé Oficial Tonelada Tecnologia -->
-    <footer class="bg-[#0E4738] border-t border-[#25D366]/35 text-emerald-100/80 py-5 px-4 text-center text-xs mt-auto">
+    <footer class="bg-[#145847] border-t border-[#25D366]/35 text-emerald-100/80 py-5 px-4 text-center text-xs mt-auto">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
         <span>© Super Lab — Todos os direitos reservados</span>
         <span>
@@ -320,7 +320,7 @@
           </div>
           <div>
             <p class="text-xs text-[#DCF8C6] font-semibold">
-              <span id="floatingCartPieces">0</span> peça(s) • <span id="floatingCartMinInfo">Mínimo 3 peças</span>
+              <span id="floatingCartPieces">0</span> peça(s) • <span id="floatingCartMinInfo">Pronto p/ reservar</span>
             </p>
             <p class="text-sm sm:text-base font-extrabold text-white">
               Total dos Sinais PIX: <span id="floatingCartTotal" class="text-[#25D366]">R$ 0,00</span>
@@ -336,7 +336,7 @@
 
   <!-- MODAL CARRINHO -->
   <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-[#145F4C] border border-[#25D366]/45 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden text-slate-50">
+    <div class="bg-[#1C755E] border border-[#25D366]/45 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden text-slate-50">
       <div class="flex justify-between items-start gap-3 border-b border-[#25D366]/35 pb-3.5 shrink-0">
         <div>
           <div class="flex items-center gap-2">
@@ -353,7 +353,7 @@
 
   <!-- MODAL ÁREA DO CLIENTE -->
   <div id="myOrdersModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-[#145F4C] border border-[#25D366]/45 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-50">
+    <div class="bg-[#1C755E] border border-[#25D366]/45 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-50">
       <div class="px-6 py-4 border-b border-[#25D366]/35 flex items-center justify-between shrink-0">
         <div>
           <h2 class="text-lg font-bold text-white">Minha Conta — Super Lab</h2>
@@ -362,7 +362,7 @@
         <button type="button" onclick="closeMyOrdersModal()" class="text-emerald-100/80 hover:text-white text-2xl leading-none">&times;</button>
       </div>
 
-      <div class="flex flex-wrap border-b border-[#25D366]/35 px-6 gap-x-5 gap-y-1 bg-[#0F4C3D] shrink-0">
+      <div class="flex flex-wrap border-b border-[#25D366]/35 px-6 gap-x-5 gap-y-1 bg-[#16614E] shrink-0">
         <button type="button" onclick="switchClientPortalTab('tracking')" id="clientTab-tracking" class="client-portal-tab py-3 text-xs sm:text-sm font-semibold border-b-2 text-[#25D366] border-[#25D366] whitespace-nowrap">
           📋 Minhas Compras por Rateio & Acompanhamento
         </button>
@@ -383,7 +383,7 @@
 
   <!-- MODAL MURAL DE RASTREIOS -->
   <div id="trackingBoardModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-[#145F4C] border border-[#25D366]/45 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-slate-50">
+    <div class="bg-[#1C755E] border border-[#25D366]/45 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-slate-50">
       <div class="px-6 py-4 border-b border-[#25D366]/35 flex items-center justify-between shrink-0">
         <div>
           <h2 class="text-lg font-bold text-white">📦 Rastreios e Envios por Rateio / Data de Fechamento</h2>
@@ -392,9 +392,9 @@
         <button type="button" onclick="closeTrackingBoardModal()" class="text-emerald-100/80 hover:text-white text-2xl leading-none">&times;</button>
       </div>
 
-      <div class="px-6 py-3 bg-[#0F4C3D] border-b border-[#25D366]/35 flex flex-col sm:flex-row gap-3 shrink-0">
+      <div class="px-6 py-3 bg-[#16614E] border-b border-[#25D366]/35 flex flex-col sm:flex-row gap-3 shrink-0">
         <input id="publicTrackingSearch" type="text" oninput="renderPublicTrackingBoard()" placeholder="Filtrar por nome do produto, número do rateio ou data..."
-          class="flex-1 bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3.5 py-2 text-xs outline-none" />
+          class="flex-1 bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3.5 py-2 text-xs outline-none" />
       </div>
 
       <div id="publicTrackingBody" class="flex-1 min-h-0 overflow-y-auto p-6 custom-scrollbar space-y-5"></div>
@@ -403,7 +403,7 @@
 
   <!-- MODAL PAINEL ADMINISTRATIVO -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-[#145F4C] border border-[#25D366]/45 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-50">
+    <div class="bg-[#1C755E] border border-[#25D366]/45 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-50">
       <div class="px-6 py-4 border-b border-[#25D366]/35 flex items-center justify-between gap-2 shrink-0">
         <div>
           <h2 class="text-lg font-bold text-white">Painel Administrativo — Super Lab (<span id="adminHeaderCycleLabel">Rateio #01</span>)</h2>
@@ -423,12 +423,12 @@
         <div>
           <label class="block text-xs text-emerald-50 mb-1">E-mail do Administrador</label>
           <input id="adminEmailInput" type="email" value="admin@rateio.com" placeholder="admin@rateio.com"
-            class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-4 py-2.5 text-sm outline-none" />
+            class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-4 py-2.5 text-sm outline-none" />
         </div>
         <div>
           <label class="block text-xs text-emerald-50 mb-1">Senha Individual</label>
           <input id="adminPasswordInput" type="password" placeholder="Senha (inicial: admin123)"
-            class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-4 py-2.5 text-sm outline-none" />
+            class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl px-4 py-2.5 text-sm outline-none" />
         </div>
         <button type="button" onclick="loginAdmin()" class="w-full py-2.5 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-sm transition">
           Acessar Painel
@@ -437,7 +437,7 @@
 
       <!-- Conteúdo Admin Logado -->
       <div id="adminDashboardView" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
-        <div class="flex flex-wrap items-center border-b border-[#25D366]/35 px-4 sm:px-6 py-2 gap-1.5 sm:gap-2 bg-[#0F4C3D] shrink-0">
+        <div class="flex flex-wrap items-center border-b border-[#25D366]/35 px-4 sm:px-6 py-2 gap-1.5 sm:gap-2 bg-[#16614E] shrink-0">
           <button type="button" onclick="switchAdminTab('unpaid')" id="tab-unpaid" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#25D366] bg-[#25D366] text-white transition">
             ⚠️ Pendentes Quitação (<span id="adminUnpaidBadgeCount">0</span>)
           </button>
@@ -478,14 +478,14 @@
                 </p>
               </div>
               <input id="adminUnpaidSearch" type="text" oninput="renderAdminUnpaidList()" placeholder="Pesquisar cliente, telefone, e-mail ou produto..."
-                class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3.5 py-2 text-xs w-full sm:w-72 outline-none" />
+                class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3.5 py-2 text-xs w-full sm:w-72 outline-none" />
             </div>
             <div id="adminUnpaidList" class="space-y-3"></div>
           </div>
 
           <!-- ABA RASTREIOS -->
           <div id="view-tracking" class="hidden space-y-5">
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 text-emerald-50 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-[#16614E] border border-[#25D366]/35 text-emerald-50 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="font-bold text-white text-sm">📦 Rastreios e Envios (Agrupados por Data de Fechamento do Rateio)</h3>
                 <p class="text-xs text-emerald-100/75 mt-0.5">
@@ -493,7 +493,7 @@
                 </p>
               </div>
               <input id="adminTrackingSearch" type="text" oninput="renderAdminTracking()" placeholder="Buscar produto, data ou status..."
-                class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-1.5 text-xs w-full sm:w-64 outline-none" />
+                class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-1.5 text-xs w-full sm:w-64 outline-none" />
             </div>
             <div id="adminTrackingList" class="space-y-5"></div>
           </div>
@@ -502,7 +502,7 @@
           <div id="view-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
 
             <!-- NÚMERO DO RATEIO ATUAL DEFINIDO PELO ADMIN -->
-            <div class="lg:col-span-2 bg-[#0F4C3D] border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-3">
+            <div class="lg:col-span-2 bg-[#16614E] border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-sm text-white">🔢 Número do Rateio Atual (Definido pelo Administrador)</h3>
@@ -518,7 +518,7 @@
                 <div>
                   <label class="block text-xs font-semibold text-emerald-50 mb-1">Número do Rateio Vigente *</label>
                   <input id="settingActiveRateioNumber" type="number" step="1" min="1" value="1"
-                    class="w-full bg-[#0E4738] border border-[#25D366]/50 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-sm font-bold outline-none" />
+                    class="w-full bg-[#145847] border border-[#25D366]/50 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-sm font-bold outline-none" />
                 </div>
                 <div class="flex gap-2">
                   <button type="button" onclick="incrementRateioNumber()"
@@ -536,7 +536,7 @@
             </div>
 
             <!-- VALOR DE RESERVA (SINAL) DETERMINADO PELO ADMIN -->
-            <div class="lg:col-span-2 bg-[#0F4C3D] border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-3">
+            <div class="lg:col-span-2 bg-[#16614E] border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-sm text-white">💰 Valor de Reserva (Sinal por Peça) & Taxa Fixa de Manuseio/Envio</h3>
@@ -552,12 +552,12 @@
                 <div>
                   <label class="block text-xs font-semibold text-emerald-50 mb-1">Valor da Reserva / Sinal por Peça (R$) *</label>
                   <input id="settingDefaultDeposit" type="number" step="0.01" min="0.01" value="20.00"
-                    class="w-full bg-[#0E4738] border border-[#25D366]/50 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-sm font-bold outline-none" />
+                    class="w-full bg-[#145847] border border-[#25D366]/50 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-sm font-bold outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-emerald-50 mb-1">Taxa de Manuseio e Envio (Fixa)</label>
                   <input type="text" readonly value="R$ 70,00 (Fixa por pedido)"
-                    class="w-full bg-[#0E4738] border border-[#25D366]/35 text-[#DCF8C6] rounded-lg px-3 py-2 text-xs font-bold outline-none" />
+                    class="w-full bg-[#145847] border border-[#25D366]/35 text-[#DCF8C6] rounded-lg px-3 py-2 text-xs font-bold outline-none" />
                 </div>
                 <div>
                   <button type="button" onclick="saveDepositSettings()"
@@ -569,7 +569,7 @@
             </div>
 
             <!-- CONFIGURAÇÃO DE HORÁRIO DE ABERTURA E FECHAMENTO DO RATEIO -->
-            <div class="lg:col-span-2 bg-[#0F4C3D] border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-4">
+            <div class="lg:col-span-2 bg-[#16614E] border-2 border-[#25D366] shadow-sm rounded-xl p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-sm text-white">⏰ Horário de Abertura e Fechamento do Rateio (Controle Admin)</h3>
@@ -585,7 +585,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <div>
                   <label class="block text-xs font-semibold text-emerald-50 mb-1">Modo de Operação *</label>
-                  <select id="settingScheduleMode" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs font-semibold">
+                  <select id="settingScheduleMode" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs font-semibold">
                     <option value="AUTO">Automático (Por Dia/Hora)</option>
                     <option value="FORCE_OPEN">Forçar ABERTO Agora</option>
                     <option value="FORCE_CLOSED">Forçar FECHADO Agora</option>
@@ -593,7 +593,7 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-emerald-50 mb-1">Dia de Abertura *</label>
-                  <select id="settingOpenDay" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs">
+                  <select id="settingOpenDay" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs">
                     <option value="0">Domingo</option>
                     <option value="1" selected>Segunda-feira</option>
                     <option value="2">Terça-feira</option>
@@ -605,11 +605,11 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-emerald-50 mb-1">Hora de Abertura *</label>
-                  <input id="settingOpenTime" type="time" value="00:00" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs font-mono" />
+                  <input id="settingOpenTime" type="time" value="00:00" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs font-mono" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-emerald-50 mb-1">Dia de Fechamento *</label>
-                  <select id="settingCloseDay" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs">
+                  <select id="settingCloseDay" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs">
                     <option value="0">Domingo</option>
                     <option value="1">Segunda-feira</option>
                     <option value="2">Terça-feira</option>
@@ -621,7 +621,7 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-emerald-50 mb-1">Hora de Fechamento *</label>
-                  <input id="settingCloseTime" type="time" value="15:00" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs font-mono" />
+                  <input id="settingCloseTime" type="time" value="15:00" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs font-mono" />
                 </div>
               </div>
 
@@ -635,7 +635,7 @@
               </div>
             </div>
 
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-5 space-y-3.5">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-5 space-y-3.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-bold text-sm text-white">❖ Cadastro da Chave PIX Recebedora & WhatsApp do Admin</h3>
                 <span id="pixActiveStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">Verificando...</span>
@@ -647,7 +647,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label class="block text-xs text-emerald-50 mb-1">Tipo da Chave PIX *</label>
-                  <select id="settingPixType" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs">
+                  <select id="settingPixType" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs">
                     <option value="CPF">CPF</option>
                     <option value="CNPJ">CNPJ</option>
                     <option value="EMAIL">E-mail</option>
@@ -657,24 +657,24 @@
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs text-emerald-50 mb-1">Chave PIX Recebedora *</label>
-                  <input id="settingPixKey" type="text" placeholder="Ex: 12.345.678/0001-99 ou seuemail@pix.com" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs font-mono outline-none" />
+                  <input id="settingPixKey" type="text" placeholder="Ex: 12.345.678/0001-99 ou seuemail@pix.com" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs font-mono outline-none" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs text-emerald-50 mb-1">Nome do Titular / Recebedor *</label>
-                  <input id="settingPixReceiverName" type="text" placeholder="Ex: Super Lab" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
+                  <input id="settingPixReceiverName" type="text" placeholder="Ex: Super Lab" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
                 </div>
                 <div>
                   <label class="block text-xs text-emerald-50 mb-1">Cidade do Titular *</label>
-                  <input id="settingPixCity" type="text" value="SAO PAULO" placeholder="Ex: SAO PAULO" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
+                  <input id="settingPixCity" type="text" value="SAO PAULO" placeholder="Ex: SAO PAULO" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs text-emerald-50 mb-1">WhatsApp do Admin (para Cartão de Crédito / Suporte)</label>
-                <input id="settingStoreWhatsapp" type="text" placeholder="Ex: 5511999998888" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
+                <input id="settingStoreWhatsapp" type="text" placeholder="Ex: 5511999998888" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
               </div>
 
               <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs transition">
@@ -682,22 +682,22 @@
               </button>
             </div>
 
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-5 space-y-3">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-5 space-y-3">
               <h3 class="font-bold text-sm text-white">Envio de E-mail Automático (Fechamento Sábado 15:00)</h3>
               <p class="text-[11px] text-emerald-100/75 leading-relaxed">
                 Crie uma conta grátis em <strong>emailjs.com</strong>, crie um template com <code class="text-[#DCF8C6]">{{to_email}}</code>, <code class="text-[#DCF8C6]">{{subject}}</code> e <code class="text-[#DCF8C6]">{{message}}</code> e cole os 3 códigos abaixo:
               </p>
               <div>
                 <label class="block text-xs text-emerald-50 mb-1">EmailJS Public Key</label>
-                <input id="settingEmailJsPublicKey" type="text" placeholder="Ex: user_xxxxxxxxxxxx" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs font-mono" />
+                <input id="settingEmailJsPublicKey" type="text" placeholder="Ex: user_xxxxxxxxxxxx" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs font-mono" />
               </div>
               <div>
                 <label class="block text-xs text-emerald-50 mb-1">EmailJS Service ID</label>
-                <input id="settingEmailJsServiceId" type="text" placeholder="Ex: service_xxxxxxx" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs font-mono" />
+                <input id="settingEmailJsServiceId" type="text" placeholder="Ex: service_xxxxxxx" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs font-mono" />
               </div>
               <div>
                 <label class="block text-xs text-emerald-50 mb-1">EmailJS Template ID</label>
-                <input id="settingEmailJsTemplateId" type="text" placeholder="Ex: template_xxxxxxx" class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs font-mono" />
+                <input id="settingEmailJsTemplateId" type="text" placeholder="Ex: template_xxxxxxx" class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs font-mono" />
               </div>
               <button type="button" onclick="saveEmailJsSettings()" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs transition">
                 Salvar Configuração de E-mail
@@ -707,13 +707,13 @@
 
           <!-- ABA RATEIOS & ARRECADAÇÃO -->
           <div id="view-weekly" class="hidden space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
               <div>
                 <h3 class="font-bold text-white text-base">Ciclos de Rateio Numerados (Segunda 00:00 até Sábado 15:00)</h3>
                 <p class="text-xs text-emerald-100/75">Cada semana é numerada sequencialmente a partir do Rateio #01. Fecha sábado às 15:00 e abre novo ciclo na segunda às 00:00.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <select id="weeklySelector" onchange="renderWeeklyRevenue()" class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs font-semibold"></select>
+                <select id="weeklySelector" onchange="renderWeeklyRevenue()" class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-2 text-xs font-semibold"></select>
                 <button type="button" onclick="triggerWeeklyReportEmail(true)" class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs transition">
                   Enviar Lista de Boxes Fechados Agora
                 </button>
@@ -723,8 +723,8 @@
             <div id="weeklySummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
             <!-- RELATÓRIO DE TODOS OS CLIENTES POR NÚMERO DE RATEIO -->
-            <div class="bg-[#0F4C3D] border-2 border-[#25D366] shadow-sm rounded-xl overflow-hidden">
-              <div class="px-4 py-3.5 border-b border-[#25D366]/35 bg-[#0E4738] flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-[#16614E] border-2 border-[#25D366] shadow-sm rounded-xl overflow-hidden">
+              <div class="px-4 py-3.5 border-b border-[#25D366]/35 bg-[#145847] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 class="text-sm font-bold text-[#DCF8C6]">📑 Relatório Completo de Clientes por Número de Rateio (<span id="rateioClientsReportTitle">Rateio #01</span>)</h4>
                   <p class="text-xs text-emerald-100/75">Lista consolidada de todos os clientes que participaram do rateio selecionado acima, com produtos, quantidades, sinais, valores totais e status.</p>
@@ -741,13 +741,13 @@
               <div id="rateioClientsReportBody" class="p-4 overflow-x-auto"></div>
             </div>
 
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl overflow-hidden">
-              <div class="px-4 py-3 border-b border-[#25D366]/35 bg-[#0E4738] flex justify-between items-center">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl overflow-hidden">
+              <div class="px-4 py-3 border-b border-[#25D366]/35 bg-[#145847] flex justify-between items-center">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-100">Histórico de Todos os Rateios Numerados</h4>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-[#0E4738] text-emerald-100/80 border-b border-[#25D366]/35">
+                  <thead class="bg-[#145847] text-emerald-100/80 border-b border-[#25D366]/35">
                     <tr>
                       <th class="p-3">Rateio / Período (Seg 00:00 a Sáb 15:00)</th>
                       <th class="p-3">Reservas no Ciclo</th>
@@ -765,17 +765,17 @@
 
           <!-- ABA CLIENTES -->
           <div id="view-clients" class="hidden space-y-5">
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4 space-y-3">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4 space-y-3">
               <div>
                 <h3 class="font-bold text-white text-sm">🔍 Consultar Todas as Compras por Cliente e por Número de Rateio</h3>
                 <p class="text-xs text-emerald-100/75">Filtre pelo <strong>Número do Rateio</strong> e/ou busque pelo <strong>nome, e-mail ou telefone do cliente</strong> para ver todas as compras separadas por rateio, confirmar quitação via <strong>PIX</strong> ou <strong>Cartão de Crédito</strong>, adicionar ou excluir produtos.</p>
               </div>
               <div class="flex flex-col sm:flex-row gap-2.5">
-                <select id="adminClientRateioFilter" onchange="renderAdminClients()" class="bg-[#0E4738] border border-[#25D366] text-white font-bold rounded-lg px-3.5 py-2 text-xs outline-none sm:w-56">
+                <select id="adminClientRateioFilter" onchange="renderAdminClients()" class="bg-[#145847] border border-[#25D366] text-white font-bold rounded-lg px-3.5 py-2 text-xs outline-none sm:w-56">
                   <option value="ALL">Todos os Rateios</option>
                 </select>
                 <input id="adminClientSearch" type="text" oninput="renderAdminClients()" placeholder="Buscar cliente por nome, e-mail ou telefone..."
-                  class="flex-1 bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3.5 py-2 text-xs outline-none" />
+                  class="flex-1 bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3.5 py-2 text-xs outline-none" />
               </div>
             </div>
             <div id="adminClientsList" class="space-y-4"></div>
@@ -788,7 +788,7 @@
                 <h3 class="font-bold text-white">Controle de Boxes (10 peças por Box • Água Bacteriostática Livre)</h3>
                 <p class="text-xs text-emerald-100/75">Boxes completos (10/10) ou Água Bacteriostática já ficam habilitados para cobrar o restante + taxa de manuseio/envio até Segunda-feira às 22:00. Marque se foi pago via <strong>PIX</strong> ou <strong>Cartão de Crédito</strong>.</p>
               </div>
-              <select id="adminClosingFilter" onchange="renderAdminClosings()" class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-1.5 text-xs">
+              <select id="adminClosingFilter" onchange="renderAdminClosings()" class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-1.5 text-xs">
                 <option value="ALL">Todos os Boxes</option>
                 <option value="COMPLETED">Somente Boxes Liberados (10/10 ou Livre)</option>
                 <option value="IN_PROGRESS">Boxes em Andamento (&lt; 10)</option>
@@ -799,7 +799,7 @@
 
           <!-- ABA PRODUTOS -->
           <div id="view-products" class="hidden space-y-6">
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 text-emerald-50 rounded-xl p-4 space-y-2 text-xs">
+            <div class="bg-[#16614E] border border-[#25D366]/35 text-emerald-50 rounded-xl p-4 space-y-2 text-xs">
               <div class="flex items-center gap-2 text-[#DCF8C6] font-bold">
                 <span>📘 Instruções para Cadastro Manual e Correção de Valores — Super Lab (Ordem Alfabética A–Z)</span>
               </div>
@@ -812,33 +812,33 @@
               </ol>
             </div>
 
-            <form onsubmit="addSingleProduct(event)" class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4 space-y-3">
+            <form onsubmit="addSingleProduct(event)" class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                 <div class="lg:col-span-2">
                   <label class="block text-[11px] font-semibold text-emerald-50 mb-1">Nome do Produto *</label>
                   <input id="prodName" type="text" required placeholder="Ex: Água Bacteriostática 30ml"
-                    class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
+                    class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-[#DCF8C6] mb-1">Valor do Box (10 pçs) (R$) *</label>
                   <input id="prodBoxPrice" type="number" step="0.01" required placeholder="Ex: 3500.00" oninput="syncPriceFromBox()"
-                    class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
+                    class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-[#DCF8C6] mb-1">Valor por Peça (R$) *</label>
                   <input id="prodFull" type="number" step="0.01" required placeholder="Ex: 350.00" oninput="syncPriceFromPiece()"
-                    class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
+                    class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-[#25D366] mb-1">Valor do Sinal (R$) *</label>
                   <input id="prodDeposit" type="number" step="0.01" value="20" required placeholder="20.00"
-                    class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
+                    class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-emerald-50 mb-1">Categoria & Ação</label>
                   <div class="flex gap-2">
                     <input id="prodCategory" type="text" placeholder="Ex: Geral"
-                      class="w-full bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
+                      class="w-full bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
                     <button type="submit" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs shrink-0 transition">
                       Salvar
                     </button>
@@ -847,9 +847,9 @@
               </div>
             </form>
 
-            <div class="overflow-x-auto border border-[#25D366]/35 rounded-xl bg-[#0F4C3D]">
+            <div class="overflow-x-auto border border-[#25D366]/35 rounded-xl bg-[#16614E]">
               <table class="w-full text-left text-xs">
-                <thead class="bg-[#0E4738] text-emerald-100/80 border-b border-[#25D366]/35">
+                <thead class="bg-[#145847] text-emerald-100/80 border-b border-[#25D366]/35">
                   <tr>
                     <th class="p-3">Produto (A–Z)</th>
                     <th class="p-3">Categoria</th>
@@ -867,7 +867,7 @@
 
           <!-- ABA LOTE -->
           <div id="view-bulk" class="hidden space-y-4">
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 text-emerald-50 rounded-xl p-4 space-y-2 text-xs">
+            <div class="bg-[#16614E] border border-[#25D366]/35 text-emerald-50 rounded-xl p-4 space-y-2 text-xs">
               <div class="flex items-center gap-2 text-[#DCF8C6] font-bold">
                 <span>📗 Instruções para Cadastro em Lote (+100 Produtos) — Super Lab</span>
               </div>
@@ -879,10 +879,10 @@
               </ul>
             </div>
 
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
               <h3 class="font-bold text-sm text-white">Cole sua lista de produtos abaixo:</h3>
               <textarea id="bulkInput" rows="9" placeholder="Água Bacteriostática 30ml; 20.00; 800.00; 80.00; Insumos&#10;Peptídeo BPC-157 5mg; 20.00; 3500.00; 350.00; Peptídeos"
-                class="w-full mt-3 bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl p-3 text-xs font-mono outline-none"></textarea>
+                class="w-full mt-3 bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-xl p-3 text-xs font-mono outline-none"></textarea>
               <button type="button" onclick="importBulkProducts()" class="mt-3 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs transition">
                 Importar Todos os Produtos em Lote Agora
               </button>
@@ -891,15 +891,15 @@
 
           <!-- ABA ADMINS & AUDITORIA -->
           <div id="view-admins" class="hidden space-y-6">
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4 space-y-3">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4 space-y-3">
               <div>
                 <h3 class="font-bold text-sm text-white">Cadastrar Novo Administrador (Super Lab)</h3>
                 <p class="text-xs text-emerald-100/75">Cada administrador cadastrado terá login individual e receberá a lista de boxes fechados no sábado às 15:00.</p>
               </div>
               <form onsubmit="addNewAdmin(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <input id="newAdminName" type="text" required placeholder="Nome do Admin" class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
-                <input id="newAdminEmail" type="email" required placeholder="E-mail do Admin (receberá relatórios)" class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
-                <input id="newAdminPass" type="password" required minlength="4" placeholder="Senha individual" class="bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
+                <input id="newAdminName" type="text" required placeholder="Nome do Admin" class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
+                <input id="newAdminEmail" type="email" required placeholder="E-mail do Admin (receberá relatórios)" class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
+                <input id="newAdminPass" type="password" required minlength="4" placeholder="Senha individual" class="bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs" />
                 <button type="submit" class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs transition">
                   + Cadastrar Admin
                 </button>
@@ -907,7 +907,7 @@
 
               <div class="overflow-x-auto border border-[#25D366]/35 rounded-xl mt-3">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-[#0E4738] text-emerald-100/80 border-b border-[#25D366]/35">
+                  <thead class="bg-[#145847] text-emerald-100/80 border-b border-[#25D366]/35">
                     <tr>
                       <th class="p-3">Nome</th>
                       <th class="p-3">E-mail (Destino Relatório)</th>
@@ -920,14 +920,14 @@
               </div>
             </div>
 
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl overflow-hidden">
-              <div class="px-4 py-3 border-b border-[#25D366]/35 bg-[#0E4738]">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl overflow-hidden">
+              <div class="px-4 py-3 border-b border-[#25D366]/35 bg-[#145847]">
                 <h3 class="font-bold text-sm text-white">Registro de Auditoria (Alterações por Administrador)</h3>
                 <p class="text-xs text-emerald-100/75">Histórico completo de quem adicionou, alterou ou excluiu registros no painel.</p>
               </div>
               <div class="overflow-x-auto max-h-80 custom-scrollbar">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-[#0E4738] text-emerald-100/80 border-b border-[#25D366]/35 sticky top-0">
+                  <thead class="bg-[#145847] text-emerald-100/80 border-b border-[#25D366]/35 sticky top-0">
                     <tr>
                       <th class="p-3">Data / Hora</th>
                       <th class="p-3">Administrador</th>
@@ -981,7 +981,7 @@
     const BRAND_NAME = "Super Lab";
     const STORAGE_PREFIX = "nuoan";
     const IS_DARK = true;
-    const MIN_PIECES = 3;
+    const MIN_PIECES = 1;
 
     let products = [];
     let reservations = [];
@@ -1301,14 +1301,14 @@
           : `Compras: ${sched.shortSummary} • Quitação até Seg 22:00`;
       }
       const gateSched = document.getElementById("gateScheduleText");
-      if (gateSched) gateSched.textContent = `Reservas: ${sched.fullSummary} (mín. 3 peças)`;
+      if (gateSched) gateSched.textContent = `Reservas: ${sched.fullSummary}`;
 
       const heroTitle = document.getElementById("heroCycleTitle");
       if (heroTitle) heroTitle.textContent = `Ciclo do Rateio (${sched.shortSummary})`;
 
       const heroDesc = document.getElementById("heroCycleDesc");
       if (heroDesc) {
-        heroDesc.innerHTML = `Pedido mínimo de <strong>3 peças</strong> (sinal). Produtos em ordem alfabética (A–Z). Após <strong>${WEEKDAY_NAMES_FULL[sched.closeDay]} ${sched.closeTime}</strong> fica aberto para consulta e quitação.`;
+        heroDesc.innerHTML = `Produtos em ordem alfabética (A–Z). Após <strong>${WEEKDAY_NAMES_FULL[sched.closeDay]} ${sched.closeTime}</strong> fica aberto para consulta e quitação.`;
       }
 
       const adminBadge = document.getElementById("adminScheduleStatusBadge");
@@ -1644,7 +1644,7 @@
             <p class="text-xs text-emerald-100/75 max-w-sm mx-auto">
               ${paused
                 ? `Novas compras ficam pausadas após Sábado às 15:00 e no Domingo, reabrindo na Segunda-feira às 00:00 (${currentCycle.shortTitle}). Você já pode acessar "Meus Pedidos" para acompanhar seus pedidos ou efetuar pagamentos!`
-                : `Escolha no mínimo <strong>3 peças</strong> (podendo misturar produtos diferentes) para liberar o fechamento e gerar o PIX único dos sinais.`
+                : `Adicione os produtos desejados no carrinho para liberar o fechamento e gerar o PIX único dos sinais.`
               }
             </p>
             <div class="flex flex-wrap justify-center gap-2 pt-2">
@@ -1661,7 +1661,7 @@
       }
 
       const receiverDisplay = storeConfig.pixReceiverName || BRAND_NAME;
-      const canGeneratePix = Boolean(storeConfig.pixKey && summary.meetsMinPieces && !paused);
+      const canGeneratePix = Boolean(storeConfig.pixKey && summary.totalPieces > 0 && !paused);
       const payload = canGeneratePix
         ? generatePixPayload(storeConfig.pixKey, receiverDisplay, storeConfig.pixCity, summary.totalDeposit, `R${currentCycle.cycleCode}P${summary.totalPieces}`)
         : "";
@@ -1672,7 +1672,7 @@
       );
 
       body.innerHTML = `
-        <div class="bg-[#0F4C3D] border border-[#25D366]/35 text-emerald-50 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
+        <div class="bg-[#16614E] border border-[#25D366]/35 text-emerald-50 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
           <span class="font-bold text-[#DCF8C6]">Ciclo: ${currentCycle.shortTitle}</span>
           <span class="text-emerald-100/75">${paused ? `Reabre ${getScheduleWindowInfo().nextOpenText}` : `Aberto (${getScheduleWindowInfo().shortSummary})`}</span>
         </div>
@@ -1689,17 +1689,7 @@
           </div>
         ` : ''}
 
-        ${!paused && !summary.meetsMinPieces ? `
-          <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-xl p-3.5 text-xs flex items-start gap-2.5">
-            <span class="text-base leading-none">⚠️</span>
-            <div>
-              <p class="font-bold">Pedido mínimo de 3 peças não atingido!</p>
-              <p class="mt-0.5 opacity-90">
-                Você selecionou <strong>${summary.totalPieces} peça(s)</strong>. Adicione mais <strong>${summary.missingPieces} peça(s)</strong> (pode ser do mesmo produto ou de outros produtos) para liberar o pagamento dos sinais.
-              </p>
-            </div>
-          </div>
-        ` : ''}
+        
 
         <div class="space-y-2.5">
           <div class="flex items-center justify-between text-xs text-emerald-100/80 px-1">
@@ -1711,7 +1701,7 @@
             const info = getBoxesInfo(p.id);
             const isFree = isNoBoxLimitProduct(p.name);
             return `
-              <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-0.5">
                   <div class="flex items-center gap-2">
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded ${isFree ? 'bg-[#25D366] text-white' : 'bg-[#075E54] text-[#DCF8C6] border border-[#25D366]/40'}">
@@ -1728,10 +1718,10 @@
                 </div>
 
                 <div class="flex items-center justify-between sm:justify-end gap-3">
-                  <div class="inline-flex items-center bg-[#0E4738] border border-[#25D366]/40 text-white rounded-lg overflow-hidden">
+                  <div class="inline-flex items-center bg-[#145847] border border-[#25D366]/40 text-white rounded-lg overflow-hidden">
                     <button type="button" onclick="updateCartItemQty('${p.id}', -1)" class="px-2.5 py-1 bg-[#128C7E] hover:bg-[#075E54] text-white font-bold text-sm transition">-</button>
                     <span class="px-3 py-1 text-xs font-extrabold text-white">${qty}</span>
-                    <button type="button" onclick="updateCartItemQty('${p.id}', 1)" ${paused ? 'disabled' : ''} class="px-2.5 py-1 ${paused ? 'opacity-30 cursor-not-allowed bg-[#0E4738]' : 'bg-[#25D366] hover:bg-[#128C7E] text-white'} font-bold text-sm transition">+</button>
+                    <button type="button" onclick="updateCartItemQty('${p.id}', 1)" ${paused ? 'disabled' : ''} class="px-2.5 py-1 ${paused ? 'opacity-30 cursor-not-allowed bg-[#145847]' : 'bg-[#25D366] hover:bg-[#128C7E] text-white'} font-bold text-sm transition">+</button>
                   </div>
                   <button type="button" onclick="removeCartItem('${p.id}')" class="text-xs text-red-300 hover:text-red-200 font-semibold px-2 py-1">
                     Remover
@@ -1742,7 +1732,7 @@
           }).join("")}
         </div>
 
-        <div class="bg-[#0F4C3D] shadow-sm border-2 border-[#25D366] rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+        <div class="bg-[#16614E] shadow-sm border-2 border-[#25D366] rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
           <div class="flex justify-between text-emerald-100/80">
             <span>Quantidade total de peças reservadas (${currentCycle.shortTitle}):</span>
             <strong class="text-white">${summary.totalPieces} peça(s)</strong>
@@ -1775,7 +1765,7 @@
         </div>
 
         ${canGeneratePix ? `
-          <div class="bg-[#0F4C3D] border border-[#25D366]/40 text-emerald-50 rounded-xl p-4 text-xs space-y-3">
+          <div class="bg-[#16614E] border border-[#25D366]/40 text-emerald-50 rounded-xl p-4 text-xs space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-bold text-[#DCF8C6]">❖ Pagamento PIX com Valor Exato (${summary.totalPieces} peças = ${formatBRL(summary.totalDeposit)})</span>
               <span class="text-[10px] px-2 py-0.5 rounded bg-[#25D366] text-white font-bold">Valor Travado no QR</span>
@@ -1792,7 +1782,7 @@
                   <p class="text-[11px] text-emerald-100/80">
                     Ao escanear o QR Code ou usar o <strong>PIX Copia e Cola</strong> abaixo, o aplicativo do seu banco já abre preenchido com o valor exato de <strong class="text-white">${formatBRL(summary.totalDeposit)}</strong>:
                   </p>
-                  <textarea readonly rows="2" class="w-full font-mono text-[10px] bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white p-1.5 rounded resize-none">${payload}</textarea>
+                  <textarea readonly rows="2" class="w-full font-mono text-[10px] bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white p-1.5 rounded resize-none">${payload}</textarea>
                   <button type="button" onclick="copyTextToClipboard('${payload}', 'Código PIX Copia e Cola com o valor de ${formatBRL(summary.totalDeposit)} copiado!')"
                     class="w-full py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs transition">
                     Copiar PIX Copia e Cola (${formatBRL(summary.totalDeposit)})
@@ -1807,15 +1797,13 @@
           </div>
         ` : '')}
 
-        <button type="button" id="confirmCartCheckoutBtn" onclick="submitCartCheckout()" ${(!summary.meetsMinPieces || paused) ? 'disabled' : ''}
-          class="${(summary.meetsMinPieces && !paused)
+        <button type="button" id="confirmCartCheckoutBtn" onclick="submitCartCheckout()" ${paused ? 'disabled' : ''}
+          class="${(!paused)
             ? 'w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-sm transition shadow-md cursor-pointer'
-            : 'w-full py-3 rounded-xl bg-[#0E4738] text-emerald-100/45 border border-[#25D366]/25 font-bold text-sm cursor-not-allowed'
+            : 'w-full py-3 rounded-xl bg-[#145847] text-emerald-100/45 border border-[#25D366]/25 font-bold text-sm cursor-not-allowed'
           }">
           ${paused
             ? `Compras pausadas (Reabre ${getScheduleWindowInfo().nextOpenText} — ${currentCycle.shortTitle})`
-            : !summary.meetsMinPieces
-            ? `Adicione mais ${summary.missingPieces} peça(s) para atingir o mínimo de 3 peças`
             : `Já fiz o pagamento de ${formatBRL(summary.totalDeposit)} / Confirmar no ${currentCycle.shortTitle}`
           }
         </button>
@@ -1831,9 +1819,7 @@
       const summary = getCartSummary();
       if (summary.items.length === 0) return;
 
-      if (!summary.meetsMinPieces) {
-        alert(`O pedido mínimo é de ${MIN_PIECES} peças (você tem ${summary.totalPieces} no carrinho).`);
-        return;
+              return;
       }
 
       if (!currentUser) {
@@ -2518,21 +2504,21 @@
         const boxTotalValue = p.boxPrice ? Number(p.boxPrice) : Number(p.fullPrice || 0) * 10;
 
         return `
-          <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm ${inCartQty > 0 ? 'ring-2 ring-[#25D366]' : ''} rounded-2xl p-5 flex flex-col justify-between space-y-4 transition">
+          <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm ${inCartQty > 0 ? 'ring-2 ring-[#25D366]' : ''} rounded-2xl p-5 flex flex-col justify-between space-y-4 transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#25D366]/30">
                 ${isFree ? `
                   <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#25D366] text-white">
                     ✓ Liberação Imediata
                   </span>
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#0E4738] text-[#DCF8C6] border border-[#25D366]/40">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#145847] text-[#DCF8C6] border border-[#25D366]/40">
                     Sem fechar 10 pçs
                   </span>
                 ` : `
                   <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#075E54] text-[#DCF8C6] border border-[#25D366]/35">
                     Box #${info.activeBoxNumber} Aberto
                   </span>
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#0E4738] text-white border border-[#25D366]/35">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#145847] text-white border border-[#25D366]/35">
                     ${info.activeBoxCount}/10 no Box
                   </span>
                 `}
@@ -2556,7 +2542,7 @@
                 <h3 class="font-bold text-white text-base leading-snug mt-0.5">${p.name}</h3>
               </div>
 
-              <div class="mt-3.5 bg-[#0E4738] p-3 rounded-xl border border-[#25D366]/35 space-y-2">
+              <div class="mt-3.5 bg-[#145847] p-3 rounded-xl border border-[#25D366]/35 space-y-2">
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <p class="text-[10px] text-emerald-100/70">Sinal (por pç)</p>
@@ -2592,25 +2578,25 @@
                     <span class="font-bold text-[#DCF8C6]">${info.activeBoxCount}/10</span>
                   `}
                 </div>
-                <div class="w-full h-2 bg-[#0E4738] rounded-full overflow-hidden">
+                <div class="w-full h-2 bg-[#145847] rounded-full overflow-hidden">
                   <div class="h-full bg-[#25D366] transition-all duration-300" style="width: ${pct}%"></div>
                 </div>
               </div>
 
-              <div class="bg-[#0E4738] border border-[#25D366]/35 rounded-xl p-2.5 flex items-center justify-between">
+              <div class="bg-[#145847] border border-[#25D366]/35 rounded-xl p-2.5 flex items-center justify-between">
                 <span class="text-xs font-semibold text-emerald-50">Qtd. peças:</span>
-                <div class="inline-flex items-center bg-[#0F4C3D] border border-[#25D366]/40 text-white rounded-lg overflow-hidden">
+                <div class="inline-flex items-center bg-[#16614E] border border-[#25D366]/40 text-white rounded-lg overflow-hidden">
                   <button type="button" onclick="changeCardQty('${p.id}', -1)" ${paused ? 'disabled' : ''}
-                    class="px-3 py-1 ${paused ? 'opacity-30 cursor-not-allowed bg-[#0E4738]' : 'bg-[#128C7E] hover:bg-[#075E54] text-white'} font-extrabold text-sm transition">-</button>
+                    class="px-3 py-1 ${paused ? 'opacity-30 cursor-not-allowed bg-[#145847]' : 'bg-[#128C7E] hover:bg-[#075E54] text-white'} font-extrabold text-sm transition">-</button>
                   <span id="card-qty-${p.id}" class="px-3.5 py-1 text-xs font-extrabold text-white min-w-[2rem] text-center">${selectedQty}</span>
                   <button type="button" onclick="changeCardQty('${p.id}', 1)" ${paused ? 'disabled' : ''}
-                    class="px-3 py-1 ${paused ? 'opacity-30 cursor-not-allowed bg-[#0E4738]' : 'bg-[#25D366] hover:bg-[#128C7E] text-white'} font-extrabold text-sm transition">+</button>
+                    class="px-3 py-1 ${paused ? 'opacity-30 cursor-not-allowed bg-[#145847]' : 'bg-[#25D366] hover:bg-[#128C7E] text-white'} font-extrabold text-sm transition">+</button>
                 </div>
               </div>
 
               <button type="button" onclick="addToCart('${p.id}')" ${paused ? 'disabled' : ''}
                 class="${paused
-                  ? 'w-full py-2.5 rounded-xl font-semibold text-xs bg-[#0E4738] text-emerald-100/45 border border-[#25D366]/25 cursor-not-allowed'
+                  ? 'w-full py-2.5 rounded-xl font-semibold text-xs bg-[#145847] text-emerald-100/45 border border-[#25D366]/25 cursor-not-allowed'
                   : 'w-full py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition bg-[#25D366] hover:bg-[#128C7E] text-white shadow-sm'
                 }">
                 ${paused
@@ -2677,7 +2663,7 @@
       });
 
       if (completedBoxes.length === 0) {
-        return `<div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-6 text-center text-xs text-emerald-100/75">
+        return `<div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-6 text-center text-xs text-emerald-100/75">
           Nenhum rateio fechado ou liberado encontrado no momento.
         </div>`;
       }
@@ -2694,8 +2680,8 @@
         const firstCycleKey = items[0]?.box?.closedAtMs ? getRateioCycleInfo(items[0].box.closedAtMs).key : null;
         const rInfo = firstCycleKey ? (rateioInfoMap[firstCycleKey] || {}) : {};
         return `
-        <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-2xl overflow-hidden">
-          <div class="px-4 py-3 bg-[#0E4738] border-b border-[#25D366]/35 flex items-center justify-between">
+        <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 bg-[#145847] border-b border-[#25D366]/35 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-[#DCF8C6] font-bold text-xs">📅 Ciclo / Data:</span>
               <span class="px-2.5 py-0.5 rounded-md bg-[#25D366] text-white font-bold text-xs">${groupTitle}</span>
@@ -2722,7 +2708,7 @@
 
                   <div class="sm:max-w-md w-full sm:text-right">
                     ${hasInfo ? `
-                      <div class="inline-block text-left w-full bg-[#0E4738] border border-[#25D366]/40 text-emerald-50 rounded-xl px-3.5 py-2.5 space-y-1">
+                      <div class="inline-block text-left w-full bg-[#145847] border border-[#25D366]/40 text-emerald-50 rounded-xl px-3.5 py-2.5 space-y-1">
                         <span class="text-[10px] uppercase tracking-wider text-[#DCF8C6] font-bold block">📦 Rastreios e Envios</span>
                         <p class="text-xs font-semibold text-white whitespace-pre-line leading-relaxed">${trk.infoText}</p>
                         <span class="text-[10px] text-emerald-100/65 block">Atualizado em ${formatDateOnly(trk.updatedAtMs)}</span>
@@ -2769,7 +2755,7 @@
 
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 text-emerald-50 rounded-xl p-3.5">
+            <div class="bg-[#16614E] border border-[#25D366]/35 text-emerald-50 rounded-xl p-3.5">
               <p class="text-[11px] text-[#DCF8C6] font-semibold">1. Total de Peças & Sinais</p>
               <p class="text-lg font-extrabold text-white mt-0.5">${formatBRL(summary.totalDepositsPaidActive)}</p>
               <p class="text-[10px] text-emerald-100/75 mt-0.5">${summary.activeRes.length} peça(s) reservada(s) no total</p>
@@ -2783,13 +2769,13 @@
               </p>
             </div>
 
-            <div class="bg-[#0F4C3D] border border-[#25D366]/50 rounded-xl p-3.5">
+            <div class="bg-[#16614E] border border-[#25D366]/50 rounded-xl p-3.5">
               <p class="text-[11px] text-[#DCF8C6] font-semibold">3. Pagos Integralmente (Quitados)</p>
               <p class="text-lg font-extrabold text-[#25D366] mt-0.5">${formatBRL(summary.totalPaidIntegralAmount)}</p>
               <p class="text-[10px] text-emerald-100/75 mt-0.5">${summary.paidRes.length} peça(s) 100% quitada(s)</p>
             </div>
 
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-3.5">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-3.5">
               <p class="text-[11px] text-emerald-100/75 font-semibold">4. Aguardando Fechar Box (10/10)</p>
               <p class="text-lg font-extrabold text-white mt-0.5">${summary.waitingBoxRes.length} peça(s)</p>
               <p class="text-[10px] text-emerald-100/75 mt-0.5">Ainda formando 10 peças no Box</p>
@@ -2864,7 +2850,7 @@
                 ☝️ Marque o Termo de Aceite acima para liberar a chave e o QR Code PIX de quitação.
               </div>
 
-              <div id="settlementPixActionsArea" class="${acceptedSettlementTerms ? '' : 'hidden'} bg-[#0F4C3D] text-white border border-[#25D366] shadow-sm rounded-xl p-4 space-y-3">
+              <div id="settlementPixActionsArea" class="${acceptedSettlementTerms ? '' : 'hidden'} bg-[#16614E] text-white border border-[#25D366] shadow-sm rounded-xl p-4 space-y-3">
                 ${storeConfig.pixKey ? `
                   <div class="flex flex-col sm:flex-row items-center gap-4">
                     <img src="${qrNetUrl}" alt="QR Code Quitação PIX" class="w-32 h-32 rounded-lg bg-white p-1.5 border border-slate-300 shrink-0" />
@@ -2877,7 +2863,7 @@
                         Ao ler o QR Code ou colar o código abaixo no seu banco, o valor de <strong class="text-white">${formatBRL(summary.netToPayWithHandling)}</strong> já entra automaticamente sem precisar digitar nada:
                       </p>
                       <div class="flex items-center gap-2">
-                        <code class="flex-1 font-mono bg-[#0E4738] border border-[#25D366]/40 text-white px-2.5 py-1.5 rounded truncate select-all">${storeConfig.pixKey}</code>
+                        <code class="flex-1 font-mono bg-[#145847] border border-[#25D366]/40 text-white px-2.5 py-1.5 rounded truncate select-all">${storeConfig.pixKey}</code>
                         <button type="button" onclick="copyTextToClipboard('${storeConfig.pixKey}', 'Chave PIX copiada!')"
                           class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold shrink-0 transition">
                           Copiar Chave
@@ -2902,13 +2888,13 @@
             </h3>
 
             ${summary.groupedByProduct.length === 0 ? `
-              <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-6 text-center text-xs text-emerald-100/75">
-                Você ainda não possui reservas registradas. Adicione no mínimo 3 peças ao carrinho para começar!
+              <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-6 text-center text-xs text-emerald-100/75">
+                Você ainda não possui reservas registradas. Adicione produtos ao carrinho para começar!
               </div>
             ` : `
-              <div class="overflow-x-auto border border-[#25D366]/35 rounded-xl bg-[#0F4C3D] shadow-sm">
+              <div class="overflow-x-auto border border-[#25D366]/35 rounded-xl bg-[#16614E] shadow-sm">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-[#0E4738] text-emerald-100/80 border-b border-[#25D366]/35">
+                  <thead class="bg-[#145847] text-emerald-100/80 border-b border-[#25D366]/35">
                     <tr>
                       <th class="p-3">Produto</th>
                       <th class="p-3 text-center">Qtd. Total</th>
@@ -2935,7 +2921,7 @@
                         <tr>
                           <td class="p-3 font-bold text-white">${item.productName}</td>
                           <td class="p-3 text-center">
-                            <span class="px-2.5 py-0.5 rounded-full bg-[#0E4738] border border-[#25D366]/35 text-white font-extrabold">
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#145847] border border-[#25D366]/35 text-white font-extrabold">
                               ${item.qty} pç(s)
                             </span>
                           </td>
@@ -2954,7 +2940,7 @@
                       `;
                     }).join("")}
                   </tbody>
-                  <tfoot class="bg-[#0E4738] text-white border-t border-[#25D366]/35 font-bold">
+                  <tfoot class="bg-[#145847] text-white border-t border-[#25D366]/35 font-bold">
                     <tr>
                       <td class="p-3">TOTAIS GERAIS</td>
                       <td class="p-3 text-center text-[#DCF8C6]">${summary.activeRes.length} pç(s)</td>
@@ -2977,7 +2963,7 @@
       if (activeClientPortalTab === "tracking") {
         container.innerHTML = `
           <div class="space-y-4">
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 text-emerald-50 rounded-xl p-3.5 text-xs">
+            <div class="bg-[#16614E] border border-[#25D366]/35 text-emerald-50 rounded-xl p-3.5 text-xs">
               Consulte abaixo todos os rateios fechados separados por <strong>ciclo de rateio e data de fechamento</strong> com as informações atualizadas de rastreios e envios.
             </div>
             ${buildGroupedTrackingHtml("")}
@@ -2989,11 +2975,11 @@
       if (activeClientPortalTab === "paid") {
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-[#0F4C3D] border border-[#25D366]/50 rounded-xl p-4">
+            <div class="bg-[#16614E] border border-[#25D366]/50 rounded-xl p-4">
               <p class="text-[11px] text-[#DCF8C6] font-medium">Total de Produtos Pagos (Quitados)</p>
               <p class="text-xl font-extrabold text-white mt-0.5">${summary.paidRes.length} ${summary.paidRes.length === 1 ? 'produto pago' : 'produtos pagos'}</p>
             </div>
-            <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
+            <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
               <p class="text-[11px] text-emerald-100/75 font-medium">Valor Total em Compras Quitadas</p>
               <p class="text-xl font-extrabold text-[#25D366] mt-0.5">${formatBRL(summary.totalPaidIntegralAmount)}</p>
             </div>
@@ -3002,7 +2988,7 @@
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider text-[#DCF8C6] mb-3">✅ Minha Lista de Compras Pagas Integralmente</h3>
             ${summary.paidRes.length === 0 ? `
-              <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-6 text-center text-xs text-emerald-100/75">
+              <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-6 text-center text-xs text-emerald-100/75">
                 Você ainda não possui compras com quitação integral confirmada. Assim que um item for quitado, ele aparecerá aqui.
               </div>
             ` : `
@@ -3017,11 +3003,11 @@
                   const methodLabel = r.paidMethod ? ` (${r.paidMethod})` : "";
 
                   return `
-                    <div class="bg-[#0F4C3D] border border-[#25D366]/45 shadow-sm rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="bg-[#16614E] border border-[#25D366]/45 shadow-sm rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
                           <span class="px-2 py-0.5 rounded bg-[#25D366] text-white font-bold text-[10px]">PAGO INTEGRAL${methodLabel} ✓</span>
-                          <span class="px-2 py-0.5 rounded bg-[#0E4738] text-white font-semibold text-[10px]">${isFree ? 'Liberação Direta' : `Box #${boxNum}`}</span>
+                          <span class="px-2 py-0.5 rounded bg-[#145847] text-white font-semibold text-[10px]">${isFree ? 'Liberação Direta' : `Box #${boxNum}`}</span>
                           <span class="px-2 py-0.5 rounded bg-[#075E54] text-[#DCF8C6] font-semibold text-[10px]">
                             Data: ${closedDate}
                           </span>
@@ -3035,7 +3021,7 @@
 
                       <div class="sm:max-w-sm w-full">
                         ${trk && trk.infoText ? `
-                          <div class="bg-[#0E4738] border border-[#25D366]/40 text-emerald-50 rounded-xl p-3 text-xs space-y-1">
+                          <div class="bg-[#145847] border border-[#25D366]/40 text-emerald-50 rounded-xl p-3 text-xs space-y-1">
                             <p class="text-[10px] font-bold uppercase text-[#DCF8C6]">📦 Rastreios e Envios</p>
                             <p class="font-semibold text-white whitespace-pre-line leading-relaxed">${trk.infoText}</p>
                           </div>
@@ -3073,10 +3059,10 @@
                 const methodLabel = r.paidMethod ? ` (${r.paidMethod})` : "";
 
                 return `
-                  <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#0E4738] text-white border border-[#25D366]/35">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#145847] text-white border border-[#25D366]/35">
                           ${resCycle}
                         </span>
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded ${r.paidFull ? 'bg-[#25D366] text-white' : isComplete ? 'bg-amber-400 text-slate-950' : 'bg-[#075E54] text-[#DCF8C6]'}">
@@ -3149,7 +3135,7 @@
 
       if (debtors.length === 0) {
         container.innerHTML = `
-          <div class="bg-[#0F4C3D] text-[#DCF8C6] border border-[#25D366]/45 rounded-xl p-6 text-center text-xs font-semibold">
+          <div class="bg-[#16614E] text-[#DCF8C6] border border-[#25D366]/45 rounded-xl p-6 text-center text-xs font-semibold">
             ✅ Nenhum cliente pendente de quitação encontrado no momento! Todos os itens habilitados estão quitados.
           </div>
         `;
@@ -3177,7 +3163,7 @@
         );
 
         return `
-          <div class="bg-[#0F4C3D] border border-amber-400/60 shadow-sm rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="bg-[#16614E] border border-amber-400/60 shadow-sm rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1.5 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-[11px]">
@@ -3189,7 +3175,7 @@
 
               <div class="flex flex-wrap gap-1.5 pt-1">
                 ${summary.readyToPayRes.map(r => `
-                  <span class="text-[11px] px-2.5 py-1 rounded-lg bg-[#0E4738] border border-[#25D366]/35 text-white">
+                  <span class="text-[11px] px-2.5 py-1 rounded-lg bg-[#145847] border border-[#25D366]/35 text-white">
                     <strong>${r.productName}</strong> (${r.isNoBoxLimit ? 'Direto' : `Box #${r.boxNumber}`} • ${r.closedDateStr}) — Restante: <strong class="text-[#DCF8C6]">${formatBRL(r.remainingValue)}</strong>
                   </span>
                 `).join("")}
@@ -3334,7 +3320,7 @@
 
       const allCycles = getAllKnownRateioCycles();
       const cycleCardsHtml = `
-        <div class="bg-[#0F4C3D] border-2 border-[#25D366] shadow-sm rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="bg-[#16614E] border-2 border-[#25D366] shadow-sm rounded-2xl p-4 sm:p-5 space-y-4">
           <div>
             <h4 class="font-bold text-[#DCF8C6] text-sm">📢 Comunicado Geral & Status de Separação / Envio por Número de Rateio</h4>
             <p class="text-xs text-emerald-100/75 mt-0.5">
@@ -3346,7 +3332,7 @@
               const info = rateioInfoMap[c.key] || {};
               const cycleResCount = reservations.filter(r => r.status !== "CANCELLED" && getReservationRateioInfo(r).key === c.key).length;
               return `
-                <div class="bg-[#0E4738] border border-[#25D366]/40 rounded-xl p-4 space-y-3">
+                <div class="bg-[#145847] border border-[#25D366]/40 rounded-xl p-4 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <span class="px-2.5 py-0.5 rounded-full bg-[#25D366] text-white font-extrabold text-xs">${c.shortTitle}</span>
@@ -3354,13 +3340,13 @@
                       <span class="text-[11px] px-2 py-0.5 rounded bg-[#075E54] text-[#DCF8C6] border border-[#25D366]/35 font-bold">${cycleResCount} peça(s)</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-4">
-                      <label class="inline-flex items-center gap-2 cursor-pointer bg-[#0F4C3D] px-3 py-1.5 rounded-lg border border-[#25D366]/40 text-xs font-bold text-white select-none">
+                      <label class="inline-flex items-center gap-2 cursor-pointer bg-[#16614E] px-3 py-1.5 rounded-lg border border-[#25D366]/40 text-xs font-bold text-white select-none">
                         <input id="rateio-sep-${c.key}" type="checkbox" ${info.isSeparated ? 'checked' : ''}
                           onchange="toggleRateioStatusCheckbox('${c.key}', '${c.shortTitle}', 'isSeparated', this.checked)"
                           class="w-4 h-4 accent-[#25D366] rounded" />
                         <span>📦 Separado</span>
                       </label>
-                      <label class="inline-flex items-center gap-2 cursor-pointer bg-[#0F4C3D] px-3 py-1.5 rounded-lg border border-[#25D366]/40 text-xs font-bold text-white select-none">
+                      <label class="inline-flex items-center gap-2 cursor-pointer bg-[#16614E] px-3 py-1.5 rounded-lg border border-[#25D366]/40 text-xs font-bold text-white select-none">
                         <input id="rateio-env-${c.key}" type="checkbox" ${info.isShipped ? 'checked' : ''}
                           onchange="toggleRateioStatusCheckbox('${c.key}', '${c.shortTitle}', 'isShipped', this.checked)"
                           class="w-4 h-4 accent-[#25D366] rounded" />
@@ -3370,7 +3356,7 @@
                   </div>
                   <div class="flex flex-col sm:flex-row gap-2">
                     <textarea id="rateio-msg-${c.key}" rows="2" placeholder="Digite aqui a informação que será exibida para TODOS os clientes do ${c.shortTitle} (ex: Pedidos em separação, previsão de postagem, código de rastreio geral ou instruções)..."
-                      class="flex-1 bg-[#0F4C3D] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none">${info.sharedMessage || ''}</textarea>
+                      class="flex-1 bg-[#16614E] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none">${info.sharedMessage || ''}</textarea>
                     <button type="button" onclick="saveRateioSharedInfo('${c.key}', '${c.shortTitle}')"
                       class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-xs shrink-0 self-end sm:self-stretch transition">
                       Salvar Aviso do ${c.shortTitle}
@@ -3411,8 +3397,8 @@
       container.innerHTML = cycleCardsHtml + Array.from(groupsByDate.entries()).map(([dateStr, items]) => {
         const safeDateId = dateStr.replace(/\//g, "-");
         return `
-          <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl overflow-hidden">
-            <div class="px-4 py-3 bg-[#0E4738] border-b border-[#25D366]/35 space-y-2.5">
+          <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#145847] border-b border-[#25D366]/35 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-bold text-[#DCF8C6]">📅 Data de Fechamento / Liberação: <strong class="text-white">${dateStr}</strong></span>
                 <span class="text-[11px] text-emerald-100/75">${items.length} produto(s)/box(es) nesta data</span>
@@ -3420,7 +3406,7 @@
 
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="bulk-trk-${safeDateId}" type="text" placeholder="Escreva a informação para aplicar a TODOS os produtos fechados em ${dateStr}..."
-                  class="flex-1 bg-[#0F4C3D] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
+                  class="flex-1 bg-[#16614E] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
                 <button type="button" onclick="saveBulkTrackingForDate('${dateStr}', '${safeDateId}')"
                   class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs shrink-0 transition">
                   Aplicar a Todos desta Data
@@ -3450,7 +3436,7 @@
 
                     <div class="flex flex-col sm:flex-row gap-2.5">
                       <input id="trk-info-${box.trackingKey}" type="text" value="${trk.infoText || ''}" placeholder="Informação de rastreios e envios para ${p.name}..."
-                        class="flex-1 bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
+                        class="flex-1 bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white placeholder-emerald-100/45 rounded-lg px-3 py-2 text-xs outline-none" />
                       <button type="button" onclick="saveBoxTracking('${p.id}', ${box.boxNumber}, '${p.name.replace(/'/g, "")}', '${dateStr}')"
                         class="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-xs transition shrink-0">
                         Salvar Individual
@@ -3655,15 +3641,15 @@
       const selectedCycle = cyclesMap.get(selector.value) || sortedCycles[0];
 
       cardsEl.innerHTML = `
-        <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
+        <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
           <p class="text-xs text-emerald-100/75">Sinais Arrecadados (${selectedCycle.reservationsCount} reservas)</p>
           <p class="text-xl font-extrabold text-[#DCF8C6] mt-1">${formatBRL(selectedCycle.depositsTotal)}</p>
         </div>
-        <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
+        <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
           <p class="text-xs text-emerald-100/75">Restantes Quitados no Ciclo (PIX / Cartão)</p>
           <p class="text-xl font-extrabold text-indigo-200 mt-1">${formatBRL(selectedCycle.fullPaymentsTotal)}</p>
         </div>
-        <div class="bg-[#0F4C3D] border border-[#25D366]/55 shadow-sm rounded-xl p-4">
+        <div class="bg-[#16614E] border border-[#25D366]/55 shadow-sm rounded-xl p-4">
           <p class="text-xs text-[#DCF8C6] font-semibold">Total Geral (${selectedCycle.shortTitle})</p>
           <p class="text-2xl font-extrabold text-[#25D366] mt-1">${formatBRL(selectedCycle.grandTotal)}</p>
         </div>
@@ -3680,7 +3666,7 @@
         } else {
           reportBodyEl.innerHTML = `
             <table class="w-full text-left text-xs">
-              <thead class="bg-[#0E4738] text-emerald-100/80 border-b border-[#25D366]/35">
+              <thead class="bg-[#145847] text-emerald-100/80 border-b border-[#25D366]/35">
                 <tr>
                   <th class="p-2.5">#</th>
                   <th class="p-2.5">Cliente</th>
@@ -3816,7 +3802,7 @@
       });
 
       if (filteredUsers.length === 0) {
-        container.innerHTML = `<p class="text-xs text-emerald-100/75 bg-[#0F4C3D] border border-[#25D366]/35 rounded-xl p-5 text-center">Nenhum cliente encontrado para o filtro selecionado.</p>`;
+        container.innerHTML = `<p class="text-xs text-emerald-100/75 bg-[#16614E] border border-[#25D366]/35 rounded-xl p-5 text-center">Nenhum cliente encontrado para o filtro selecionado.</p>`;
         return;
       }
 
@@ -3844,7 +3830,7 @@
         const sortedRateioGroups = Array.from(byRateioMap.values()).sort((a, b) => b.cycle.cycleNumber - a.cycle.cycleNumber);
 
         return `
-          <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4 space-y-3">
+          <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#25D366]/30">
               <div>
                 <h4 class="font-bold text-white text-sm">${u.name}</h4>
@@ -3858,7 +3844,7 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
-              <select id="admin-add-prod-${u.id}" class="flex-1 bg-[#0E4738] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-1.5 text-xs">
+              <select id="admin-add-prod-${u.id}" class="flex-1 bg-[#145847] border border-[#25D366]/40 focus:border-[#25D366] text-white rounded-lg px-3 py-1.5 text-xs">
                 <option value="">-- Selecione um produto para acrescentar ao cliente (Rateio #${String(getAdminDefinedRateioNumber()).padStart(2, "0")}) --</option>
                 ${productOptions}
               </select>
@@ -3870,8 +3856,8 @@
             ${sortedRateioGroups.length === 0 ? `<p class="text-xs text-emerald-100/75">Nenhuma reserva ativa para este cliente.</p>` : `
               <div class="space-y-3">
                 ${sortedRateioGroups.map(grp => `
-                  <div class="border border-[#25D366]/35 rounded-xl overflow-hidden bg-[#0E4738]/60">
-                    <div class="px-3.5 py-2 bg-[#0E4738] border-b border-[#25D366]/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="border border-[#25D366]/35 rounded-xl overflow-hidden bg-[#145847]/60">
+                    <div class="px-3.5 py-2 bg-[#145847] border-b border-[#25D366]/30 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div class="flex items-center gap-2">
                         <span class="px-2 py-0.5 rounded bg-[#25D366] text-white font-extrabold text-[11px]">${grp.cycle.shortTitle}</span>
                         <span class="font-bold text-[#DCF8C6]">${grp.items.length} peça(s) neste rateio</span>
@@ -3963,7 +3949,7 @@
           : `⏳ BOX #${box.boxNumber} EM ANDAMENTO (${box.members.length}/10)`;
 
         return `
-          <div class="bg-[#0F4C3D] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
+          <div class="bg-[#16614E] border border-[#25D366]/35 shadow-sm rounded-xl p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#25D366]/30">
               <div>
                 <span class="text-xs font-bold ${box.isComplete ? 'text-[#25D366]' : 'text-[#DCF8C6]'}">${titleBanner}</span>
